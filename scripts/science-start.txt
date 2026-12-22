@@ -16,6 +16,11 @@ in queries.sql. The same tables are available in parquet/. Delta tables
 with their transaction logs are in delta/. These contain two snapshots.
 Use the survey identifier in report.json when filtering the Gold tables.
 
+The optional why-47.ipynb notebook follows a letter across the same sky.
+For "Trace one letter" in lakehouse.md, use this extracted directory as
+TLWS_LAKE and select the flight ID from serving/releases/r001/provenance.json.
+You can read Delta locally without downloading the original telescope files.
+
 The game reads a much smaller pinned set under serving/releases/r001/.
 The JSON snapshot receipts identify the archives. The original CSV and
 FITS downloads, local MLflow store and all player data are excluded.

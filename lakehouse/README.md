@@ -42,6 +42,20 @@ node scripts/check-observatory.mjs "$TLWS_LAKE/reports/$survey/observatory.html"
 python scripts/pack-science.py "$TLWS_LAKE" "$survey" ../Observatory.zip
 ```
 
+## Trace one letter
+
+The [Why is Amara 47? notebook](../notebooks/why-47.ipynb) uses the same PySpark and Delta installation as the pipeline. It reads a completed flight snapshot. No browser save or MLflow installation step is needed. The [worked example](../docs/lakehouse-run.md#from-a-star-to-a-birthday) includes a spoiler for the Ross 128 b route.
+
+Set `TLWS_LAKE` to the lake root, such as the top-level `First-Light-Lake` directory extracted from the private backup. Use the local environment above and point `TLWS_JARS` to your pinned jars if you keep them elsewhere. Open the notebook with a Python kernel in this environment. To launch a local JupyterLab with the project dependencies from `lakehouse/`, run
+
+```sh
+uv run --locked --extra local --with jupyterlab jupyter lab --ip 127.0.0.1 --notebook-dir=..
+```
+
+Leave `catalog` empty. Check the snapshot ID against `index.json` in a restored copy or `tlws-lake current` in a new build. Run the cells in order. The last code cell stops the local Spark session. Change `extra_years` to explore another delay without running the pipeline again.
+
+For a future managed run, use a Databricks notebook with the project wheel and an existing Spark session. Supply an explicit catalog and completed flight snapshot. The reader needs `USE CATALOG`, `USE SCHEMA` and `SELECT` on the corresponding objects. The tables are `operations.snapshots`, `bronze.source_files`, `silver.stars`, `gold.planet_profiles` and `gold.discovery_missions`. The notebook is outside the job bundle. Only the local path has been exercised.
+
 ## Inspect the pipeline
 
 1. [Collect](src/tlws_lake/landing.py) streams bounded HTTPS responses from the two TAP services and MAST. The survey runs separate count queries. Every CSV row must have the expected width. Identifiers remain strings. The original files live at `landing/<source>/<sha256>/`. Receipts record query, size, digest, UTC time, credit and terms. Content determines snapshot identity. A duplicate fetch reuses its receipt.

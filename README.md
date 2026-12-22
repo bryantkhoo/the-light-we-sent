@@ -50,6 +50,8 @@ Compare the three illustrated worlds in the Atlas. [Proxima Cen b](docs/screensh
 
 The [local PySpark and Delta build](lakehouse/README.md) recreates the exact game files. A second program ingests the full NASA planetary catalogue, a selected Gaia field and Kepler and TESS observations. Open the generated observatory to explore the data offline, or query the same snapshots in DuckDB. [See the measured results and model evaluation](docs/lakehouse-run.md). For a portable local copy, [back up the source files, receipts and Delta history](lakehouse/README.md#private-backup-with-original-downloads).
 
+The [**Why is Amara 47?** notebook](notebooks/why-47.ipynb) follows a Gaia measurement through five local Delta tables. Change how long Lumen waits and work out the age Amara will be when she hears from you. [Setup and worked example](docs/lakehouse-run.md#from-a-star-to-a-birthday).
+
 The [Databricks job guide](lakehouse/databricks/README.md) shows how to rehearse publication with an in-memory Blob emulator. [Terraform checks](infra/README.md) run against mocked providers. No Azure deployment is needed.
 
 The [optional save API](service/README.md) uses the same game engine with FastAPI and a disposable local PostgreSQL database. Its tests cover two devices trying to send a letter at once. The browser still saves locally.

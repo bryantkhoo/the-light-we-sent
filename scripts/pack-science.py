@@ -6,6 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from science_notes import NOTEBOOK, study_guide
+
 REPO = Path(__file__).resolve().parents[1]
 
 
@@ -50,12 +52,13 @@ def pack(root, identifier, out):
             z.write(f, "Observatory/" + name)
         z.write(REPO / "scripts/science-start.txt", "Observatory/START HERE.txt")
         z.write(REPO / "public/credits.txt", "Observatory/credits.txt")
-        z.write(REPO / "lakehouse/README.md", "Observatory/lakehouse.md")
+        z.write(NOTEBOOK, f"Observatory/{NOTEBOOK.name}")
+        z.writestr("Observatory/lakehouse.md", study_guide())
     with ZipFile(out) as z:
         if z.testzip():
             raise ValueError("Failed archive check")
     print(
-        f"{len(payload) + 3} files, {out.stat().st_size:,} bytes, SHA-256 {sha256(out.read_bytes()).hexdigest()}"
+        f"{len(payload) + 4} files, {out.stat().st_size:,} bytes, SHA-256 {sha256(out.read_bytes()).hexdigest()}"
     )
 
 

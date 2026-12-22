@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from deltalake import DeltaTable
+from science_notes import NOTEBOOK, study_guide
 from tlws_lake.config import SPEC, checksum, slug
 from tlws_lake.landing import Snapshot
 from tlws_lake.publish import Local, read_pointer, verify
@@ -140,7 +141,7 @@ def pack(root, out):
         raise FileExistsError(out)
     paths, programs = contents(root)
     paths["credits.txt"] = REPO / "public/credits.txt"
-    paths["lakehouse.md"] = REPO / "lakehouse/README.md"
+    paths[NOTEBOOK.name] = NOTEBOOK
     paths["START HERE.txt"] = REPO / "scripts/lake-start.txt"
     # First stage a complete backup. Only then create the requested path exclusively.
     with TemporaryDirectory(dir=out.parent) as tmp:
@@ -158,9 +159,12 @@ def pack(root, out):
                 data = path.read_bytes()
                 hashes.append(f"{hashlib.sha256(data).hexdigest()}  {key}\n")
                 put(key, data)
-            index = (json.dumps(programs, indent=2) + "\n").encode()
-            hashes.append(f"{hashlib.sha256(index).hexdigest()}  index.json\n")
-            put("index.json", index)
+            for name, data in (
+                ("lakehouse.md", study_guide()),
+                ("index.json", (json.dumps(programs, indent=2) + "\n").encode()),
+            ):
+                hashes.append(f"{hashlib.sha256(data).hexdigest()}  {name}\n")
+                put(name, data)
             put("SHA256SUMS", "".join(hashes))
         with ZipFile(archive) as z:
             if z.testzip():
@@ -168,7 +172,7 @@ def pack(root, out):
         with archive.open("rb") as source, out.open("xb") as target:
             copyfileobj(source, target)
     print(
-        f"{len(paths) + 2} files, {out.stat().st_size:,} bytes, SHA-256 {checksum(out)}"
+        f"{len(paths) + 3} files, {out.stat().st_size:,} bytes, SHA-256 {checksum(out)}"
     )
 
 

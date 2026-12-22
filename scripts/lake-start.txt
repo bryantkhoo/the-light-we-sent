@@ -9,6 +9,12 @@ snapshot IDs. Open reports/<survey ID>/observatory.html for the interactive
 survey. The file in the flight report has only the three reviewed worlds.
 Use first-light.duckdb and queries.sql in either report for SQL.
 
+For a guided PySpark example, open why-47.ipynb after playing the game.
+The notebook follows Lumen's letter from a Gaia measurement to Amara's
+age when the reply arrives. See "Trace one letter" in lakehouse.md for
+the Python setup. No cloud account is needed. The notebook reads the
+tables in this folder. It never opens a journey or a private note.
+
 landing       Exact archive CSV and FITS inputs
 snapshots     Source queries, credit, sizes, row counts and file digests
 delta         Bronze, Silver, Gold and operations tables with history

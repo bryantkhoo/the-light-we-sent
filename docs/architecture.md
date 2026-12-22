@@ -231,7 +231,7 @@ Keep Azure credentials out of the repository. Use workload identity federation f
 
 ### Costs and observability
 
-- Start with three targets and a few curated telescope files. An earlier NASA composite snapshot contained 6,488 rows and about 84 MB of CSV. Its 13-field extract compressed to about 385 KB. Re-measure the actual release with evidence, charts and artwork included.
+- Size the first job from the [local run](lakehouse-run.md). The two programs shared 89.35 MB of original inputs. The Delta tables took 17.28 MB locally. The four flight data files totalled 471 KB. The compressed playtest with art, code, fonts and a sample save took 13.12 MB. The research catalogues stay off the player download path.
 - Keep jobs manual until the live workload and cost are known. Start SQL warehouses for analysis and enable auto-stop. Batch predictions avoid a persistent serving endpoint. Evaluate Lakebase autoscaling, idle costs, connection behaviour and cold-start latency in the chosen region.
 - Estimate monthly compute by summing DBUs consumed times the applicable rate for each workload. Add VM charges for classic compute, database and application hosting, storage, network and monitoring. For illustration, 20 job DBUs at USD 0.45 and 20 SQL DBUs at USD 0.70 total USD 23 before other services. Verify regional rates using [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/databricks/). This example is not a monthly cap.
 - Tag runs by environment and release. Reconcile Databricks billing system tables with Azure Cost Management. Track cost per successful publication, idle spend and bytes downloaded per session. Configure budget alerts separately from compute limits.
@@ -247,7 +247,7 @@ Keep Azure credentials out of the repository. Use workload identity federation f
 | 4 · Cloud saves | FastAPI, Lakebase and transactions | Retry a send, submit conflicting revisions and load on another device. One letter survives and another user cannot read it. |
 | 5 · Scale experiments | MLflow, Spark, SQL and cost reporting | Reproduce a held-out evaluation, compare local and distributed runs, and report measured cost per release. |
 
-Open engineering choices include the renderer, Azure region, public hosting configuration and service sizing. Resolve them through the [product tests](product.md) and a measured demo workload.
+React, Canvas and a terrain worker render the local episode. The [measured rebuild](lakehouse-run.md) and [PostgreSQL transfer](../service/README.md#check-a-journey-from-browser-to-postgresql-and-back) cover the local parts of this table. Region, public hosting, identity and service sizing still need a measured demo workload.
 
 ## Runtime state for the signature mechanics
 

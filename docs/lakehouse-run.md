@@ -6,6 +6,26 @@ On 22 December 2026 the local PySpark job recreated all four [`r001`](release.md
 
 [![Interactive offline survey of measured planet masses and radii](screenshots/revision/observatory.png)](../lakehouse/README.md)
 
+## From a star to a birthday
+
+[Why is Amara 47?](../notebooks/why-47.ipynb) is a read-only PySpark notebook. Open it after playing the Ross 128 b route. It follows an actual Gaia observation through to the dates in the letter. [Run it locally](../lakehouse/README.md#trace-one-letter).
+
+<details>
+<summary>See the calculation for Ross 128 b</summary>
+
+The NASA composite record links the planet to Gaia DR3 `3796072592206250624`. Use the whole ID, without rounding. The NASA archive lists 3.37454 parsecs. The Gaia parallax is 296.3053 ± 0.0302 milliarcseconds. Inverting this precise parallax gives 3.37490 parsecs. The game keeps the archive distance for comparison and uses Gaia for both the map and the flight. At 3.26156 light-years per parsec, the unrounded estimate gives 11.00743 light-years.
+
+Lumen arrives in 2255.04. Amara draws her whale in 2248 and its signal reaches Lumen in 2259.01. Allow one light travel time for each direction and assume Amara replies immediately.
+
+| Choice | Lumen sends | Amara records her reply | Lumen receives it |
+| --- | --- | --- | --- |
+| Write immediately | 2259.01 | 2270.01 at age 28 | 2281.02 when she is 39 on Earth |
+| Observe another eight years | 2267.01 | 2278.01 at age 36 | 2289.02 when she is 47 on Earth |
+
+The notebook reads the table versions recorded in `operations.snapshots`. It checks the input digests against Bronze receipts, joins the cleaned star to the profile and recalculates all 18 dates for the six mission timelines. Vary the extra wait in the last exercise. It cannot change any letter, table or save.
+
+</details>
+
 ## Measurement record
 
 | Item | Result |
@@ -54,8 +74,12 @@ For an estimated ten Earth masses, the first interval covers approximately 1.4 t
 
 ## Verified portable lake
 
-A [private backup](../lakehouse/README.md#private-backup-with-original-downloads) held 127 files in 38,360,599 compressed bytes. It contained seven original downloads across the two receipts, the committed Delta history, both SQL workspaces, the release pointer and files, model evaluation JSON and source credits. The original MLflow database and Python model binaries remain local.
+A [private backup](../lakehouse/README.md#private-backup-with-original-downloads) held 128 files in 38,366,586 compressed bytes. It contained seven original downloads across the two receipts, the committed Delta history, both SQL workspaces, the release pointer and files, model evaluation JSON, the PySpark notebook and source credits. The smaller research ZIP held 117 files in 26,064,291 compressed bytes and omitted the archive downloads. Both copies include local notebook and credit links. The original MLflow database and Python model binaries remain local.
 
 An independent extraction passed the file digest list and all nine data checks on each snapshot. The reader opened all 32 versions across 14 tables and verified the files each version referenced. Twelve uncommitted Parquet parts containing zero rows were excluded. The seven example queries ran on both restored DuckDB files and all four flight assets matched `r001`. Repacking the extraction produced the same archive digest with the same Python environment. An unrelated file stayed out of the new archive. Separate trials with a shortened Gaia input, query file and planet asset each stopped before a ZIP could be written.
 
-See [the platform plan](architecture.md). No cloud access, identity or pricing assertions follow from these local results.
+A second test started Spark against the extracted copy. Both snapshots reported `reused: true`. Repeating publication to the local `r001` prefix kept the pointer at generation 1. The original checksum list still passed. The notebook ran against the restored Delta tables. It read five tables and checked both timelines for all three routes. A second execution used the smaller ZIP, a local in-memory Spark catalog and five external tables pointing at the extracted Delta logs. Its versioned reads by table name gave the same dates. The caller’s Spark session stayed open. This covered the two reader paths locally. The JupyterLab command also resolved the project, PySpark and kernel in a clean environment.
+
+Retraining in a fresh MLflow store created a different run ID. With that one field excluded, the summary matched the original. For each model the complete JSON of settings, 220 held-out errors and 24 estimates was byte-identical. This checks reproducibility with the same numerical libraries. It does not establish accuracy on a new sample.
+
+See [the platform plan](architecture.md). Live access control, costs and Azure services remain untested.
