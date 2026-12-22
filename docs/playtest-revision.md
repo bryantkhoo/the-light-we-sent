@@ -19,6 +19,23 @@ A playthrough starts in 2200. The dates belong to the story. Reading, moving a d
 | **A common scale** | **The shore after the reply** |
 | [![The Earth and Ross 128 b side by side](screenshots/revision/16-size.png)](screenshots/revision/16-size.png) | [![The harbour and its dated attachment](screenshots/revision/22b-tide.png)](screenshots/revision/22b-tide.png) |
 
+## The score
+
+<img src="screenshots/revision/score.jpg" width="300" alt="Lumen at sunrise on the cover of First Light">
+
+Listen to the first few bars of **Blue edge**, then jump to **The iron rail**. The same four notes return more slowly at the pier.
+
+| Start in the suite | Movement | Where to hear it |
+| --- | --- | --- |
+| 0:00 | Blue edge | Earth, Venus and the departure map |
+| 0:41 | Eleven thousand rains | The crossing, arrival and a letter travelling home |
+| 1:10 | A second shadow | The photometer, Kepler curve and spectrum |
+| 1:45 | A whale in the post | Amara’s letter and the draft |
+| 2:30 | Eight summers | The choice between sending and observing again |
+| 3:13 | The iron rail | The Atlas and the shore |
+
+[Render the suite](../README.md#listen-without-playing) to hear one pass of each movement with 3.2-second crossfades. Times are rounded to the nearest second. In the game the [score](../src/art/music.ts) follows the scene. You can stay with a reading as long as you like.
+
 ## The years between us
 
 Start the replay from the shore or Mail. The upper clock stays on your journey. The lower year moves along the chart. Watch the drawing catch the probe, then follow the dashed line back to Earth. **Why two dates?** explains how a birthday on Earth can pass long before Lumen sees it.

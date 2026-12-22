@@ -32,9 +32,19 @@ For development, `npm run dev` serves editable source without offline caching on
 - **Continue** returns to the latest journey. Settings → Saved journeys opens an earlier one. Use **Export journey** before clearing browser data or switching computers. Backups contain your notes. Imported journeys receive separate saves.
 - For a short test, [Meridian](http://127.0.0.1:4173/?practice) starts a new game at a fictional 12-light-year destination. To jump to a letter already in flight, use Settings → Import journey and choose [meridian.json](docs/examples/meridian.json).
 
+### Listen without playing
+
+To render the [six movements](docs/playtest-revision.md#the-score) as a chaptered stereo MP3, install Playwright Chromium or set `CHROMIUM_PATH`. You also need FFmpeg with `libmp3lame` and `ffprobe`. Choose a new output filename.
+
+```sh
+npm run suite -- ../First-Light-Suite.mp3
+```
+
+For individual WAV files, run `npm run listen -- ../First-Light-Tracks`. Neither command needs a microphone or recordings from a player.
+
 ### Make a local playtest ZIP
 
-With Python 3.9 or later, run `python3 scripts/pack.py ../First-Light.zip` after building. Choose a fresh filename. The ZIP includes the verified static files, a [short launch sheet](scripts/start-here.txt) and the synthetic save. It runs with a loopback static server. Start the local server before opening the game. To run the browser checks directly against a trusted, extracted ZIP, [set `FIRST_LIGHT_KIT`](docs/playtest-revision.md#test-the-download).
+With Python 3.9 or later, run `python3 scripts/pack.py ../First-Light.zip` after building. Choose a fresh filename. The ZIP includes the verified static files, a [short launch sheet](scripts/start-here.txt) and the synthetic save. Start the loopback server in the launch sheet before opening the game. To run the browser checks directly against a trusted, extracted ZIP, [set `FIRST_LIGHT_KIT`](docs/playtest-revision.md#test-the-download).
 
 ## Science and art
 

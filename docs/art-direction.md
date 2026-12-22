@@ -122,6 +122,8 @@ Enable sound on the title or in Settings. The music and effects levels persist o
 
 Run `npm run listen` with a Playwright Chromium installation or set `CHROMIUM_PATH` to a local executable. Add `-- /tmp/first-light-music` to keep six stereo WAVs. The test renders one pass of each movement at 44.1 kHz in an OfflineAudioContext. It checks for silence, clipping, abrupt jumps and loss of stereo separation. It cannot judge a listener's comfort or the balance on a particular device.
 
+The [listening copy](playtest-revision.md#the-score) starts each movement at its first bar and overlaps the previous tail by 3.2 seconds. The quieter instrument passages have a separate mix for the album. The [exporter](../scripts/suite.ts) uses the in-game cue names for chapter markers and checks the stereo stream, marker offsets and cover before saving. It writes a new file. Keep exports outside Git.
+
 ## Light and motion
 
 Sun glints, the probe’s shutter, the moving crests at the pier and three gulls use independent pixel layers. The background paintings keep their original framing. The Earth sights and the illustration share a coordinate system, including on narrow screens. The in-game or device motion preference stops animated layers. A covered view pauses them.
