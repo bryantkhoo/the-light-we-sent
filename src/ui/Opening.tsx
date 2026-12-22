@@ -194,17 +194,6 @@ export function Opening({ run, act }: Play) {
   const { stage } = run
   const blue = stage === 'wake' || stage === 'home' || stage === 'earth'
   const lines = stage === 'calibrate'
-  if (stage === 'map')
-    return (
-      <article className="stack">
-        <div className="eyebrow">Star map · Training route</div>
-        <h2>Meridian b</h2>
-        <p>12 light-years · 60 Earth years to arrive at one fifth of light speed.</p>
-        <button className="action" onClick={() => act({ type: 'launch' })}>
-          Launch · 2260
-        </button>
-      </article>
-    )
   return (
     <article className={'opening ' + (lines ? 'comparing' : '')}>
       <div className="tableau" aria-hidden="true">

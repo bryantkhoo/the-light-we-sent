@@ -1,0 +1,371 @@
+[
+  {
+    "id": "proxima-b",
+    "name": "Proxima Cen b",
+    "host": "Proxima Cen",
+    "hostId": "5853498713190525696",
+    "nasaId": "3.11922",
+    "route": "near",
+    "material": "rift-ice",
+    "method": "Radial Velocity",
+    "massMethod": "Msini",
+    "properties": {
+      "sy_dist": {
+        "id": "proxima-b:sy_dist",
+        "value": 1.30119,
+        "unit": "pc",
+        "upper": 0.00034,
+        "lower": -0.00035,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "TICv8",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract"
+      },
+      "pl_orbper": {
+        "id": "proxima-b:pl_orbper",
+        "value": 11.18465,
+        "unit": "d",
+        "upper": 0.00053,
+        "lower": -0.00053,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "pl_orbsmax": {
+        "id": "proxima-b:pl_orbsmax",
+        "value": 0.04848,
+        "unit": "au",
+        "upper": 0.00029,
+        "lower": -0.00029,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "pl_orbeccen": {
+        "id": "proxima-b:pl_orbeccen",
+        "value": 0.0,
+        "unit": "1",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "pl_rade": {
+        "id": "proxima-b:pl_rade",
+        "value": 1.02,
+        "unit": "R⊕",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Calculated Value",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+      },
+      "pl_bmasse": {
+        "id": "proxima-b:pl_bmasse",
+        "value": 1.055,
+        "unit": "M⊕",
+        "upper": 0.055,
+        "lower": -0.055,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "pl_insol": {
+        "id": "proxima-b:pl_insol",
+        "value": 0.641,
+        "unit": "S⊕",
+        "upper": 0.065,
+        "lower": -0.065,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "pl_eqt": {
+        "id": "proxima-b:pl_eqt",
+        "value": 218.0,
+        "unit": "K",
+        "upper": 18.0,
+        "lower": -18.0,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "st_teff": {
+        "id": "proxima-b:st_teff",
+        "value": 2900.0,
+        "unit": "K",
+        "upper": 100.0,
+        "lower": -100.0,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      },
+      "st_rad": {
+        "id": "proxima-b:st_rad",
+        "value": 0.141,
+        "unit": "R☉",
+        "upper": 0.021,
+        "lower": -0.021,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Suárez Mascareño et al. 2025",
+        "url": "https://ui.adsabs.harvard.edu/abs/2025A&A...700A..11M/abstract"
+      }
+    }
+  },
+  {
+    "id": "ross-128-b",
+    "name": "Ross 128 b",
+    "host": "Ross 128",
+    "hostId": "3796072592206250624",
+    "nasaId": "3.12086",
+    "route": "middle",
+    "material": "basalt",
+    "method": "Radial Velocity",
+    "massMethod": "Msini",
+    "properties": {
+      "sy_dist": {
+        "id": "ross-128-b:sy_dist",
+        "value": 3.37454,
+        "unit": "pc",
+        "upper": 0.000805,
+        "lower": -0.000805,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "TICv8",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract"
+      },
+      "pl_orbper": {
+        "id": "ross-128-b:pl_orbper",
+        "value": 9.8658,
+        "unit": "d",
+        "upper": 0.007,
+        "lower": -0.007,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "pl_orbsmax": {
+        "id": "ross-128-b:pl_orbsmax",
+        "value": 0.0496,
+        "unit": "au",
+        "upper": 0.0017,
+        "lower": -0.0017,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "pl_orbeccen": {
+        "id": "ross-128-b:pl_orbeccen",
+        "value": 0.116,
+        "unit": "1",
+        "upper": 0.097,
+        "lower": -0.097,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "pl_rade": {
+        "id": "ross-128-b:pl_rade",
+        "value": 1.11,
+        "unit": "R⊕",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Calculated Value",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+      },
+      "pl_bmasse": {
+        "id": "ross-128-b:pl_bmasse",
+        "value": 1.4,
+        "unit": "M⊕",
+        "upper": 0.21,
+        "lower": -0.21,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "pl_insol": {
+        "id": "ross-128-b:pl_insol",
+        "value": 1.38,
+        "unit": "S⊕",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "pl_eqt": {
+        "id": "ross-128-b:pl_eqt",
+        "value": 301.0,
+        "unit": "K",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "st_teff": {
+        "id": "ross-128-b:st_teff",
+        "value": 3192.0,
+        "unit": "K",
+        "upper": 60.0,
+        "lower": -60.0,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      },
+      "st_rad": {
+        "id": "ross-128-b:st_rad",
+        "value": 0.1967,
+        "unit": "R☉",
+        "upper": 0.0077,
+        "lower": -0.0077,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Bonfils et al. 2018",
+        "url": "https://ui.adsabs.harvard.edu/abs/2018A&A...613A..25B/abstract"
+      }
+    }
+  },
+  {
+    "id": "gj-876-b",
+    "name": "GJ 876 b",
+    "host": "GJ 876",
+    "hostId": "2603090003484152064",
+    "nasaId": "3.10987",
+    "route": "far",
+    "material": "giant",
+    "method": "Radial Velocity",
+    "massMethod": "Mass",
+    "properties": {
+      "sy_dist": {
+        "id": "gj-876-b:sy_dist",
+        "value": 4.67517,
+        "unit": "pc",
+        "upper": 0.00167,
+        "lower": -0.00167,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "TICv8",
+        "url": "https://ui.adsabs.harvard.edu/abs/2019AJ....158..138S/abstract"
+      },
+      "pl_orbper": {
+        "id": "gj-876-b:pl_orbper",
+        "value": 61.1166,
+        "unit": "d",
+        "upper": 0.0086,
+        "lower": -0.0086,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rivera et al. 2010",
+        "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...719..890R/abstract"
+      },
+      "pl_orbsmax": {
+        "id": "gj-876-b:pl_orbsmax",
+        "value": 0.208317,
+        "unit": "au",
+        "upper": 2e-05,
+        "lower": -2e-05,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rivera et al. 2010",
+        "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...719..890R/abstract"
+      },
+      "pl_orbeccen": {
+        "id": "gj-876-b:pl_orbeccen",
+        "value": 0.0324,
+        "unit": "1",
+        "upper": 0.0013,
+        "lower": -0.0013,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rivera et al. 2010",
+        "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...719..890R/abstract"
+      },
+      "pl_rade": {
+        "id": "gj-876-b:pl_rade",
+        "value": 13.3,
+        "unit": "R⊕",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Calculated Value",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+      },
+      "pl_bmasse": {
+        "id": "gj-876-b:pl_bmasse",
+        "value": 723.2235,
+        "unit": "M⊕",
+        "upper": 1.4302,
+        "lower": -1.4302,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rivera et al. 2010",
+        "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...719..890R/abstract"
+      },
+      "pl_insol": {
+        "id": "gj-876-b:pl_insol",
+        "value": 0.2857,
+        "unit": "S⊕",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "calculated",
+        "credit": "Calculated Value",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+      },
+      "pl_eqt": {
+        "id": "gj-876-b:pl_eqt",
+        "value": 190.6,
+        "unit": "K",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "estimated",
+        "credit": "Calculated Value",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html"
+      },
+      "st_teff": {
+        "id": "gj-876-b:st_teff",
+        "value": 3293.74,
+        "unit": "K",
+        "upper": 48.39,
+        "lower": -48.39,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rosenthal et al. 2021",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021ApJS..255....8R/abstract"
+      },
+      "st_rad": {
+        "id": "gj-876-b:st_rad",
+        "value": 0.3,
+        "unit": "R☉",
+        "upper": null,
+        "lower": null,
+        "limit": 0.0,
+        "status": "reported",
+        "credit": "Rivera et al. 2010",
+        "url": "https://ui.adsabs.harvard.edu/abs/2010ApJ...719..890R/abstract"
+      }
+    }
+  }
+]

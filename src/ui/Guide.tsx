@@ -2,6 +2,16 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { preference, remember } from '../storage'
 
 const topics = {
+  map: [
+    'How far is a light-year?',
+    'A light-year measures distance. Light crosses one light-year in a year. Lumen cruises at one fifth of light speed, taking five years to go that far.',
+    'Pin two stars and switch between them. Compare the time to get there with the time for a letter to get back.',
+  ],
+  sky: [
+    'Where is Earth?',
+    'The marked point is our Sun. From another star, the Sun and Earth are too close together for this view to tell them apart.',
+    'Compare the same patch of sky at home and from another star. Nearby stars tend to shift more. We call this parallax.',
+  ],
   earth: [
     'Why does the edge glow?',
     'Sunlight scatters in the air. Viewed edge-on, this thin layer wraps around Earth. Its name is the atmosphere.',

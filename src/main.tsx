@@ -2,7 +2,10 @@ import { createRoot } from 'react-dom/client'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
-import { Lumen } from './art/Lumen'
+import { MapView, Cruise, Arrival } from './ui/Navigation'
+import { Sources } from './ui/Sources'
+import { Home } from './ui/Home'
+import { planetFor } from './data/catalogue'
 import { Sky } from './art/Sky'
 import { Title } from './art/Title'
 import { chime, enableSound } from './art/score'
@@ -19,8 +22,9 @@ import { Compose, Ending, Inbox, Letter, Reply, ReturnSignal } from './ui/Mail'
 import { Opening } from './ui/Opening'
 import './style.css'
 import './opening.css'
+import './navigation.css'
 
-type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'guide'; topic?: Topic }
+type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
   label,
   close,
@@ -57,6 +61,8 @@ function Modal({
 }
 function localTopic(stage?: Campaign['stage']): Topic {
   switch (stage) {
+    case 'map':
+      return 'map'
     case 'wake':
     case 'home':
     case 'earth':
@@ -91,7 +97,14 @@ function Game() {
   const stage = run?.stage
   const tool = stage === 'curve' || stage === 'spectrum' || stage === 'review'
   const play = run ? { run, act } : null
-  const explain = (topic?: Topic) => setOverlay({ id: 'guide', topic })
+  const p = run && planetFor(run.target)
+  const [guide, setGuide] = useState<{ topic?: Topic }>()
+  const explain = (topic?: Topic) => setGuide({ topic })
+  const home = () => setOverlay({ id: 'home' })
+  const sources = () => {
+    act({ type: 'inspect' })
+    setOverlay({ id: 'sources' })
+  }
   const settings = () => setOverlay({ id: 'settings' })
   const atlas = () => setOverlay({ id: 'atlas' })
   const exit = () => {
@@ -120,6 +133,7 @@ function Game() {
         e.metaKey ||
         e.altKey ||
         e.repeat ||
+        guide ||
         overlay ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLInputElement
@@ -135,7 +149,8 @@ function Game() {
       }
       if ((stage === 'home' || stage === 'venus') && e.key.toLowerCase() === 'e')
         document.querySelector<HTMLButtonElement>('[data-observe]')?.click()
-      if (stage === 'arrival' && e.key.toLowerCase() === 'e') act({ type: 'open' })
+      if (stage === 'arrival' && e.key.toLowerCase() === 'e')
+        document.querySelector<HTMLButtonElement>('[data-first]')?.click()
     }
     const changed = () => setFull(!!document.fullscreenElement)
     document.addEventListener('keydown', keys)
@@ -166,20 +181,13 @@ function Game() {
       case 'venus':
       case 'calibrate':
       case 'unlock':
-      case 'map':
         return <Opening {...play} />
+      case 'map':
+        return <MapView {...play} sources={sources} />
+      case 'cruise':
+        return <Cruise {...play} still={still} paused={!!overlay || !!guide} />
       case 'arrival':
-        return (
-          <article className="arrival stack">
-            <div className="eyebrow">In orbit · {date(run.target.ly)} light-years from Earth</div>
-            <h2>{run.target.name}</h2>
-            <Lumen className="float" />
-            <p className="thought">I have arrived. There is a drawing in my mail.</p>
-            <button className="action" onClick={() => act({ type: 'open' })}>
-              <Icon name="mail" /> Open letter
-            </button>
-          </article>
-        )
+        return <Arrival {...play} sources={sources} home={home} />
       case 'letter':
         return <Letter {...play} />
       case 'curve':
@@ -211,7 +219,14 @@ function Game() {
         <header className="bar">
           {run ? (
             <div className="chronometer">
-              <span className="lamp" /> {date(run.year)} <span>Earth year</span>
+              <span className="lamp" />{' '}
+              {stage === 'cruise' ? (
+                'Cruising'
+              ) : (
+                <>
+                  {date(run.year)} <span>Earth year</span>
+                </>
+              )}
             </div>
           ) : (
             <span />
@@ -308,13 +323,19 @@ function Game() {
                 )}
               </div>
             )}
-            {overlay.id === 'guide' && <Guide initial={overlay.topic} />}
+            {p && overlay.id === 'sources' && <Sources planet={p} />}
+            {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
             {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
               <Inbox atlas={overlay.id === 'atlas'} run={run} muted={!sound} />
             )}
           </Modal>
         )}
       </div>
+      {guide && (
+        <Modal label="Guide" close={() => setGuide(undefined)}>
+          <Guide initial={guide.topic} />
+        </Modal>
+      )}
     </HelpContext.Provider>
   )
 }

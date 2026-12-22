@@ -1,3 +1,4 @@
+import { planets, destination, manifest } from '../data/catalogue'
 import { BIRTH, DRAWING, LAUNCH, date, knownSignals, preview, rail, voyage } from './clock'
 import {
   bands,
@@ -48,6 +49,7 @@ type Stage =
   | 'calibrate'
   | 'unlock'
   | 'map'
+  | 'cruise'
   | 'arrival'
   | 'letter'
   | 'curve'
@@ -88,6 +90,9 @@ export interface Campaign {
   simulation: string
   seed: number
   stage: Stage
+  offered: string[]
+  pins: string[]
+  inspected: string[]
   reference: {
     earth: boolean
     venus: boolean
@@ -118,12 +123,15 @@ export function start(id: string, seed: number, practice = false): Campaign {
     seed,
     revision: 0,
     version: 1,
-    release: practice ? 'practice-1' : 'first-light-1',
+    release: practice ? 'practice-1' : manifest.id,
+    offered: practice ? [fixture.id] : planets.map((p) => p.id),
+    pins: [],
+    inspected: [],
     story: 'first-light-1',
     simulation: 'radial-1',
     stage: practice ? 'arrival' : 'wake',
     reference: { earth: false, venus: false, toggled: false, spot: 0 },
-    target: fixture,
+    target: practice ? fixture : destination(planets[0]),
     year: practice ? voyage(fixture.ly).ready : LAUNCH,
     dial: { period: 2, marked: [], gapped: false },
     comparison: resetComparison(),
@@ -190,6 +198,11 @@ export type Action =
   | { type: 'look' }
   | { type: 'reference'; band: number }
   | { type: 'moveOn' }
+  | { type: 'select'; id: string }
+  | { type: 'pin'; id: string }
+  | { type: 'inspect' }
+  | { type: 'land' }
+  | { type: 'receive' }
   | { type: 'launch' }
   | { type: 'open' }
   | { type: 'remember'; memory: Memory }
@@ -246,10 +259,43 @@ export function apply(run: Campaign, action: Action): Campaign {
       if (stage === 'earth') return patch({ stage: 'venus' })
       if (stage === 'unlock') return patch({ stage: 'map' })
       break
-    case 'launch':
-      if (stage === 'map')
-        return patch({ stage: 'arrival', year: voyage(target.ly).ready, keepsakes: ['drawing'] })
+    case 'select': {
+      const p = planets.find((p) => p.id === action.id)
+      if (stage === 'map' && run.offered.includes(action.id) && p)
+        return patch({ target: destination(p) })
       break
+    }
+    case 'pin':
+      if (stage === 'map' && run.offered.includes(action.id))
+        return patch({
+          pins: run.pins.includes(action.id)
+            ? run.pins.filter((id) => id !== action.id)
+            : [...run.pins.slice(-1), action.id],
+        })
+      break
+    case 'inspect':
+      if (!run.inspected.includes(target.id))
+        return patch({ inspected: [...run.inspected, target.id] })
+      break
+    case 'launch':
+      if (stage === 'map' && run.reference.venus) return patch({ stage: 'cruise' })
+      break
+    case 'land': {
+      const trip = voyage(target.ly)
+      if (stage === 'cruise')
+        return patch({
+          stage: 'arrival',
+          year: trip.arrival,
+          keepsakes: trip.drawing <= trip.arrival ? ['drawing'] : [],
+        })
+      break
+    }
+    case 'receive': {
+      const trip = voyage(target.ly)
+      if (stage === 'arrival' && year < trip.drawing)
+        return patch({ year: trip.drawing, keepsakes: ['drawing'] })
+      break
+    }
     case 'open':
       if (stage === 'arrival' && year >= voyage(target.ly).ready) return patch({ stage: 'letter' })
       break
