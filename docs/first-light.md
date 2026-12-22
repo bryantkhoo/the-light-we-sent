@@ -86,3 +86,11 @@ Record the build revision, release, seed, route, chosen memory, expected and act
 | L5 | Test keyboard navigation, 200% zoom, captions and reduced motion | Read the samples and dates, finish a walkthrough, exit and resume with the keyboard alone. |
 
 Ask a first-time player what they think a dip means, then invite them to find out more. Ask a returning player to locate a note without triggering a walkthrough. Record observed comprehension separately from automated results.
+
+## Planet and sky checks
+
+- [ ] Compare at least four distinct environments across Earth, Venus and the three destinations. Confirm target identity survives a reload and repeated orbit changes. Look for distinct landforms or cloud structures even in greyscale.
+- [ ] In Compare size, a two-Earth-radius disc has twice Earth's diameter. An unknown radius never turns into a measured value. Surface reconstructions stay labelled.
+- [ ] Look home from the [Proxima reference](planet-generation.md#looking-home-from-proxima-centauri). The Sun is in Cassiopeia and Earth is unresolved. Changing the seed cannot move measured stars. At home use the local Sun view, avoiding a zero-distance projection.
+- [ ] Compare two positions in the same system and one in another system. Check that nearby stars shift more than distant ones for equal transverse observer displacement. A missing distance cannot yield a spurious nearby star.
+- [ ] Open the optional guide and return to the original camera with the same time, evidence and pending mail.

@@ -28,3 +28,5 @@ Provide the tested commit, local launch instructions, screenshots, automated tes
 Use [AGENTS.md](../AGENTS.md) and the [M0–M9 backlog](backlog.md) for task order and handoff. Build the shared 12-light-year encounter first. Use the [reference boards](visuals/README.md) to review visual direction. Keep all three [signature mechanics](product.md) in the initial encounter, including the independent pier timeline, evidence revision and signal replay.
 
 Follow the [field guide](field-guide.md) from the first instrument. Default to uninterrupted play. Offer one optional first-use demonstration per concept, then leave explanations and player notes under manual control. The [signature and learning tests](first-light.md#signature-and-learning-acceptance-tests) are part of the release checks.
+
+Use [planet and sky generation](planet-generation.md) for the M3–M5 scenes. Show one world per exploration view. Carry a small local star sample, Find home and an explicitly labelled size comparison into First Light. The twelve material studies are a library of options. A full dated ephemeris is future work.

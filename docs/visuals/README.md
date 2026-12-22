@@ -1,6 +1,6 @@
 # Visual reference library
 
-These three original AI-generated concept boards contain twelve studies for *The Light We Sent*. Each board reads left to right, top to bottom. They guide composition, character and colour. Draw the final scene layers, controls, text and scientific marks separately. Keep the boards out of the shipped game bundle.
+The first three AI-generated concept boards contain twelve studies for *The Light We Sent*. Each board reads left to right, top to bottom. The fourth is a material study sheet. The fifth is a calculated star chart. They guide composition, character and colour. Draw the final scene layers, controls, text and scientific marks separately. Keep the boards out of the shipped game bundle.
 
 [Interaction and palette](../art-direction.md) · [Scene scripts](../narrative.md) · [Timing fixture](../science.md#shared-clock-test) · [Review checklist](../first-light.md)
 
@@ -42,3 +42,15 @@ The map is schematic. The illustrated 2248 ring exaggerates its radius for visib
 ## Visual review
 
 Capture the same build at 1280 × 720 and 1440 × 810. Compare the scale of the probe, room around type, the switch from sunlight to instrument marks and the visibility of uncertainty. Review 02C beside 02D and 03A beside 03D. A reader should recognise the relationship in each pair even without narration. Check focus, captions, numeric tables and reduced motion separately. The [scientific rules](../science.md) take precedence over any illustrated data or dates.
+
+## 04 · Planet materials
+
+![Twelve imagined material studies arranged in rows to compare surfaces, weather and light.](04-worlds.png)
+
+This grid is an art reference only. Each square shows an independently framed possibility. In play, frame one destination with its own sky. See the [study key and size rules](../planet-generation.md#twelve-art-studies). The stars on this sheet are decorative.
+
+## 05 · Looking home
+
+![A calculated, deliberately incomplete chart looking toward the Sun from Proxima Centauri.](05-home.svg)
+
+This chart uses 50 selected Gaia DR3 stars and adds the Sun by geometry. Keep Earth unresolved. Use the [calculation and limitations](../planet-generation.md#looking-home-from-proxima-centauri) for the home marker. Reference data and illustrations have different roles.

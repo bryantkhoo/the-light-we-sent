@@ -27,7 +27,8 @@ Play without interruption or open the [field guide](docs/field-guide.md) to insp
 | [Scientific data](docs/science.md) | Which claims can the evidence support? |
 | [Local and Azure architecture](docs/architecture.md) | How do we publish a playable universe? |
 | [First Light prototype](docs/first-light.md) | What should we test first? |
-| [Visual reference library](docs/visuals/README.md) | How should the twelve studies inform gameplay? |
+| [Planets and local skies](docs/planet-generation.md) | What can Lumen see when looking back at the Sun? |
+| [Visual reference library](docs/visuals/README.md) | How should the boards and sky chart inform gameplay? |
 | [Field guide](docs/field-guide.md) | How do players learn at their own pace? |
 | [Development backlog](docs/backlog.md) | What comes next and how is progress verified? |
 | [Repository instructions](AGENTS.md) | How should development sessions resume? |

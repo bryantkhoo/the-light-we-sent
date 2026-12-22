@@ -67,3 +67,13 @@ Give the manual topic groups for Travel and signals, Stars and orbits, Light and
 The Notes tab holds per-campaign Atlas entries, pinned guide topics, player annotations and Lumen's saved remarks. Each observation links back to its dated trace, method and source. Allow players to write, edit and remove their own notes. Never alter the original evidence. Keep private text local in First Light and out of analytics. Show “No notes yet” and an action to open the manual on a new save.
 
 Use the same guide on keyboard, touch and pointer. Label the icon “Explain this” for screen readers. Announce headings, offer a chart table, provide captions and keep the guide readable at 200% zoom. Explanation text never covers a required target. Test both a curious newcomer and a returning player who never opens help.
+
+## Optional sky note · Where is Earth?
+
+**Action.** Choose **Find home**. Look for the marked star.
+
+**Short answer.** That light is our Sun. Earth is so close to it in this view that they fit inside one pixel. From Proxima Centauri the sunlight reaching you today began its trip about four years and three months ago.
+
+**Try it.** Switch between the view from home and the view from the new system, facing the same direction. Notice which stars shift. Hold up a thumb and look through one eye, then the other. The thumb seems to move more than the distant wall. Astronomers call this effect parallax.
+
+**Go deeper.** Open the [chart](planet-generation.md#looking-home-from-proxima-centauri) and inspect the distance. A star twice as far away appears about a quarter as bright, assuming the same light output and no extra dust. Offer a labelled diagram for planet orbits. Show the actual travel time for the player's location and leave the mission clock untouched.

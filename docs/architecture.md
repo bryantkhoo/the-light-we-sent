@@ -240,3 +240,7 @@ Open engineering choices include the renderer, Azure region, public hosting conf
 Bundle the offline guide and concept IDs with a compatible story release. Persist event processing, cursor and queued mail atomically. At equal timestamps apply dated changes on Earth before selecting the reply variant, then order independent events by stable ID. Store an authored response at Earth receipt. Expose its contents only on arrival at Lumen. Preview and guide code operate on a copy of the state and cannot write receipt records.
 
 A save export includes personal notes only with a clear disclosure. Keep user preferences separate from imported saves. The offline game derives a view of known information for UI, guide, searches and accessibility text. Do not expose undiscovered story through those views.
+
+### Planet and sky exports
+
+Build [planet render profiles](planet-generation.md) from Gold properties and references. Include the profile in the planet export. For each offline route, select stars using distances and apparent brightness at the destination. Include a margin outside the camera view, preserve stable source IDs, publish catalogue epoch and document omissions. Cache the Sun separately. Derive camera-relative directions in the browser. Keep any artistic background layer separate from selectable sources.

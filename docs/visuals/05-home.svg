@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Looking home from Proxima Centauri</title>
+<desc id="desc">An illustrative 2016 epoch chart of selected Gaia sources around the direction to the Sun. Epsilon Cassiopeiae is to the right. Individual planets are unresolved.</desc>
+<rect width="1200" height="760" fill="#0D1021"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#F7F1DD">
+<text x="46" y="50" font-size="29">Looking home from Proxima Centauri</text>
+<text x="48" y="85" font-size="16" fill="#A8E4CD">4.25 LIGHT-YEARS  /  CASSIOPEIA</text>
+<text x="1150" y="85" font-size="16" text-anchor="end" fill="#ACB5C9">NORTH UP   ·   EAST LEFT   /   16° VIEW</text>
+<rect x="40" y="110" width="1120" height="540" fill="#070a17" stroke="#333651"/>
+<circle cx="540.89" cy="280.51" r="1.00" fill="#cedfff" opacity="0.55"><title>Gaia DR3 515739917727761536</title></circle>
+<circle cx="315.47" cy="263.49" r="1.98" fill="#cedfff" opacity="0.78"><title>Gaia DR3 467184316009921024</title></circle>
+<circle cx="1059.11" cy="544.59" r="1.11" fill="#cedfff" opacity="0.60"><title>Gaia DR3 509187893573911296</title></circle>
+<circle cx="71.12" cy="546.78" r="1.59" fill="#cedfff" opacity="0.70"><title>Gaia DR3 450211563029092352</title></circle>
+<circle cx="391.55" cy="446.03" r="2.20" fill="#cedfff" opacity="0.82"><title>Gaia DR3 466417441010173568</title></circle>
+<circle cx="872.11" cy="574.09" r="1.43" fill="#cedfff" opacity="0.67"><title>Gaia DR3 507862397951069312</title></circle>
+<circle cx="669.81" cy="264.25" r="1.48" fill="#cedfff" opacity="0.68"><title>Gaia DR3 515160406379886976</title></circle>
+<circle cx="847.61" cy="553.49" r="1.37" fill="#cedfff" opacity="0.65"><title>Gaia DR3 507940635072273024</title></circle>
+<circle cx="780.01" cy="204.31" r="1.52" fill="#cedfff" opacity="0.68"><title>Gaia DR3 518118951651059200</title></circle>
+<circle cx="700.18" cy="128.95" r="1.12" fill="#cedfff" opacity="0.60"><title>Gaia DR3 515661062125772160</title></circle>
+<circle cx="540.56" cy="198.09" r="1.00" fill="#cedfff" opacity="0.56"><title>Gaia DR3 516105058664378880</title></circle>
+<circle cx="525.50" cy="384.47" r="1.43" fill="#cedfff" opacity="0.67"><title>Gaia DR3 466062367476393856</title></circle>
+<circle cx="293.99" cy="189.24" r="1.00" fill="#cedfff" opacity="0.57"><title>Gaia DR3 491270252088393344</title></circle>
+<circle cx="819.29" cy="233.89" r="2.39" fill="#cedfff" opacity="0.86"><title>Gaia DR3 518125411283109120</title></circle>
+<circle cx="574.83" cy="444.56" r="1.00" fill="#cedfff" opacity="0.57"><title>Gaia DR3 465553671549240832</title></circle>
+<circle cx="1083.98" cy="563.97" r="2.98" fill="#ffdfba" opacity="0.98"><title>Gaia DR3 509342237530006016</title></circle>
+<circle cx="1002.04" cy="554.72" r="1.69" fill="#ffdfba" opacity="0.72"><title>Gaia DR3 509513349019852416</title></circle>
+<circle cx="1126.25" cy="479.00" r="4.16" fill="#cedfff" opacity="1.00"><title>Gaia DR3 510204838759030144</title></circle>
+<circle cx="338.67" cy="190.13" r="1.29" fill="#ffdfba" opacity="0.64"><title>Gaia DR3 468061417052023168</title></circle>
+<circle cx="1098.39" cy="176.55" r="1.65" fill="#cedfff" opacity="0.71"><title>Gaia DR3 524837173854646784</title></circle>
+<circle cx="1020.55" cy="307.54" r="1.58" fill="#ffdfba" opacity="0.70"><title>Gaia DR3 512446330645713152</title></circle>
+<circle cx="309.31" cy="523.30" r="1.10" fill="#cedfff" opacity="0.60"><title>Gaia DR3 463059257618907264</title></circle>
+<circle cx="618.91" cy="625.12" r="1.00" fill="#cedfff" opacity="0.57"><title>Gaia DR3 459046864814063104</title></circle>
+<circle cx="783.45" cy="337.31" r="1.05" fill="#ffdfba" opacity="0.59"><title>Gaia DR3 514844915261159936</title></circle>
+<circle cx="685.91" cy="203.08" r="1.00" fill="#cedfff" opacity="0.54"><title>Gaia DR3 515529086371772032</title></circle>
+<circle cx="429.91" cy="323.55" r="1.37" fill="#cedfff" opacity="0.65"><title>Gaia DR3 467468196170006144</title></circle>
+<circle cx="793.78" cy="217.32" r="1.88" fill="#cedfff" opacity="0.76"><title>Gaia DR3 518109468363459968</title></circle>
+<circle cx="48.00" cy="489.87" r="1.36" fill="#cedfff" opacity="0.65"><title>Gaia DR3 450345084978808704</title></circle>
+<circle cx="626.12" cy="587.48" r="1.38" fill="#ffdfba" opacity="0.66"><title>Gaia DR3 459281919785134464</title></circle>
+<circle cx="402.79" cy="522.14" r="1.05" fill="#cedfff" opacity="0.59"><title>Gaia DR3 464665678471946112</title></circle>
+<circle cx="811.93" cy="534.12" r="1.00" fill="#cedfff" opacity="0.58"><title>Gaia DR3 507960391923112704</title></circle>
+<circle cx="806.26" cy="529.45" r="1.00" fill="#cedfff" opacity="0.56"><title>Gaia DR3 507966473596728960</title></circle>
+<circle cx="680.14" cy="178.34" r="1.00" fill="#cedfff" opacity="0.56"><title>Gaia DR3 515574853541230720</title></circle>
+<circle cx="245.05" cy="492.65" r="1.00" fill="#cedfff" opacity="0.58"><title>Gaia DR3 462986037016545024</title></circle>
+<circle cx="868.40" cy="293.00" r="3.74" fill="#cedfff" opacity="1.00"><title>Gaia DR3 511974502720839040</title></circle>
+<circle cx="973.65" cy="590.02" r="1.01" fill="#cedfff" opacity="0.58"><title>Gaia DR3 506485809392070016</title></circle>
+<circle cx="651.43" cy="202.33" r="1.15" fill="#cedfff" opacity="0.61"><title>Gaia DR3 515353748626396672</title></circle>
+<circle cx="101.05" cy="602.73" r="1.50" fill="#ffdfba" opacity="0.68"><title>Gaia DR3 449793168790813184</title></circle>
+<circle cx="492.87" cy="631.31" r="1.19" fill="#cedfff" opacity="0.62"><title>Gaia DR3 464203127671604608</title></circle>
+<circle cx="329.98" cy="426.15" r="1.48" fill="#cedfff" opacity="0.68"><title>Gaia DR3 466294295706341760</title></circle>
+<circle cx="299.77" cy="203.38" r="1.54" fill="#cedfff" opacity="0.69"><title>Gaia DR3 491266541236888704</title></circle>
+<circle cx="764.45" cy="559.25" r="1.48" fill="#cedfff" opacity="0.68"><title>Gaia DR3 507517941569311744</title></circle>
+<circle cx="560.97" cy="619.20" r="1.57" fill="#ffdfba" opacity="0.69"><title>Gaia DR3 465004534208408064</title></circle>
+<circle cx="1044.69" cy="341.87" r="1.38" fill="#ffdfba" opacity="0.66"><title>Gaia DR3 512314698488438656</title></circle>
+<circle cx="494.74" cy="450.94" r="1.21" fill="#cedfff" opacity="0.62"><title>Gaia DR3 465680699502824192</title></circle>
+<circle cx="517.03" cy="383.44" r="1.00" fill="#cedfff" opacity="0.56"><title>Gaia DR3 466016256705402880</title></circle>
+<circle cx="882.83" cy="284.44" r="2.13" fill="#cedfff" opacity="0.81"><title>Gaia DR3 512167948043650816</title></circle>
+<circle cx="388.51" cy="247.83" r="1.68" fill="#ffdfba" opacity="0.72"><title>Gaia DR3 467912089628605696</title></circle>
+<circle cx="80.04" cy="227.15" r="1.32" fill="#cedfff" opacity="0.64"><title>Gaia DR3 488099359330834432</title></circle>
+<circle cx="78.46" cy="196.64" r="1.00" fill="#cedfff" opacity="0.58"><title>Gaia DR3 488163891218981632</title></circle>
+<circle cx="600" cy="380" r="6" fill="#fff5d7"/>
+<circle cx="600" cy="380" r="16" fill="none" stroke="#FFC56D"/>
+<path d="M612 369 L656 325 H693" stroke="#FFC56D" fill="none"/>
+<text x="706" y="331" font-size="23" fill="#FFC56D">Sun</text>
+<text x="706" y="357" font-size="16" fill="#D3D8E1">Earth lies inside this point</text>
+<text x="46" y="696" font-size="19">Selected Gaia DR3 stars  ·  Fixed positions at epoch 2016.0  ·  Sun added by geometry</text>
+<text x="46" y="729" font-size="16" fill="#ACB5C9">ESA / Gaia / DPAC   ·   Illustrative brightness and colour   ·   Markers enlarged for visibility</text>
+</g></svg>
