@@ -1,6 +1,6 @@
 # The Light We Sent · Technical architecture
 
-**First Light runs locally.** The browser loads the [r001 dataset](release.md), simulates the mission, and saves each journey in IndexedDB. The diagram describes a future Azure target with a Delta lakehouse for science and Lakebase for persistent game state. The episode uses neither service. No infrastructure has been deployed.
+**First Light runs locally.** The browser loads the [r001 dataset](release.md), simulates the mission, and saves each journey in IndexedDB. A [local PySpark and Delta lakehouse](../lakehouse/README.md) can regenerate the science data and build a separate research survey. See [the actual M10 results](lakehouse-run.md). The diagram describes the future Azure target with managed Delta and Lakebase. No Azure infrastructure has been deployed.
 
 **Design constraint.** A player must be able to investigate a planet, advance the clock and read a letter while Databricks jobs and SQL warehouses are stopped. A failed catalogue refresh must leave current campaigns playable.
 
@@ -156,6 +156,8 @@ Track training snapshots, code versions, parameters, metrics and artifacts in ML
 For distributed simulation, partition independent scenarios by route and seed. Aggregate counts and keep failing examples instead of storing every clock tick. Benchmark Python against Spark before scaling. Inspect shuffle, skew and task duration in Spark UI. A small catalogue alone is unlikely to justify a cluster.
 
 ## Release contract
+
+**Local implementation.** M10 rebuilds `planets.json`, `stars.json`, `kepler.json` and `manifest.json` from pinned table versions. These filenames and the [44-byte star records](release.md) match the game. `provenance.json` accompanies the immutable local copy. The story and simulated traces remain versioned TypeScript. The portable DuckDB file and HTML observatory only read the research export. Batch estimates stay in MLflow. The separate files below describe a possible larger release.
 
 Each release lives under an immutable prefix such as `releases/r001/`. The following names are proposed interfaces between data engineering and the game.
 

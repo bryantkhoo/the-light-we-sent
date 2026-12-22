@@ -11,3 +11,24 @@ coverage/
 *.local
 raw/
 saves/
+# Local science lake, database and tooling
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.sparkStaging/
+metastore_db/
+spark-warehouse/
+artifacts/
+.derby/
+mlruns/
+*.db
+*.sqlite*
+/lake/
+.databricks/
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+!*.tfvars.example

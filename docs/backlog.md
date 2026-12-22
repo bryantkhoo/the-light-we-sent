@@ -18,9 +18,9 @@
 - [x] **M8 · Persistence and recovery** — Requires M7. Verify atomic writes, export/import, pinned releases, missing assets, incompatible versions and duplicate actions. **Exit** Old saves retain dates, notes and evidence. Publish a synthetic sample save without personal data.
 - [x] **M9 · Playable handoff** — Requires M8. Review sprites, audio, pacing, focus, contrast and both desktop sizes against the boards. Exercise the mobile feasibility checks. Run the full suite, document launch instructions, screenshots, credits, actual evidence and limitations. **Exit** First Light can be completed locally. Identify any unperformed human tests. Stop here for playtesting.
 
-## Extension · local work only
+## Extension · local work and deployment preparation
 
-- [ ] **M10 · Local lakehouse** — After M9. Rebuild the curated game release with PySpark and Delta. Verify idempotent snapshots, corrections, quality checks and reproducibility. Add a measured MLflow baseline where appropriate.
+- [x] **M10 · Local lakehouse** — After M9. Rebuild the curated game release with PySpark and Delta. Verify idempotent snapshots, corrections, quality checks and reproducibility. Add a measured MLflow baseline where appropriate.
 - [ ] **M11 · Azure demo** — After M10 and explicit deployment direction. Validate Terraform and Databricks bundles, identity, Lakeflow publication, rollback and cost monitoring. Test Lakebase save conflicts separately. Follow [the platform plan](architecture.md#delivery-and-verification).
 
 ## Session handoff
@@ -45,3 +45,5 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | Correspondence and crossing | 31 unit tests and seven Chromium checks passed, including opening, moving Gaia viewpoint, reduced motion, three arrivals, keyboard and an offline upgrade from M9 with two journeys | Recheck full episode at all screen sizes | Instruments and Atlas |
 | Instruments and Atlas | 34 unit checks and 10 targeted browser checks passed, including manual Kepler spacing, preserved anchors, comparison switching, real coastline, orbit timing and the Atlas layers | First visual pass found a sound label mismatch and desktop overflow at 1440 × 810. Changes pending regression tests | Signal, pier and final visual pass |
 | Signal and pier | Build 6b9c5a75db119c54 passed 34 unit and 65 Chromium tests. [Five sizes, screenshots, new sound and M9 saves](playtest-revision.md). The preview returned all 17 resources with matching hashes. | Cross-engine follow-up and human listening | Local science lake |
+| Browser follow-up | 18 WebKit and 20 distinct Firefox checks passed. Firefox audio ran against a local stereo device. [Revised handoff](playtest-revision.md) | Native Safari, physical phones and human tests | M10 |
+| M10 | [Measured rebuild](lakehouse-run.md). Four exact output files from real Delta, 6,488 survey profiles, Gaia, Kepler and TESS. Seven Python tests, two idempotent replays, two MLflow candidates, nine independent SQL checks per program. | Experimental estimates withheld. The public data archives can change. | M11 local preparation only |

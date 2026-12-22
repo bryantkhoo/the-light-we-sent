@@ -14,7 +14,8 @@
     "preview": "vite preview",
     "listen": "node scripts/listen.mjs",
     "test:browser": "playwright test",
-    "verify:data": "node --import tsx scripts/verify.ts"
+    "verify:data": "node --import tsx scripts/verify.ts && node --import tsx scripts/flight.ts",
+    "lake:contract": "node --import tsx scripts/flight.ts --write"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.3.2",

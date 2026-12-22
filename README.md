@@ -46,6 +46,10 @@ The comparison spectra, CAL-01 exercises, planetary surfaces and correspondence 
 
 Compare the three illustrated worlds in the Atlas. [Proxima Cen b](docs/screenshots/proxima.png) has fractured ice, [Ross 128 b](docs/screenshots/14-world.png) has impact basins and [GJ 876 b](docs/screenshots/gj-876.png) has bands of storms.
 
+## Explore the science data
+
+The [local PySpark and Delta build](lakehouse/README.md) recreates the exact game files. A second program ingests the full NASA planetary catalogue, a selected Gaia field and Kepler and TESS observations. Open the generated observatory to explore the data offline, or query the same snapshots in DuckDB. [See the measured results and model evaluation](docs/lakehouse-run.md).
+
 ## Verify
 
 ```sh

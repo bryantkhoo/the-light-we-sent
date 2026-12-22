@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Observatory · The Light We Sent</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header>
+  <a class="mark" href="#worlds" aria-label="The Light We Sent, observatory home">
+    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="24" cy="24" r="13.5"/><ellipse cx="24" cy="24" rx="23" ry="6.5" transform="rotate(-32 24 24)"/>
+      <circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M36 3v8M32 7h8"/>
+    </svg>
+    The Light We Sent
+  </a>
+  <nav aria-label="Instruments">
+    <a href="#worlds">Planets</a><a href="#sky">Sky</a><a href="#curves">Light curves</a>
+    <a href="#letters">Letters</a><a href="#sources">Sources</a>
+  </nav>
+  <span class="local">Offline edition</span>
+</header>
+<main>
+  <div class="intro">
+    <div><div id="kicker" class="kicker"></div><h1></h1></div>
+    <p id="lead"></p>
+  </div>
+  <div class="deck">
+    <section aria-label="Interactive figure">
+      <div id="controls"></div>
+      <div id="plot"><canvas aria-label="Scientific plot" role="img"></canvas><div id="tip" hidden></div></div>
+      <div id="list"></div>
+      <div id="legend"></div>
+    </section>
+    <aside aria-labelledby="heading">
+      <div id="tag" class="kicker"></div><h2 id="heading"></h2><div id="facts" aria-live="polite"></div>
+      <div id="note"></div><div id="shortcuts"></div>
+    </aside>
+  </div>
+  <div id="learn"></div>
+</main>
+<footer><span>NASA Exoplanet Archive · ESA/Gaia/DPAC · NASA Kepler &amp; TESS / MAST</span><span id="stamp"></span></footer>
+<noscript>This offline report uses JavaScript to draw the charts. The same data are provided in the local SQL tables.</noscript>
+<script type="application/json" id="data">__OBSERVATIONS__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>

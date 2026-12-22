@@ -1,0 +1,243 @@
+{
+  "reader": {
+    "id": "r001",
+    "schema": 1,
+    "minimumReader": 1,
+    "parser": "catalogue.py/2",
+    "epoch": "ICRS J2016.0",
+    "simulation": "radial-1",
+    "story": "first-light-1",
+    "scenery": "worlds-1",
+    "pcToLy": 3.26156,
+    "starColumns": [
+      "source_id",
+      "ra",
+      "dec",
+      "parallax",
+      "parallax_error",
+      "phot_g_mean_mag",
+      "bp_rp"
+    ]
+  },
+  "sources": [
+    {
+      "id": "pscomppars",
+      "table": "NASA Exoplanet Archive · Planetary Systems Composite Parameters",
+      "endpoint": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+      "query": "select * from pscomppars where pl_name in ('Proxima Cen b','Ross 128 b','GJ 876 b')",
+      "retrievedUTC": "2026-12-22T15:01:41+00:00",
+      "sourceSha256": "dc1ace672136f198fe41c23b5df88df513a7533b1bfd2aa2418079eb2a2f478b",
+      "doi": "10.26133/NEA13",
+      "credit": "NASA Exoplanet Archive, IPAC/Caltech. Selected catalogue facts with original references.",
+      "terms": "https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html"
+    },
+    {
+      "id": "gaia-dr3",
+      "table": "gaiadr3.gaia_source",
+      "endpoint": "https://gea.esac.esa.int/tap-server/tap/sync",
+      "query": "SELECT source_id,ra,dec,parallax,parallax_error,phot_g_mean_mag,bp_rp FROM gaiadr3.gaia_source WHERE parallax_over_error>20 AND parallax>5 AND (phot_g_mean_mag<6.5 OR source_id IN (5853498713190525696,3796072592206250624,2603090003484152064) OR (phot_g_mean_mag<8 AND (1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',37.39232,62.67608,12)) OR 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',356.938,-0.799,12)) OR 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',163.324,14.267,12)))))",
+      "retrievedUTC": "2026-12-22T15:01:20+00:00",
+      "sourceSha256": "7ec56e56e601b1274f7dc9d80530b720916b7c4a97a66c58e32ec082cce0439a",
+      "doi": "10.1051/0004-6361/202243940",
+      "credit": "ESA/Gaia/DPAC · CC BY-NC 3.0 IGO · selected, reordered, reprojected",
+      "terms": "https://www.cosmos.esa.int/web/gaia-users/license"
+    },
+    {
+      "id": "kepler-q0",
+      "table": "KIC 11446443 · Q0 · DR25",
+      "endpoint": "https://archive.stsci.edu/missions/kepler/lightcurves/0114/011446443/kplr011446443-2009131105131_llc.fits",
+      "query": "kplr011446443-2009131105131_llc.fits",
+      "retrievedUTC": "2026-12-22T15:01:42+00:00",
+      "sourceSha256": "e1699c5dd0089c35d908b711b302f72ba974edc68e030dae3e9a65d5065f7d0c",
+      "credit": "NASA Kepler · MAST/STScI · selected numeric columns",
+      "terms": "https://archive.stsci.edu/publishing/mission-acknowledgements",
+      "parser": "kepler.py/1"
+    }
+  ],
+  "units": {
+    "sy_dist": "pc",
+    "pl_orbper": "d",
+    "pl_orbsmax": "au",
+    "pl_orbeccen": "1",
+    "pl_rade": "R⊕",
+    "pl_bmasse": "M⊕",
+    "pl_insol": "S⊕",
+    "pl_eqt": "K",
+    "st_teff": "K",
+    "st_rad": "R☉"
+  },
+  "targets": [
+    {
+      "id": "proxima-b",
+      "name": "Proxima Cen b",
+      "nasaId": "3.11922",
+      "hostId": "5853498713190525696",
+      "route": "near",
+      "material": "rift-ice"
+    },
+    {
+      "id": "ross-128-b",
+      "name": "Ross 128 b",
+      "nasaId": "3.12086",
+      "hostId": "3796072592206250624",
+      "route": "middle",
+      "material": "basalt"
+    },
+    {
+      "id": "gj-876-b",
+      "name": "GJ 876 b",
+      "nasaId": "3.10987",
+      "hostId": "2603090003484152064",
+      "route": "far",
+      "material": "giant"
+    }
+  ],
+  "simulation": {
+    "clock": {
+      "LAUNCH": 2200,
+      "CRUISE": 0.2,
+      "BIRTH": 2242,
+      "DRAWING": 2248,
+      "PIER": 2276,
+      "WINDOW": 8
+    },
+    "practice": {
+      "id": "cal-01",
+      "label": "Practice data",
+      "flux": [
+        1,
+        0.99,
+        1,
+        1,
+        1,
+        0.99,
+        1,
+        1,
+        1,
+        0.99,
+        1
+      ],
+      "gaps": [
+        3,
+        7
+      ]
+    },
+    "readings": {
+      "near": [
+        [
+          4,
+          null,
+          1
+        ],
+        [
+          5,
+          4,
+          1
+        ]
+      ],
+      "middle": [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "far": [
+        [
+          4,
+          3,
+          null
+        ],
+        [
+          5,
+          null,
+          1
+        ]
+      ]
+    },
+    "templates": {
+      "water": [
+        true,
+        true,
+        false
+      ],
+      "other": [
+        true,
+        false,
+        true
+      ]
+    },
+    "threshold": 3
+  },
+  "expected": {
+    "starCount": 7346,
+    "hashes": {
+      "stars.json": "acac8fc4184e7473df855ea70bd63867af818532438d4069346e7183fb107823",
+      "planets.json": "0c106301ea5aa34e0494e2c30e1e28b9b6215e357800b1cf6994c26ada4f8196",
+      "kepler.json": "5f4f2de8d171dd77de5aea72866c0a7aba4d62def9080e33e7c878e9a28ff7cc",
+      "manifest.json": "fa60f6b5caf94af721e9f540333d0a22fe731c6634e44e4926da5c46a7b52750"
+    },
+    "kepler": {
+      "dips": 4,
+      "days": 2.47
+    },
+    "outcomes": [
+      {
+        "route": "near",
+        "now": {
+          "sent": 2252.2464550056443,
+          "earth": 2256.4929100112886,
+          "returned": 2260.739365016933
+        },
+        "wait": {
+          "sent": 2260.2464550056443,
+          "earth": 2264.4929100112886,
+          "returned": 2268.739365016933
+        },
+        "findings": [
+          "shared",
+          "pair"
+        ]
+      },
+      {
+        "route": "middle",
+        "now": {
+          "sent": 2259.007430217711,
+          "earth": 2270.0148604354217,
+          "returned": 2281.0222906531326
+        },
+        "wait": {
+          "sent": 2267.007430217711,
+          "earth": 2278.0148604354217,
+          "returned": 2289.0222906531326
+        },
+        "findings": [
+          "shared",
+          "faded"
+        ]
+      },
+      {
+        "route": "far",
+        "now": {
+          "sent": 2276.1911475891134,
+          "earth": 2291.429377106936,
+          "returned": 2306.6676066247587
+        },
+        "wait": {
+          "sent": 2284.1911475891134,
+          "earth": 2299.429377106936,
+          "returned": 2314.6676066247587
+        },
+        "findings": [
+          "pair",
+          "partial"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+THE LIGHT WE SENT     /     OBSERVATORY
+
+Open observatory.html in a browser. It carries a copy of the plotted data.
+If your browser limits local documents, run this in the extracted folder
+
+    python3 -m http.server 4150 --bind 127.0.0.1
+
+Then open http://127.0.0.1:4150/observatory.html
+
+Search for Ross 128 b. Follow the link to its star. Under Letters, compare
+the year Amara hears from Lumen with and without the extra observation.
+Under Light curves, use Next dip on the Kepler record.
+
+For SQL, open first-light.duckdb in DuckDB 1.5.6 or later. Try the statements
+in queries.sql. The same tables are available in parquet/. Delta tables
+with their transaction logs are in delta/. These contain two snapshots.
+Use the survey identifier in report.json when filtering the Gold tables.
+
+The game reads a much smaller pinned set under serving/releases/r001/.
+The JSON snapshot receipts identify the archives. The original CSV and
+FITS downloads, local MLflow store and all player data are excluded.
+See lakehouse.md and https://github.com/bryantkhoo/the-light-we-sent
+for the Python pipeline and the rebuild instructions.
+
+Noncommercial prototype. See credits.txt and Sources in the observatory.
+Gaia data and derived charts use CC BY-NC 3.0 IGO. The two additional light
+curves are NASA TESS products from MAST at STScI. Funding for TESS is
+provided by the NASA Explorer Program. No archive endorses this project.
