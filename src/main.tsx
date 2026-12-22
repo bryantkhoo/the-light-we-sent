@@ -10,13 +10,16 @@ import { Sources } from './ui/Sources'
 import { Home } from './ui/Home'
 import { planetFor } from './data/catalogue'
 import { Sky } from './art/Sky'
+import { Picture } from './art/Picture'
 import { Title } from './art/Title'
 import { chime, enableSound } from './art/score'
 import { date } from './engine/clock'
 import type { Campaign } from './engine/campaign'
+import { Offline, useOffline } from './ui/Offline'
 import { useSession } from './session'
 import { preference, remember } from './storage'
 import { Icon } from './ui/Icon'
+import { Library, Recovery } from './ui/Backups'
 import { Guide } from './ui/Guide'
 import { HelpContext, Learning, OpenGuide } from './ui/Help'
 import type { Topic } from './data/topics'
@@ -32,6 +35,7 @@ import './navigation.css'
 import './worlds.css'
 import './correspondence.css'
 import './guide.css'
+import './backups.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
@@ -40,7 +44,7 @@ function Modal({
   children,
 }: {
   label: string
-  close: () => void
+  close?: () => void
   children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -56,14 +60,16 @@ function Modal({
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault()
-        close()
+        close?.()
       }}
     >
       <div className="row spread dialogheader">
         <small className="eyebrow">Lumen · {label}</small>
-        <button aria-label="Close" onClick={close}>
-          <Icon name="close" />
-        </button>
+        {close && (
+          <button aria-label="Close" onClick={close}>
+            <Icon name="close" />
+          </button>
+        )}
       </div>
       <div className="dialogbody">{children}</div>
     </dialog>
@@ -100,7 +106,13 @@ function localTopic(stage?: Campaign['stage']): Topic {
 }
 
 function Game() {
-  const { run, act, begin, resume, loading, saves, dirty, error, flush } = useSession()
+  const session = useSession()
+  const offline = useOffline()
+  const { run, act, begin, resume, loading, saves, dirty, error } = session
+  const leave = () => {
+    setGuide(undefined)
+    setOverlay(undefined)
+  }
   const [overlay, setOverlay] = useState<Overlay>()
   const [sound, setSound] = useState(false)
   const [still, setStill] = useState(
@@ -151,8 +163,8 @@ function Game() {
     if (!stage) next?.focus()
     else (visible && next ? next : main).focus({ preventScroll: true })
     if (['letter', 'coda', 'spectrum', 'atlas'].includes(stage ?? '')) chime()
-  }, [stage, loading])
-  useEffect(() => {
+  }, [stage, run?.id, loading])
+  useLayoutEffect(() => {
     function keys(e: KeyboardEvent) {
       if (
         e.ctrlKey ||
@@ -160,6 +172,7 @@ function Game() {
         e.altKey ||
         e.repeat ||
         guide ||
+        error ||
         e.target instanceof HTMLTextAreaElement ||
         e.target instanceof HTMLSelectElement ||
         (e.target instanceof HTMLInputElement && e.target.type !== 'range')
@@ -200,7 +213,11 @@ function Game() {
               Continue
             </button>
           ) : null}
-          <button className={saves.length ? 'new' : 'action'} disabled={loading} onClick={begin}>
+          <button
+            className={saves.length ? 'new' : 'action'}
+            disabled={loading || dirty}
+            onClick={begin}
+          >
             {saves.length ? 'New game' : 'Begin'}
           </button>
         </Title>
@@ -248,10 +265,12 @@ function Game() {
   return (
     <HelpContext.Provider value={{ explain, enabled, reset, active: guide?.topic }}>
       <div
+        data-offline={offline.status}
         className={
           'game ' + (still ? 'still ' : '') + (stage ? (tool ? 'analysis' : 'space') : 'landing')
         }
       >
+        {!run && <Picture id="first-light" cover alt="" />}
         <Sky quiet={!stage || tool} />
         <header className="bar">
           {run ? (
@@ -309,20 +328,22 @@ function Game() {
           </nav>
         </header>
         <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
-          <div key={stage ?? 'title'} className="scene">
+          <div key={run ? run.id + '-' + stage : 'title'} className="scene">
             {showScreen()}
           </div>
         </main>
-        {error ? (
-          <div className="error" role="alert">
-            Unsaved · {error}
-            <button onClick={flush}>Retry</button>
-          </div>
-        ) : null}
+        {session.temporary && (
+          <div className="temporary">Temporary session · Export your journey in Settings</div>
+        )}
+        {!run && session.unreadable.length > 0 && (
+          <button className="temporary" onClick={settings}>
+            A saved journey needs attention · Open settings
+          </button>
+        )}
         {overlay && (
           <Modal label={overlay.id} close={() => setOverlay(undefined)}>
             {overlay.id === 'settings' && (
-              <div className="stack">
+              <div className="stack settings-list">
                 <h2>Settings</h2>
                 <button
                   aria-pressed={still}
@@ -349,23 +370,8 @@ function Game() {
                     Save and exit
                   </button>
                 )}
-                {saves.length > 0 && (
-                  <details>
-                    <summary>Saved journeys</summary>
-                    {saves.map((s) => (
-                      <button
-                        key={s.id}
-                        disabled={dirty}
-                        onClick={() => {
-                          resume(s)
-                          setOverlay(undefined)
-                        }}
-                      >
-                        {s.target.name} · {date(s.year)} · {s.stage}
-                      </button>
-                    ))}
-                  </details>
-                )}
+                <Library session={session} close={leave} />
+                <Offline {...offline} />
               </div>
             )}
             {p && overlay.id === 'sources' && <Sources planet={p} />}
@@ -384,6 +390,11 @@ function Game() {
               demo={guide.demo}
               close={() => setGuide(undefined)}
             />
+          </Modal>
+        )}
+        {error && (
+          <Modal label="Local storage">
+            <Recovery session={session} leave={leave} />
           </Modal>
         )}
       </div>

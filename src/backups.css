@@ -1,0 +1,72 @@
+.library {
+  width: 100%;
+  font-size: 0.95rem;
+}
+.library h3 {
+  margin-bottom: 0.55em;
+}
+.library .slot {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.25em;
+  border-top: 1px solid #343e57;
+  padding-top: 0.8em;
+}
+.library .slot small {
+  font-size: 0.84rem;
+}
+.library .slot:has(:last-child:hover) {
+  color: var(--gold);
+}
+.file {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  color: var(--mint);
+  min-height: 44px;
+  padding: 8px;
+  cursor: pointer;
+}
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.file:focus-within {
+  outline: 2px solid var(--gold);
+}
+.library [role='alert'],
+.recover {
+  color: var(--coral);
+  margin-top: 1em;
+}
+.import-review {
+  margin-top: 1em;
+  padding: 1em;
+  border-left: 1px solid var(--gold);
+  background: #11172c;
+}
+dialog[aria-label='Local storage'] {
+  width: min(600px, 96vw);
+}
+.temporary {
+  color: var(--gold);
+  background: #251f24;
+  font-size: 0.9em;
+  text-align: center;
+  padding: 0.3em;
+}
+.settings-list {
+  gap: 0.6em;
+}
+dialog[aria-label='settings'] .dialogbody {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+dialog[aria-label='settings'] :focus {
+  scroll-margin-block: 5rem 1rem;
+}

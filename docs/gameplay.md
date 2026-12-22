@@ -69,6 +69,12 @@ The following is a playable design proposal for [First Light](first-light.md). U
 
 Opening the Atlas, editing an unsent draft, reading help or cancelling a preview never advances time. Back from COMPOSE returns to DECIDE before the window is spent and REVIEW afterwards. Revisiting REVIEW never charges time again. Resume at the last committed state with instrument selections restored. If persistence fails, preserve the draft and retry the same action ID.
 
+### Local saves in First Light
+
+A turn that sends a message, advances the clock or commits a reading waits for a successful write. The browser commits a single record with the campaign ID, revision and complete outcome. A retry uses that same revision and report ID. Across tabs, keep a conflicting draft as a new journey or reload the newer revision. If storage is disabled, players can explicitly continue in memory and export a backup before leaving.
+
+Settings lists journeys and provides local JSON import and export. The [sample backup](examples/meridian.json) starts after the eight-year wait. The reader checks the selected release, evidence, dates and message history against a deterministic replay. A valid import gets its own ID. Invalid or incompatible local records remain untouched and can be exported. Keep the matching game files for unsupported versions. First Light reads version 1 with the released `r001` or `practice-1` snapshots, story `first-light-1` and clock `radial-1`. The reader cannot reconstruct data missing from intermediate development builds.
+
 ### Photometer exercise
 
 Use the [calibration fixture](science.md#instrument-fixtures) for the first puzzle. Its walkthrough is optional. The player chooses two dips to propose a separation. A dial folds all samples into one cycle. Its range is 1–10 days with 0.1-day steps and a separate fine step of 0.01 day. Mark which cycles the samples came from. Keep gaps visible.

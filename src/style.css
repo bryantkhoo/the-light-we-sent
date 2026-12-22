@@ -171,6 +171,7 @@ small,
   overflow: hidden;
 }
 .game:before,
+.cover-art,
 .sky {
   content: '';
   position: absolute;
@@ -192,8 +193,34 @@ small,
 .game.analysis:before {
   background: radial-gradient(ellipse at 50% 39%, #0f2729, #071518 62%, #040e14);
 }
-.game.landing:before {
-  background: center 73% / cover no-repeat url('/art/first-light.png');
+.cover-art {
+  object-fit: cover;
+  object-position: center 73%;
+}
+.missing-art {
+  padding: 1em;
+  background: #0b142a;
+  color: var(--paper);
+  max-width: 45ch;
+  font-size: 0.92rem;
+}
+.landing > .missing-art,
+.opening > .missing-art {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  z-index: 5;
+}
+.opening > .missing-art {
+  top: 5vh;
+  bottom: auto;
+}
+@media (max-width: 800px) {
+  .opening > .missing-art {
+    position: relative;
+    right: auto;
+    top: auto;
+  }
 }
 .landing .sky {
   opacity: 0.65;
@@ -778,8 +805,8 @@ dialog[open] {
   .begin {
     top: 61%;
   }
-  .game.landing:before {
-    background-position: center 67%;
+  .cover-art {
+    object-position: center 67%;
   }
   .bar {
     padding-block: 0.25rem;

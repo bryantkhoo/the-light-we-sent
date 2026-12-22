@@ -4,11 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#090b19" />
-    <link rel="icon" href="/lumen.svg">
+    <link rel="icon" href="/lumen.svg" />
+    <style>
+      #initial {
+        margin: 22vh auto 0;
+        text-align: center;
+        padding: 1rem;
+        font: 1rem/1.7 monospace;
+        max-width: 53ch;
+      }
+      #initial img {
+        margin: auto;
+      }
+    </style>
     <title>The Light We Sent · First Light</title>
   </head>
-  <body style="margin:0;background:#080916;color:#fff2ce">
-    <div id="root"></div>
+  <body style="margin: 0; background: #080916; color: #fff2ce">
+    <div id="root">
+      <section id="initial">
+        <img src="/lumen.svg" alt="" width="42" height="42" />
+        <p role="status">Opening First Light…</p>
+        <p id="startup-help" hidden>
+          If the game stays here, a local file may be missing. Restore the complete build and
+          <a href="" style="color: #baf4da">try again</a>. Your saved journeys stay on this device.
+        </p>
+      </section>
+    </div>
+    <script>
+      setTimeout(() => document.getElementById('startup-help')?.removeAttribute('hidden'), 1600)
+    </script>
     <noscript>First Light needs JavaScript to render its sky and instruments.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

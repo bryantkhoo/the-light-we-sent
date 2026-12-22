@@ -33,6 +33,12 @@ test('Require positive, unambiguous Gaia distances and exact integer identifiers
 test('Release rejects missing evidence, mismatched references and faulty units', () => {
   assert.throws(() => validateRelease(manifest, raw.slice(0, 2), stars), /three distinct/)
   assert.throws(() => validateRelease({ ...manifest, minimumReader: 2 }, raw, stars), /Unsupported/)
+  const missing = structuredClone(manifest)
+  missing.sources = missing.sources.filter((s) => s.id !== 'kepler-q0')
+  assert.throws(() => validateRelease(missing, raw, stars), /Missing source · kepler-q0/)
+  const hashes = structuredClone(manifest)
+  hashes.sha256['stars.json'] = ''
+  assert.throws(() => validateRelease(hashes, raw, stars), /Incomplete release hashes/)
   const broken = structuredClone(raw)
   broken[0].properties.pl_orbper.url = ''
   assert.throws(() => validateRelease(manifest, broken, stars), /Missing source · proxima-b/)

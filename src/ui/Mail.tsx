@@ -1,3 +1,4 @@
+import { Picture, usePicture } from '../art/Picture'
 import { Globe } from '../art/Globe'
 import { annotations, leads, reflections } from '../engine/story'
 import { WorldView } from './WorldView'
@@ -26,6 +27,8 @@ import { Icon } from './Icon'
 
 export function Whale({ second = false }: { second?: boolean }) {
   const [big, setBig] = useState(false)
+  const { image, warning } = usePicture(second ? 'return' : 'whale')
+  if (warning) return warning
   return (
     <button
       className={'whale' + (big ? ' enlarge' : '')}
@@ -33,14 +36,7 @@ export function Whale({ second = false }: { second?: boolean }) {
       aria-label={second ? 'Enlarge second drawing' : 'Enlarge drawing'}
       aria-pressed={big}
     >
-      <img
-        src={second ? '/art/return.png' : '/art/whale.png'}
-        alt={
-          second
-            ? 'Two blue whales leap beneath a gold star.'
-            : 'A smiling blue crayon whale under the sun, drawn on torn paper'
-        }
-      />
+      <img {...image} />
     </button>
   )
 }
@@ -347,8 +343,8 @@ export function Inbox({
           {(open === 'earth' || open === 'venus') && (
             <section className="stack">
               <h2>{open === 'earth' ? 'Earth' : 'Venus'}</h2>
-              <img
-                src={'/art/' + open + '.png'}
+              <Picture
+                id={open}
                 alt={
                   open === 'earth'
                     ? 'The blue edge of Earth above clouds and ocean'
@@ -483,7 +479,7 @@ export function Ending({ run, act, open, exit }: Play & { open: () => void; exit
   return (
     <article className="ending stack">
       <div className="coast">
-        <Harbour rail={run.reply!.rail} />
+        <Harbour rail={run.reply!.rail} decorative />
       </div>
       <div className="eyebrow">Lumen · First Light · {date(run.reply!.reaches)}</div>
       <h2>{reflection[0]}</h2>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { earth, venus } from '../data/practice'
 import type { Play } from '../session'
+import { usePicture } from '../art/Picture'
 import { Lumen } from '../art/Lumen'
 import { Icon } from './Icon'
 import { Help } from './Help'
@@ -193,11 +194,13 @@ export function Opening({ run, act }: Play) {
   const { stage } = run
   const blue = stage === 'wake' || stage === 'home' || stage === 'earth'
   const lines = stage === 'calibrate'
+  const { image, warning } = usePicture(blue ? 'earth' : 'venus')
   return (
     <article className={'opening ' + (lines ? 'comparing' : '')}>
+      {warning}
       <div className="tableau" aria-hidden="true">
         <div className="look-frame">
-          <img className="limb" src={'/art/' + (blue ? 'earth' : 'venus') + '.png'} alt="" />
+          {!warning && <img className="limb" {...image} alt="" />}
           {lines && (
             <svg className="contours" viewBox="0 0 1672 941">
               {Array.from({ length: 55 }, (_, i) => (

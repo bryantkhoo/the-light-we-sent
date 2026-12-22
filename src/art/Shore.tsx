@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { stream as random } from '../engine/random'
 import { Icon } from '../ui/Icon'
+import { usePicture } from './Picture'
 import type { Campaign } from '../engine/campaign'
 type Rail = NonNullable<Campaign['reply']>['rail']
 
-export function Harbour({ rail }: { rail: Rail }) {
+export function Harbour({ rail, decorative }: { rail: Rail; decorative?: boolean }) {
+  const { image, warning } = usePicture('harbour')
+  if (warning) return decorative ? null : warning
   const wood = rail === 'timber'
   const posts = [351, 375, 405, 441, 484, 536, 604, 687]
   const y = (x: number) => Math.round(267 + (x - 351) * 0.062)
   const h = (x: number) => Math.round(14 + (x - 351) * 0.059)
   return (
     <figure className="harbour" aria-label={`Sunset at Amara’s pier with a ${rail} railing`}>
-      <img src="/art/harbour.png" alt="Waves below the harbour at sunset" />
+      <img {...image} />
       <svg viewBox="0 0 800 450" shapeRendering="crispEdges" aria-hidden="true">
         {posts.map((x, i) => {
           const w = wood ? 3 + Math.floor(i * 0.6) : i > 5 ? 4 : 2

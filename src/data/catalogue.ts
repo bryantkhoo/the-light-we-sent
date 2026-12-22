@@ -76,6 +76,7 @@ export function validateRelease(
   catalogue: Star[],
 ): Planet[] {
   if (
+    meta.id !== 'r001' ||
     meta.schema !== 1 ||
     meta.minimumReader > 1 ||
     meta.pcToLy !== 3.26156 ||
@@ -85,15 +86,23 @@ export function validateRelease(
     meta.scenery !== 'worlds-1'
   )
     throw new Error('Unsupported release · ' + meta.id)
-  for (const id of ['gaia-dr3', 'pscomppars']) {
+  const expectedFiles = ['kepler.json', 'planets.json', 'stars.json'] as const
+  if (
+    !meta.sha256 ||
+    Object.keys(meta.sha256).length !== expectedFiles.length ||
+    expectedFiles.some((file) => !/^[0-9a-f]{64}$/.test(meta.sha256[file]))
+  )
+    throw new Error('Incomplete release hashes')
+  for (const id of ['gaia-dr3', 'pscomppars', 'kepler-q0']) {
     const source = meta.sources.find((s) => s.id === id)
     if (
       !source?.credit ||
       !source.terms?.startsWith('https://') ||
       !source.query ||
       !source.retrievedUTC ||
-      !source.sourceSha256 ||
-      !source.doi
+      !/^[0-9a-f]{64}$/.test(source.sourceSha256) ||
+      !source.endpoint.startsWith('https://') ||
+      (id !== 'kepler-q0' && !source.doi)
     )
       throw new Error('Missing source · ' + id)
   }

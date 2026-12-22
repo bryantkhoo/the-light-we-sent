@@ -1,0 +1,130 @@
+{
+  "id": "meridian-example",
+  "seed": 12,
+  "revision": 10,
+  "version": 1,
+  "release": "practice-1",
+  "offered": [
+    "test-12"
+  ],
+  "pins": [],
+  "inspected": [],
+  "story": "first-light-1",
+  "simulation": "radial-1",
+  "stage": "transit",
+  "reference": {
+    "earth": false,
+    "venus": false,
+    "toggled": false,
+    "spot": 0
+  },
+  "target": {
+    "id": "test-12",
+    "name": "Meridian b",
+    "host": "Meridian",
+    "ly": 12,
+    "route": "middle"
+  },
+  "year": 2268,
+  "angle": 0,
+  "model": {
+    "release": "practice-1",
+    "id": "test-12",
+    "generator": "worlds-1",
+    "family": "basalt",
+    "relief": 569510791,
+    "craters": 1794995306,
+    "clouds": 3883359368,
+    "storms": 643967500,
+    "tilt": 0.2133148418739438,
+    "cloudCover": 0.2547079964913428,
+    "radius": null,
+    "glow": 0.8,
+    "starWidth": null,
+    "starK": null,
+    "geometry": "Illustrative phase and tilt"
+  },
+  "keplerDial": {
+    "period": 3,
+    "index": 108
+  },
+  "dial": {
+    "period": 4,
+    "marked": [
+      1,
+      5,
+      9
+    ],
+    "gapped": false
+  },
+  "comparison": {
+    "selected": 2,
+    "ref": "water",
+    "marks": {
+      "0": "mismatch",
+      "1": "mismatch",
+      "2": "match"
+    }
+  },
+  "observations": [
+    {
+      "id": "test-12-spectrum-1",
+      "status": "simulated",
+      "target": "test-12",
+      "year": 2260,
+      "values": [
+        4,
+        1,
+        1
+      ],
+      "finding": "shared",
+      "reference": "water",
+      "marks": [
+        "match",
+        "mismatch",
+        "match"
+      ]
+    },
+    {
+      "id": "test-12-spectrum-2",
+      "status": "simulated",
+      "target": "test-12",
+      "year": 2268,
+      "values": [
+        1,
+        1,
+        1
+      ],
+      "finding": "faded",
+      "prior": "test-12-spectrum-1",
+      "reference": "water",
+      "marks": [
+        "mismatch",
+        "mismatch",
+        "match"
+      ]
+    }
+  ],
+  "draft": {
+    "personal": true,
+    "uncertain": false,
+    "picture": false
+  },
+  "keepsakes": [
+    "drawing"
+  ],
+  "memory": "sound",
+  "calibration": "candidate",
+  "report": {
+    "id": "meridian-example-report-1",
+    "recorded": 2268,
+    "reaches": 2280,
+    "memory": "sound",
+    "text": "The mark faded when I looked again. I’ve sent you both pictures. Will you let me hear the water where you live?",
+    "finding": "faded",
+    "attachments": [
+      "test-12-spectrum-1",
+      "test-12-spectrum-2"
+    ]
+  }
+}
