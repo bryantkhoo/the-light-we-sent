@@ -72,9 +72,33 @@ for (const p of planets)
         await page.reload()
         await hit('Continue')
         await expect(main).toContainText(reflections[memory][1])
+        const bulletin = returned >= PIER + p.ly
+        const beforeReplay = await saved(page)
+        await hit('Replay the years')
+        const dates = main.getByRole('navigation', { name: 'Letters in time order' })
+        await expect(button('Play replay')).toHaveCount(0)
+        await expect(dates.getByText('Pier news')).toHaveCount(bulletin ? 1 : 0)
+        await expect(dates.getByText('In my inbox')).toHaveCount(wait || p.route === 'far' ? 1 : 0)
+        await hit(date(sent) + ' My letter')
+        await expect(main.locator('.years-model')).toContainText(
+          memory === 'drawing' ? 'Reconstruction' : 'Simulated evidence',
+        )
+        await hit(date(received) + ' She reads it')
+        await expect(main).toContainText('Amara on Earth · age ' + Math.floor(received - BIRTH))
+        await expect(main).toContainText(
+          memory === 'sound'
+            ? 'record the sea'
+            : memory === 'drawing'
+              ? 'another whale'
+              : 'in the margin',
+        )
+        await hit(date(returned) + ' Her reply')
+        await expect(main).toContainText('she was ' + Math.floor(returned - BIRTH) + ' on Earth')
+        await expect(main).toContainText('I see Earth as it was in ' + date(received))
+        await key('Escape')
+        expect(await saved(page)).toEqual(beforeReplay)
         await hit('Reopen the Atlas')
         const mail = modal.locator('.mailrow')
-        const bulletin = returned >= PIER + p.ly
         await expect(mail).toHaveCount(bulletin ? 4 : 3)
         await expect(button('Amara’s answer')).toHaveCount(1)
         await expect(button('Letter to Earth')).toHaveCount(1)

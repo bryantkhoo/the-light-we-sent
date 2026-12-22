@@ -8,7 +8,7 @@ You are Lumen, an intelligence sent into interstellar space carrying Earth's bio
 
 [![The title and Lumen above the night side of Earth, captured in the game](docs/screenshots/revision/01-title.png)](docs/playtest-revision.md)
 
-Choose **Enable sound** on the title screen for the six-part score. [See the revised flight, instruments and pier](docs/playtest-revision.md).
+Choose **Enable sound** on the title screen for the six-part score. After the reply, choose **Replay the years** to follow each letter and see how old Amara is when it arrives. [See the revised flight, instruments and pier](docs/playtest-revision.md).
 
 ## Run locally
 
@@ -48,7 +48,7 @@ Compare the three illustrated worlds in the Atlas. [Proxima Cen b](docs/screensh
 
 ## Explore the science data
 
-The [local PySpark and Delta build](lakehouse/README.md) recreates the exact game files. A second program ingests the full NASA planetary catalogue, a selected Gaia field and Kepler and TESS observations. Open the generated observatory to explore the data offline, or query the same snapshots in DuckDB. [See the measured results and model evaluation](docs/lakehouse-run.md).
+The [local PySpark and Delta build](lakehouse/README.md) recreates the exact game files. A second program ingests the full NASA planetary catalogue, a selected Gaia field and Kepler and TESS observations. Open the generated observatory to explore the data offline, or query the same snapshots in DuckDB. [See the measured results and model evaluation](docs/lakehouse-run.md). For a portable local copy, [back up the source files, receipts and Delta history](lakehouse/README.md#private-backup-with-original-downloads).
 
 The [Databricks job guide](lakehouse/databricks/README.md) shows how to rehearse publication with an in-memory Blob emulator. [Terraform checks](infra/README.md) run against mocked providers. No Azure deployment is needed.
 

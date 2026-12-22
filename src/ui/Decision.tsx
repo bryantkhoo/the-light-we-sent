@@ -75,7 +75,7 @@ export function Decision({ run, act }: Play) {
           </div>
           <p aria-live="polite">
             <span className="age-line">
-              She wrote at <b>6</b>. At delivery she’d be{' '}
+              Amara wrote to me when she was six. She’d read my letter at{' '}
               <b key={chosen.earth}>{Math.floor(chosen.earth - BIRTH)}</b>.
             </span>
           </p>

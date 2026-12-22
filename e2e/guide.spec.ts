@@ -178,7 +178,7 @@ test('L4 · offline dip search, pin, private text and linked trace survive indep
   await key('Escape')
   await hit('Settings')
   await modal.getByText('Saved journeys').click()
-  await hit(/Meridian b · 2260 · decide/)
+  await hit(/Meridian b · 2260 · Write now or wait/)
   await hit('Guide')
   await hit('Notes')
   await expect(modal).toContainText(annotation)

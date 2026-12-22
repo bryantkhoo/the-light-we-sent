@@ -34,6 +34,9 @@ A question mark offers a short explanation. The Guide has demonstrations,
 controls and private notes. Reading takes no mission time. It's fine to
 say the evidence is inconclusive.
 
+After Amara replies, choose Replay the years on the shore or in Mail.
+Drag the date to see how long each letter took to reach the other end.
+
 Each new game has its own save. Settings → Export journey makes a backup,
 including your private notes. Make one before clearing browser data.
 Import journey creates a separate save. The optional meridian.json sample

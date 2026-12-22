@@ -24,6 +24,7 @@ import { Credits } from './ui/Credits'
 import { useSession } from './session'
 import { preference, remember } from './storage'
 import { Icon } from './ui/Icon'
+import { stageNames } from './ui/stages'
 import { Library, Recovery } from './ui/Backups'
 import { Guide } from './ui/Guide'
 import { HelpContext, Learning, OpenGuide } from './ui/Help'
@@ -39,6 +40,7 @@ import './opening.css'
 import './navigation.css'
 import './worlds.css'
 import './correspondence.css'
+import './years.css'
 import './guide.css'
 import './backups.css'
 import './responsive.css'
@@ -403,7 +405,7 @@ function Game() {
               )}
             </nav>
           </header>
-          <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
+          <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stageNames[stage] : 'Title'}>
             <div key={run ? run.id + '-' + stage : 'title'} className="scene">
               <Covered.Provider value={hidden || !!overlay || !!guide || !!error}>
                 {showScreen()}

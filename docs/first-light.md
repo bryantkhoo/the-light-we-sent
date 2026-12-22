@@ -83,11 +83,13 @@ Record the build revision, release, seed, route, chosen memory, expected and act
 | S3 | Inspect a destination, complete an unrelated calibration, then record the Middle follow-up | No transferred period. The weak feature fades. Both traces remain available and the landscape remains labelled. |
 | S4 | Play both eight-year choices from the same 12-light-year save | Pier changes in 2276 regardless. The early reply arrives before the 2288 bulletin. The later reply arrives after it. Replay preserves original captions and artwork. |
 | S5 | Ignore the personal letter while advancing a test clock | The pier change and bulletin still occur. No duplicate after reload or reference in the guide before receipt. |
+| S6 | Open **Replay the years** from the shore and from Mail. Step through the dated stops, rewind, then reopen a letter. | The ages follow the original recording and reception dates. The light reaching Lumen agrees with the ship’s position. No pending bulletin appears. All captions get at least 4.5 seconds during continuous play. The saved journey is unchanged. |
 | L1 | Complete the episode with all demonstrations declined | No explanation blocks progress. Commit dates, sources and uncertainty remain visible. |
 | L2 | Dismiss one offer, reload, revisit the same tool on another target and start another campaign | No repeated invitation. Guide remains available. Manual reset enables first-use offers again. |
 | L3 | Use Explain this on the eight-year preview, replay a lesson and close it | Same selection, focus, unsent draft, time, available window and evidence as before. |
 | L4 | Search “dip” offline, pin an entry, add a note and reload | Reopen from Notes, edit and remove the annotation without changing the source or another campaign. |
 | L5 | Test keyboard navigation, 200% zoom, captions and reduced motion | Read the samples and dates, finish a walkthrough, exit and resume with the keyboard alone. |
+| L6 | Press ? or choose **Why two dates?** in the replay. Close the lesson and try reduced motion. | The age lesson pauses playback without changing the selected year. Manual controls still reach every stop. The model label stays clear of both the planet and the date controls. |
 
 Ask a first-time player what they think a dip means, then invite them to find out more. Ask a returning player to locate a note without triggering a walkthrough. Record observed comprehension separately from automated results.
 

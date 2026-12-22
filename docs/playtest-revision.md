@@ -11,12 +11,32 @@ A playthrough starts in 2200. The dates belong to the story. Reading, moving a d
 3. Pick the first and last dips in the Kepler light curve. Four dips span three intervals. Predict where the next dip would fall and compare the two gas patterns at your destination. A missing band leaves a different kind of uncertainty from a clear one.
 4. Scrub the orbit in the Atlas. The planet moves faster when it passes closer to its star. Try **Compare size** to see the difference between apparent size in the camera and physical radius on a common scale.
 5. Try two journeys to Ross 128 b. Ask for the sound of the ocean in both. Send the first letter immediately, then spend eight years on another reading in the second. Compare the recording dates, Amara’s replies and the railing. **Watch the tide** keeps a later bulletin separate from the first recording.
+6. After a reply, choose **Replay the years**. Follow a letter from Earth to Lumen and back. At each end compare the replay year, the year of the light reaching the ship and Amara’s age. The top bar stays on the actual date of the journey.
 
 | The question | First look at the measurements |
 | --- | --- |
 | [![Amara’s drawing and letter](screenshots/revision/09-whale.png)](screenshots/revision/09-whale.png) | [![Four dips in the real Kepler curve](screenshots/revision/12-kepler.png)](screenshots/revision/12-kepler.png) |
 | **A common scale** | **The shore after the reply** |
 | [![The Earth and Ross 128 b side by side](screenshots/revision/16-size.png)](screenshots/revision/16-size.png) | [![The harbour and its dated attachment](screenshots/revision/22b-tide.png)](screenshots/revision/22b-tide.png) |
+
+## The years between us
+
+Start the replay from the shore or Mail. The upper clock stays on your journey. The lower year moves along the chart. Watch the drawing catch the probe, then follow the dashed line back to Earth. **Why two dates?** explains how a birthday on Earth can pass long before Lumen sees it.
+
+<details>
+<summary>Check the six possible timelines after playing</summary>
+
+Each cell shows Amara’s age on Earth when the event occurs. The reply keeps the age at which she recorded it, even after the return journey. The model assumes she replies immediately.
+
+| Destination | Reads the first letter | Lumen receives her reply | Reads after one more observation | Lumen receives the later reply |
+| --- | --- | --- | --- | --- |
+| Proxima Cen b | 14 in 2256.49 | 18 in 2260.74 | 22 in 2264.49 | 26 in 2268.74 |
+| Ross 128 b | 28 in 2270.01 | 39 in 2281.02 | 36 in 2278.01 | 47 in 2289.02 |
+| GJ 876 b | 49 in 2291.43 | 64 in 2306.67 | 57 in 2299.43 | 72 in 2314.67 |
+
+For GJ 876 b the drawing catches Lumen in 2260, before arrival in 2276.19. If you write immediately, the harbour bulletin reaches Lumen in 2291.24, just before Amara gets your letter in 2291.43. The replay briefly holds the bulletin so both events are legible. [How the graph works](science.md#reading-the-letter-replay).
+
+</details>
 
 ## Compatibility
 

@@ -36,7 +36,7 @@ test('Wake through map by keyboard, with a wrong observation and a paused compar
   await key('Enter')
   await heading(/When you write/)
   await key('Enter')
-  await expect(page.getByRole('main')).toHaveAccessibleName('First Light · map')
+  await expect(page.getByRole('main')).toHaveAccessibleName('First Light · Choosing a star')
   await page.getByRole('button', { name: 'Atlas' }).click()
   await expect(page.getByRole('button', { name: /Venus · Reference/ })).toBeVisible()
   await page.getByRole('button', { name: /Earth · First/ }).click()

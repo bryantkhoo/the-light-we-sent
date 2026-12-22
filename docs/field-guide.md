@@ -60,6 +60,8 @@ The action column is the compact prompt. The last two columns belong inside opti
 
 **Try it.** Switch between the two previews. Only the observation wait changes. Compare the arrival markers, then close the guide without committing. This example uses the 12-light-year fixture. Calculate other examples from the current route. Never reveal a future reply or private Earth event.
 
+After delivery, choose **Replay the years** in Mail. **Why two dates?** and the ? shortcut reopen the age lesson. Compare the replay year with the light reaching Lumen. At 12 light-years in 2284 it is still possible to see Earth in 2272. The recording still says 30 even though Amara is 42 on Earth.
+
 ## Finding information again
 
 Give the manual topic groups for Travel and signals, Stars and orbits, Light and gases, and Evidence. Include everyday search terms such as “dip”, “delay”, “air” and “missing”. Keep foundational entries available offline from the title. The topic index includes a collapsible Controls and shortcuts section. Settings can disable E and ? independently of the first-use offers. Only campaign-specific samples depend on discovery. Link a technical term to its definition in one action. Put maths, limitations and source details under Go deeper.

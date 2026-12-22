@@ -119,6 +119,12 @@ The visible ring is a slice through a sphere. Use a plane containing the signal 
 
 **Check the return path.** A letter emitted at 12 light-years in 2260 reaches Earth in 2272 even if the vessel leaves immediately. The response may then need a new moving-target calculation. Include this explanation in the [field guide](field-guide.md) under Go deeper.
 
+### Reading the letter replay
+
+Time runs left to right in Earth years. Height is distance from Earth in light-years. On these radial routes, Lumen rises at 0.2 light-years per year until arrival and stays level in orbit. Light from Earth rises at 1 and the outgoing letter falls at 1. Each ray ends at the exact encounter. The graph scales each axis independently, so a ray need not look like a 45-degree diagonal.
+
+At year `t` and radial distance `d(t)`, Lumen receives light that left Earth at `t − d(t)`. The age at Earth uses `floor(t − 2242)`. For example, at the practice destination in 2284 Lumen can read a letter written in 2272 by a 30-year-old Amara. On Earth she is already 42. This age is a calculation. The replay cannot reveal a later unreceived letter.
+
 ## Evidence and visual detail
 
 Store article or observation IDs separately from illustration seeds. A displayed layer lists the exact target, input evidence IDs, status, observation time and unavailable properties. A new observation can supersede a previous interpretation without invalidating the old record. A player's notes cannot promote a simulated claim into a reported measurement. Every visual reconstruction remains speculative, even at full resolution.

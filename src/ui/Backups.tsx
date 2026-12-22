@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { readBackup } from '../engine/backup'
 import type { Campaign } from '../engine/campaign'
 import { date } from '../engine/clock'
+import { stageNames } from './stages'
 import type { Session } from '../session'
 
 function download(value: unknown, filename = 'unreadable-journey') {
@@ -17,7 +18,7 @@ function exportRun(run: Campaign) {
 }
 function name(s: Campaign) {
   const home = s.model || s.stage === 'map' ? s.target.name : 'Solar System'
-  return home + ' · ' + date(s.year) + ' · ' + s.stage
+  return home + ' · ' + date(s.year) + ' · ' + stageNames[s.stage]
 }
 export function Library({ session, close }: { session: Session; close: () => void }) {
   const { run, saves, unreadable, resume, dirty, loading, read, copy, temporary } = session

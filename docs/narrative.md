@@ -186,3 +186,7 @@ Release r001 keeps Amara's birthday at the start of 2242. The letter and the rec
 | 2296 | Waving with her granddaughter |
 
 In First Light all six actual delivery years reach Amara. The scene about a future archive handover is a model test only. At the end, “Follow a lead” lets the player plan another measurement. This saves the plan in the Atlas and takes no further readings. An optional reconstruction on a report records the planet, viewing angle and original observation. The illustration is explicitly described as a guess. A personal word choice and an option to leave the claim open can be edited before sending.
+
+## The years between us
+
+After the reply, Lumen can tell the story of the letters from the beginning. Start with “Amara was six when she drew this whale.” Let the drawing, the dated readings and her keepsake change with the selected event. When the player reaches Earth with the letter, remember the specific thing Amara did in reply. At the other end of the return trip, give both ages. The reader can see how old she was when she wrote and how old she would be when Lumen read it. Preserve the original recording beside the replay.

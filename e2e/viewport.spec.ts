@@ -28,7 +28,8 @@ for (const [width, height] of [
     test('First Light · focus, framing, artwork, targets, camera and dates', async ({
       page,
     }, info) => {
-      test.setTimeout(200000)
+      // The colour audit decodes two extra full-resolution PNGs per scene.
+      test.setTimeout(verifyColors ? 360_000 : 200_000)
       const { button, main, modal } = controls(page)
       const hit = async (name: string | RegExp) => {
         const el = button(name).first()
@@ -109,7 +110,7 @@ for (const [width, height] of [
       await hit('Enter orbit')
       // These scenes change only after the save completes. Check the actual
       // destination of the click before sampling contrast or capturing a frame.
-      await expect(main).toHaveAccessibleName('First Light · arrival')
+      await expect(main).toHaveAccessibleName('First Light · Arrival')
       await frame('07-arrival')
       await hit('Find home')
       await frame('08-home', true)
@@ -168,7 +169,7 @@ for (const [width, height] of [
       await frame('17-decision')
       await hit(/Spend 8 years/)
       await hit(/Confirm 8/)
-      await expect(main).toHaveAccessibleName('First Light · review')
+      await expect(main).toHaveAccessibleName('First Light · A second observation')
       await hit(/× Mismatch/)
       await hit(/× Mismatch/)
       await hit(/✓ Match/)
@@ -182,16 +183,27 @@ for (const [width, height] of [
       await hit('Halfway')
       await frame('20-signal')
       await hit('Advance to reply')
-      await expect(main).toHaveAccessibleName('First Light · coda')
+      await expect(main).toHaveAccessibleName('First Light · Amara’s reply')
       await frame('21-reply')
       await hit('Close letter')
-      await expect(main).toHaveAccessibleName('First Light · atlas')
+      await expect(main).toHaveAccessibleName('First Light · Back at the shore')
       await frame('22-shore')
       await hit('Watch the tide')
       await expect(button('Back to the shore')).toBeFocused()
       await frame('22b-tide')
       await hit('Back to the shore')
       await expect(button('Watch the tide')).toBeFocused()
+      await hit('Replay the years')
+      await expect(button('Back to the shore')).toBeFocused()
+      await expect(button('Play replay')).toHaveCount(0)
+      await frame('22c-journey')
+      await hit(/2267.01 My letter/)
+      await expect(main.locator('.years-model canvas.globe')).toHaveAttribute('data-ready', 'true')
+      await frame('22d-letter')
+      await hit(/2289.02 Her reply/)
+      await frame('22e-return')
+      await hit('Back to the shore')
+      await expect(button('Replay the years')).toBeFocused()
       await hit('Reopen the Atlas')
       await hit(/Simulated spectra/)
       await press(modal.locator('summary').last())

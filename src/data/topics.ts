@@ -77,16 +77,17 @@ export const topics = {
   },
   reply: {
     section: groups[0],
-    title: 'Why do people grow older before a reply?',
-    words: 'age time wait eight years letters delay distance observation window',
+    title: 'How old is Amara when my letter arrives?',
+    words:
+      'age birthday time wait eight years letters delay distance observation window two dates replay Amara',
     answer:
-      'The clock at home keeps running while we wait for another look and while the letter crosses space. Those two delays add up.',
+      'The date on a letter tells you when it was written. Birthdays keep passing on Earth while the letter travels. Waiting for another observation adds eight more years.',
     notice: 'Compare the year a letter leaves Lumen with the year it reaches Earth.',
     try: 'Add one observation window',
     result:
       'The send date and the Earth date both move eight years later. The travel time for the signal stays the same.',
     deeper:
-      'A stationary receiver one light-year away gets a signal one year after it leaves. The earliest answer needs that much time again. Age in a received letter belongs to the recording date.',
+      'At 12 light-years from Earth, the light I see today left home 12 years ago. If Amara writes on her 30th birthday, she’ll be 42 when I read it. My answer takes another 12 years to reach her.',
     limit:
       'Eight years represents waiting for good observing conditions in this story. It is independent of the planet’s orbit. More data can weaken an earlier claim.',
   },

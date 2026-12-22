@@ -23,6 +23,7 @@ import type { Act, Play } from '../session'
 import { Harbour, Sound } from '../art/Shore'
 import { TracePlot, TraceTable } from './Spectrum'
 import { SignalView } from './Signal'
+import { Years } from './Years'
 import { Icon } from './Icon'
 
 export function Whale({ second = false }: { second?: boolean }) {
@@ -347,6 +348,8 @@ export function Inbox({
   const settled = run.stage !== 'cruise' && !!run.model
   const [open, setOpen] = useState('')
   const focus = useSubview(open)
+  if (open === 'years' && !atlas && run.reply)
+    return <Years run={run} close={() => setOpen('')} back={focus.detail} mail />
   const names = {
     drawing: 'Amara’s drawing',
     report: 'Letter to Earth',
@@ -423,6 +426,11 @@ export function Inbox({
       ) : (
         <>
           <h2>{atlas ? 'Atlas' : 'Mail'}</h2>
+          {!atlas && run.reply && (
+            <button className="text" ref={focus.trigger('years')} onClick={() => setOpen('years')}>
+              Replay the years
+            </button>
+          )}
           {atlas && settled && (
             <button className="text" ref={focus.trigger('world')} onClick={() => setOpen('world')}>
               {run.target.name} · View layers
@@ -515,7 +523,7 @@ function NextLead({
         {run.lead === undefined
           ? 'Choose a plan to save in the Atlas.'
           : 'Plan saved in the Atlas.'}{' '}
-        The clock stays here.
+        Planning takes no mission time.
       </small>
       <button ref={back} data-back className="action" onClick={close}>
         <Icon name="back" />
@@ -588,11 +596,12 @@ export function Ending({
   exit,
   muted,
 }: Play & { open: () => void; exit: () => void; muted: boolean }) {
-  const [view, show] = useState<'' | 'tide' | 'lead'>('')
+  const [view, show] = useState<'' | 'tide' | 'lead' | 'years'>('')
   const focus = useSubview(view)
   const reflection = edition(run.story).reflections[run.reply!.attachment]
   const future = PIER + run.target.ly
   const pending = !archive(run).some((s) => s.id === 'bulletin')
+  if (view === 'years') return <Years run={run} close={() => show('')} back={focus.detail} />
   if (view === 'tide')
     return <WatchTide run={run} back={focus.detail} close={() => show('')} muted={muted} />
   if (view === 'lead')
@@ -609,9 +618,14 @@ export function Ending({
         <button className="action" onClick={open}>
           Reopen the Atlas <Icon name="atlas" />
         </button>
-        <button ref={focus.trigger('tide')} className="text" onClick={() => show('tide')}>
-          Watch the tide
-        </button>
+        <div className="row shore-replay">
+          <button ref={focus.trigger('tide')} className="text" onClick={() => show('tide')}>
+            Watch the tide
+          </button>
+          <button ref={focus.trigger('years')} className="text" onClick={() => show('years')}>
+            Replay the years
+          </button>
+        </div>
         <button ref={focus.trigger('lead')} className="text" onClick={() => show('lead')}>
           Follow a lead · {leads[run.target.route].question}
         </button>
