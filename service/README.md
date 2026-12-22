@@ -15,6 +15,20 @@ uv run --locked --extra test pytest -q
 
 Tests start a disposable PostgreSQL instance with `pgserver`. It accepts connections through a Unix socket in a private temporary directory. The suite runs the migration, two player identities, two independent instances of the API and the [same clock and campaign code as the game](../scripts/save-worker.ts). The database is discarded on exit. This local package is for isolated tests. Do not expose it as a database service.
 
+### Check a journey from browser to PostgreSQL and back
+
+Run this optional test from the repository root after the game and service installs above. It uses Playwright Chromium and the local production build. If Chromium is already available, set `CHROMIUM_PATH` to its executable.
+
+```sh
+npm run build
+TLWS_TRANSFER_PYTHON="$PWD/service/.venv/bin/python" \
+  npm run test:browser -- e2e/transfer.spec.ts --workers=1
+```
+
+The [browser test](../e2e/transfer.spec.ts) plays the Ross 128 b route through two observations, adds a synthetic note, attaches a reconstruction and downloads the journey while the letter is in flight. The local preparation command removes the notebook from a separate copy. A [test client](rehearse_transfer.py) uses that copy with FastAPI and an isolated PostgreSQL database. It repeats both import and advance requests. The browser then imports the resulting reply, checks the dates in the replay, reopens the original journey and checks its note.
+
+This exercises the file transfer boundary. The browser never signs in or contacts the service. The test uses no external account or player files.
+
 ### Try a letter in flight
 
 Start `uv run --locked --extra test python demo.py` from `service/`. The demo listens only on `127.0.0.1:8048` and displays a temporary token in that terminal. Never use a real token here. In another Bash terminal in `service/`, run the following. It reads the synthetic Meridian save, asks the engine to advance to the reply and replays the same request. Both responses should have the same revision.

@@ -1,0 +1,82 @@
+import { expect, test } from '@playwright/test'
+import { execFile } from 'node:child_process'
+import { readFile } from 'node:fs/promises'
+import { promisify } from 'node:util'
+import { classify, controls, depart, saved, survey, toMap } from './actions'
+
+// Optional. The browser never contacts a save endpoint. Only the prepared copy
+// enters the in-process FastAPI client, which owns a temporary PostgreSQL database.
+const python = process.env.TLWS_TRANSFER_PYTHON
+if (python) {
+  test('A prepared export can come back from PostgreSQL without merging the local notebook', async ({
+    page,
+  }, info) => {
+    test.setTimeout(180_000)
+    const { hit, key, main, modal } = controls(page)
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await toMap(page)
+    await depart(page, 'Ross 128 b')
+    await hit('Wait for signal')
+    await hit('Open letter')
+    await hit(/What does/)
+    await survey(page)
+    await classify(page, 'middle')
+    await hit('Compare delivery dates')
+    await hit(/Observe again/)
+    await hit(/Spend 8/)
+    await hit(/Confirm 8/)
+    await classify(page, 'middle', true)
+    await hit('Rotate east')
+    await hit('Write with both readings')
+    const note = 'Synthetic notebook entry. Keep the first trace.'
+    await hit('Guide')
+    await hit('Notes')
+    await page.getByLabel('Private note').fill(note)
+    await hit('Save note')
+    await expect(modal).toContainText(note)
+    await key('Escape')
+    await hit('Attach reconstruction')
+    await hit('Review letter')
+    await hit(/Send to Earth/)
+    await expect(main).toContainText('Earliest answer · 2289.02')
+    const original = await saved(page)
+    expect(original.journal?.notes[0].body).toEqual(note)
+    await hit('Settings')
+    const pending = page.waitForEvent('download')
+    await hit('Export journey')
+    const local = await (await pending).path()
+    const clean = info.outputPath('prepared.json')
+    const response = info.outputPath('reply.json')
+    const execute = promisify(execFile)
+    await execute(process.execPath, ['--import', 'tsx', 'scripts/prepare-save.ts', local, clean])
+    const copy = await readFile(clean, 'utf8')
+    expect(JSON.parse(copy)).not.toHaveProperty('journal')
+    expect(copy).not.toContain(note)
+    await execute(python, ['service/rehearse_transfer.py', clean, response], { timeout: 80_000 })
+    expect(await readFile(response, 'utf8')).not.toContain(note)
+    await page.getByLabel('Import journey').setInputFiles(response)
+    await hit('Import as new journey')
+    await expect(main).toContainText('Amara, age 36')
+    await expect(main).toContainText('Received 2289.02')
+    const returned = await saved(page)
+    expect(returned.id).not.toBe(original.id)
+    expect(returned.report?.text).toEqual(original.report?.text)
+    expect(returned.report?.image).toEqual(original.report?.image)
+    expect(returned.observations).toEqual(original.observations)
+    expect(returned.journal?.notes ?? []).toEqual([])
+    await hit('Close letter')
+    await hit('Replay the years')
+    await hit(/2289.02 Her reply/)
+    await expect(main).toContainText('she was 47 on Earth')
+    await key('Escape')
+    await hit('Settings')
+    await modal.getByText('Saved journeys (2)').click()
+    await hit(/Ross 128 b · 2267.01 · Letter on its way/)
+    await expect(main).toContainText('Earliest answer · 2289.02')
+    expect(await saved(page)).toEqual(original)
+    await hit('Guide')
+    await hit('Notes')
+    await expect(modal).toContainText(note)
+  })
+}
