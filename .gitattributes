@@ -1,1 +1,4 @@
+# Release checksums and the offline worker depend on byte-stable text.
+* text=auto eol=lf
+*.png binary
 src/data/r001/*.json linguist-generated=true

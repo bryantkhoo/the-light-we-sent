@@ -107,6 +107,9 @@ for (const [width, height] of [
       await frame('06-forecast', true)
       await hit(/Launch to Ross/)
       await hit('Enter orbit')
+      // These scenes change only after the save completes. Check the actual
+      // destination of the click before sampling contrast or capturing a frame.
+      await expect(main).toHaveAccessibleName('First Light · arrival')
       await frame('07-arrival')
       await hit('Find home')
       await frame('08-home', true)
@@ -165,6 +168,7 @@ for (const [width, height] of [
       await frame('17-decision')
       await hit(/Spend 8 years/)
       await hit(/Confirm 8/)
+      await expect(main).toHaveAccessibleName('First Light · review')
       await hit(/× Mismatch/)
       await hit(/× Mismatch/)
       await hit(/✓ Match/)
@@ -178,8 +182,10 @@ for (const [width, height] of [
       await hit('Halfway')
       await frame('20-signal')
       await hit('Advance to reply')
+      await expect(main).toHaveAccessibleName('First Light · coda')
       await frame('21-reply')
       await hit('Close letter')
+      await expect(main).toHaveAccessibleName('First Light · atlas')
       await frame('22-shore')
       await hit('Reopen the Atlas')
       await hit(/Simulated spectra/)

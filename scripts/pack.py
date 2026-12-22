@@ -11,7 +11,8 @@ BUILD = ROOT / "dist"
 
 
 def game_files():
-    worker = (BUILD / "offline.js").read_text(encoding="utf-8")
+    # Digest the exact source bytes that the Node build read, including CRLF.
+    worker = (BUILD / "offline.js").read_bytes().decode("utf-8")
     build_id, _, text = worker.partition("\nconst files=")
     files, end = JSONDecoder().raw_decode(text)
     digest = sha256(text[end:].lstrip("\n").encode() + text[:end].encode()).hexdigest()

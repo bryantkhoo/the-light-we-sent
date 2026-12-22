@@ -57,3 +57,9 @@ The browser review found a few bright pixels behind dates, a short-screen overfl
 Captioned playback now turns sound on at the current offset. A covering dialog silences the clip and pauses replay. Both rail variants passed Web Audio checks including the metal resonance, captions and restoration. Controls include single-key opt-out and automatic response to the device motion preference. E only acts at observation prompts. Escape restores the original trigger from the date preview and returns a reviewed draft to editing.
 
 The release rehearsal substituted three local web builds with different HTML markers. An intentional integrity failure left the first cache intact. A valid replacement waited for the original tab to leave. The practice report and two observations survived a disconnected reload under the replacement, and exactly one answer reached the probe. This exercises a static build change and the supported practice pin. A second real catalogue has yet to be released.
+
+## M9 · Playable handoff
+
+[First Light is ready for local play](../README.md#run-locally). The [verification report](verification.md) lists the tested build, screens, all 18 journeys, the timed reading check, the five viewport reviews and the offline ZIP. The [upgrade test](../e2e/upgrade.spec.ts) carried an r001 Ross 128 b journey and a practice-1 Meridian journey from the M8 production client to M9. Both reports were already travelling. Both answers arrived once while offline, with their dates and readings intact.
+
+The next step is a [human playtest](playtest.md). We still need first-time players, physical phones, native Safari, assistive technology and listening feedback. This closes the episode work at M9. The data platform remains outside the build.

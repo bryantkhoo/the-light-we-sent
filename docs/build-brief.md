@@ -1,6 +1,8 @@
 # First Light · implementation brief
 
-**Goal for the next build.** Deliver a locally runnable desktop browser episode from activation through one personal reply. Stop after the acceptance checks, documentation and handoff. No deployment or paid services are needed.
+**M0–M9 scope.** Deliver a locally runnable desktop browser episode from activation through one personal reply. Stop after the acceptance checks, documentation and handoff. No deployment or paid services are needed.
+
+The [handoff](verification.md) records the tested revision, results and limitations. See the [launch instructions](../README.md#run-locally) to play.
 
 ## Starting assumptions
 

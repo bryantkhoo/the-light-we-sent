@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**Status · M9 verification underway.** Resume with the complete production suite and handoff. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
+**M0–M9 complete.** [Play First Light locally](../README.md#run-locally) or read the [verified handoff](verification.md). Stop here for [human playtesting](playtest.md). See the [acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -16,7 +16,7 @@
 - [x] **M6 · Correspondence and Earth** — Requires M5. Complete the three memory choices, all attachments, reply variants, letter history, dated Earth bulletin and optional leads. **Exit** Pass S1–S5 and all 18 route, window and memory combinations with exactly one personal response per send.
 - [x] **M7 · Guide and personal notes** — Requires M6. Complete all [concept entries](field-guide.md), first-use preferences, sample-linked help, search, pins and annotations. **Exit** Pass L1–L5, including a full playthrough with help skipped.
 - [x] **M8 · Persistence and recovery** — Requires M7. Verify atomic writes, export/import, pinned releases, missing assets, incompatible versions and duplicate actions. **Exit** Old saves retain dates, notes and evidence. Publish a synthetic sample save without personal data.
-- [ ] **M9 · Playable handoff** — Requires M8. Review sprites, audio, pacing, focus, contrast and both desktop sizes against the boards. Exercise the mobile feasibility checks. Run the full suite, document launch instructions, screenshots, credits, actual evidence and limitations. **Exit** First Light can be completed locally. Identify any unperformed human tests. Stop here for playtesting.
+- [x] **M9 · Playable handoff** — Requires M8. Review sprites, audio, pacing, focus, contrast and both desktop sizes against the boards. Exercise the mobile feasibility checks. Run the full suite, document launch instructions, screenshots, credits, actual evidence and limitations. **Exit** First Light can be completed locally. Identify any unperformed human tests. Stop here for playtesting.
 
 ## Later milestones outside this run
 
@@ -40,3 +40,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M7 | Build, 24 unit tests and 9 Chromium checks including L1–L5 passed. See [keyboard and guide review](checkpoints.md) | Protect atomic writes, validate backups and cache the release offline | M8 |
 | M8 | Release checks, build, 27 unit and 11 targeted Chromium tests passed. [Offline play and recovery](checkpoints.md) include a [sample save](examples/meridian.json) | Review playability, visuals and accessibility, run the full suite and prepare the local handoff | M9 |
 | M9 review | 28 unit tests, targeted Chromium checks, renderer comparison, 24 scenes at each desktop size and on a touch viewport. Eight first-pass Firefox and WebKit checks per engine. Broken then valid cache replacement preserved queued mail. See [the log](checkpoints.md) | Clean checkout regression suite, package and evidence | M9 handoff |
+| M9 handoff | [e97af51](https://github.com/bryantkhoo/the-light-we-sent/commit/e97af510cf0e91b3c5eb16fa25b96cb920e30f99) · fresh build and 28 unit, 60 Chromium, 12 Firefox and 12 WebKit tests passed. [Screens, dates, M8 upgrade and ZIP check](verification.md) | Human comprehension, pacing, listening and physical device trials | Stop for playtesting |

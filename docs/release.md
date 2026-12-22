@@ -22,7 +22,7 @@ The comparison bands for Earth and Venus, CAL-01 and both spectra for each desti
 
 ## Reproducing the extract
 
-Use the versioned local files for repeatable play. To audit the pipeline with new downloads, issue each manifest query to its endpoint using GET parameters `REQUEST=doQuery`, `LANG=ADQL`, `FORMAT=csv` and `QUERY`. Keep CSV responses outside Git. Record their actual UTC retrieval times. The archive changes over time. A different checksum calls for review.
+Use the versioned local files for repeatable play. The converters write UTF-8 with LF line endings so the same inputs yield the same bytes across platforms. Git preserves those endings on checkout. For extraction we used Python 3.12.14. To audit the pipeline with new downloads, issue each manifest query to its endpoint using GET parameters `REQUEST=doQuery`, `LANG=ADQL`, `FORMAT=csv` and `QUERY`. Keep CSV responses outside Git. Record their actual UTC retrieval times. The archive changes over time. A different checksum calls for review.
 
 ```bash
 python3 scripts/catalogue.py raw/planets.csv raw/gaia.csv raw/review \

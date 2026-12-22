@@ -1,6 +1,8 @@
-# First Light · prototype plan
+# First Light · playable episode and acceptance plan
 
-**Proposed duration** of 30–45 minutes. Test whether a scientific observation feels different when someone is waiting for the answer. Use a small pinned release and an authored mail thread.
+**Playtest question.** Does a scientific observation feel different when someone is waiting for the answer? First Light follows one trip through a pinned release and an authored mail thread. The proposed 30–45 minutes remains a pacing hypothesis.
+
+[Play locally](../README.md#run-locally) · [Verification, dates and screenshots](verification.md) · [Human playtest sheet](playtest.md)
 
 ## Playable sequence
 
@@ -14,24 +16,26 @@
 
 ## Acceptance checks
 
-- [ ] A fresh local session can finish using only bundled observations and no cloud credentials.
-- [ ] Two routes yield different observations while both satisfy the chapter objective.
-- [ ] Keyboard and pointer users can inspect the same data. Closing an instrument keeps the selected target.
-- [ ] Players can complete the chapter with an inconclusive finding. No path requires treating water vapour as proof of an ocean.
-- [ ] Reading a letter for five minutes costs zero mission time. A committed observation advances the clock exactly as previewed.
-- [ ] The stationary and moving signal examples in [scientific data](science.md) pass. Saving and reopening never duplicates a letter.
-- [ ] Changing the reply changes a later callback. The whale drawing remains accessible after the ending.
-- [ ] A new release leaves an existing campaign's measurements and queued mail unchanged.
+The checkboxes track repeatable software checks and visual inspection. Understanding the science and caring about Amara still need human feedback.
+
+- [x] A fresh local session can finish using only bundled observations and no cloud credentials.
+- [x] Two routes yield different observations while both satisfy the chapter objective.
+- [x] Keyboard and pointer users can inspect the same data. Closing an instrument keeps the selected target.
+- [x] Players can complete the chapter with an inconclusive finding. No path requires treating water vapour as proof of an ocean.
+- [x] Reading a letter for five minutes costs zero mission time. A committed observation advances the clock exactly as previewed.
+- [x] The stationary and moving signal examples in [scientific data](science.md) pass. Saving and reopening never duplicates a letter.
+- [x] Changing the reply changes a later callback. The whale drawing remains accessible after the ending.
+- [x] A new build preserves an existing campaign’s measurements and queued mail for both supported data releases. The [M8 to M9 upgrade](../e2e/upgrade.spec.ts) uses two production builds and the [failure rehearsal](../e2e/update.spec.ts) uses controlled build markers. A future catalogue will need a new compatibility test.
 
 ## Production order
 
-First storyboard the orbit, instrument and reply screens. Then test the observation puzzle and timeline with fixed fixtures. Connect the versioned catalogue once the two choices produce understandable consequences. Evaluate desktop play before expanding to mobile or provisioning Azure.
+The [visual references](visuals/README.md) guided the orbit, instrument and reply screens. The synthetic exchange came first, followed by the [local catalogue](release.md). The final review covered desktop play and a phone feasibility pass. Hold here for player feedback.
 
 During playtests, ask what the player discovered, what remains unknown and when their reply arrives. Record where a player pursues a second lead without prompting.
 
 ## Test plan for the first implementation
 
-Use the [build brief](build-brief.md) for execution order. These are planned checks. No prototype has passed them yet.
+The [build brief](build-brief.md) defines the implementation boundary. Use the [playtest sheet](playtest.md) to observe a new player. The times below describe possible human pacing, independent of test execution time.
 
 | Approximate player time | Checkpoint | Observe |
 | --- | --- | --- |
@@ -89,8 +93,8 @@ Ask a first-time player what they think a dip means, then invite them to find ou
 
 ## Planet and sky checks
 
-- [ ] Compare at least four distinct environments across Earth, Venus and the three destinations. Confirm target identity survives a reload and repeated orbit changes. Look for distinct landforms or cloud structures even in greyscale.
-- [ ] In Compare size, a two-Earth-radius disc has twice Earth's diameter. An unknown radius never turns into a measured value. Surface reconstructions stay labelled.
-- [ ] Look home from the [Proxima reference](planet-generation.md#looking-home-from-proxima-centauri). The Sun is in Cassiopeia and Earth is unresolved. Changing the seed cannot move measured stars. At home use the local Sun view, avoiding a zero-distance projection.
-- [ ] Compare two positions in the same system and one in another system. Check that nearby stars shift more than distant ones for equal transverse observer displacement. A missing distance cannot yield a spurious nearby star.
-- [ ] Open the optional guide and return to the original camera with the same time, evidence and pending mail.
+- [x] Compare at least four distinct environments across Earth, Venus and the three destinations. Confirm target identity survives a reload and repeated orbit changes. Look for distinct landforms or cloud structures even in greyscale.
+- [x] In Compare size, a two-Earth-radius disc has twice Earth's diameter. An unknown radius never turns into a measured value. Surface reconstructions stay labelled.
+- [x] Look home from the [Proxima reference](planet-generation.md#looking-home-from-proxima-centauri). The Sun is in Cassiopeia and Earth is unresolved. Changing the seed cannot move measured stars. At home use the local Sun view, avoiding a zero-distance projection.
+- [x] Compare two positions in the same system and one in another system. Check that nearby stars shift more than distant ones for equal transverse observer displacement. A missing distance cannot yield a spurious nearby star.
+- [x] Open the optional guide and return to the original camera with the same time, evidence and pending mail.

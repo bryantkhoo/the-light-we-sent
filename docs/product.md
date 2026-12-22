@@ -24,8 +24,8 @@ The first playtest should tell us whether players can explain a discovery, disti
 | --- | --- | --- |
 | How long should a chapter take? | Test a 30–45 minute first experience | Record where players lose interest or feel rushed |
 | How much time should an extra observation cost? | Preview two possible delivery dates before committing | Ask players to explain the trade-off and observe whether both paths attract interest |
-| How should the pixel art move? | Compare layered sprites and low-resolution 3D | Test the same sunrise, scan transition and instrument legibility |
-| How much of the campaign belongs on phones? | Start with reading mail and inspecting evidence | Test touch targets and scientific charts on a small screen |
+| How should the pixel art move? | First Light uses layered opening art and rotatable 3D destinations | [Compare the renderer trials](verification.md#visual-and-accessibility-review) and watch whether players recognise the same world across layers |
+| How much of the campaign belongs on phones? | The first touch layout stacks the story and evidence | Test precision, graph reading and scrolling on physical phones |
 
 Detailed proposals live in the linked [design documents](../README.md). Record a decision here when it changes the agreed direction.
 
@@ -49,7 +49,7 @@ Build the [First Light episode](first-light.md) first. One complete episode test
 
 ### Playtest decisions
 
-Start with five exploratory sessions if volunteers are available. Observe without coaching through the first attempt. Ask the player to describe the observation, predict the receipt date and point out which image was imagined. Capture the player's own words with permission. Treat this as qualitative evidence.
+Start with five exploratory sessions if volunteers are available. The [playtest sheet](playtest.md) is ready for those sessions. Observe without coaching through the first attempt. Ask the player to describe the observation, predict the receipt date and point out which image was imagined. Capture the player's own words with permission. Treat this as qualitative evidence.
 
 - If players cannot explain the two dates, revise the preview before adding a longer journey.
 - If players consistently infer an ocean from one feature, change the instrument feedback and attachment labels.

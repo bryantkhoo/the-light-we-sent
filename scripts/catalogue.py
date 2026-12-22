@@ -93,9 +93,9 @@ def run():
     args = parser.parse_args()
     output = args.output
     output.mkdir(parents=True, exist_ok=False)
-    with args.gaia.open() as file:
+    with args.gaia.open(encoding='utf-8', newline='') as file:
         stars = sorted(star(row) for row in csv.DictReader(file))
-    with args.nasa.open() as file:
+    with args.nasa.open(encoding='utf-8', newline='') as file:
         planets = sorted((planet(r) for r in csv.DictReader(file)),key=lambda p:p['properties']['sy_dist']['value'])
     if [p['route'] for p in planets] != ['near','middle','far']:
         raise ValueError('Missing or unreviewed route')
@@ -105,7 +105,8 @@ def run():
         return struct.pack('<Qdddfff', int(source_id), ra, dec, parallax, error, mag,
                            math.nan if colour is None else colour)
     def write(name, value):
-        (output/name).write_text(json.dumps(value,indent=2,ensure_ascii=False,allow_nan=False)+'\n')
+        payload = json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+        (output / name).write_bytes(payload.encode('utf-8'))
     chunks = [base64.b64encode(b''.join(map(pack,stars[i:i+90]))).decode('ascii')
               for i in range(0,len(stars),90)]
     write('stars.json',{'format':'gaia-le44','chunks':chunks})

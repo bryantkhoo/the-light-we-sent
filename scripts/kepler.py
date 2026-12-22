@@ -49,11 +49,11 @@ def run():
     args = parser.parse_args()
     product = extract(args.file)
     out = args.output / 'kepler.json'
-    with out.open('x') as f:
+    with out.open('x', encoding='utf-8', newline='\n') as f:
         json.dump(product, f, separators=(',', ':'), allow_nan=False)
         f.write('\n')
     m = args.output / 'manifest.json'
-    meta = json.loads(m.read_text())
+    meta = json.loads(m.read_bytes())
     meta['sha256']['kepler.json'] = hashlib.sha256(out.read_bytes()).hexdigest()
     meta['sources'].append({
         'id':'kepler-q0', 'table':'KIC 11446443 · Q0 · DR25','endpoint':URL,
@@ -63,7 +63,8 @@ def run():
         'terms':'https://archive.stsci.edu/publishing/mission-acknowledgements',
         'parser':'kepler.py/1'
     })
-    m.write_text(json.dumps(meta,indent=2,ensure_ascii=False)+'\n')
+    payload = json.dumps(meta, indent=2, ensure_ascii=False) + '\n'
+    m.write_bytes(payload.encode('utf-8'))
 
 
 if __name__ == '__main__':
