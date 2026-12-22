@@ -85,7 +85,7 @@ M10 reproduced the shipped release locally. The [Databricks jobs](../lakehouse/d
 
 **Data path.** Keep transformations as functions of input DataFrames. Map logical table names to local Delta paths or Unity Catalog tables in adapters. Run a tiny input snapshot through ingestion, validation, transformation and export. Compare stable IDs, null handling and numeric tolerances against the fixture contract.
 
-**Service path.** Run the same save API against local PostgreSQL. Exercise migrations, conflict handling and replay protection before testing Lakebase authentication and connectivity. Cloud-only tests cover Auto Loader checkpoints, managed expectations, permissions and job identity. Databricks Connect uses remote compute and is unnecessary for offline work.
+**Service path.** The [optional FastAPI service](../service/README.md) runs against a local PostgreSQL database, either embedded for tests or via Docker Compose. It uses the TypeScript game engine in a private Node.js process. It has no connection to browser saves unless someone explicitly prepares and imports a separate copy. Cloud-only tests cover Auto Loader checkpoints, managed expectations, permissions and job identity. Databricks Connect uses remote compute and is unnecessary for offline work.
 
 ## Building the universe
 
@@ -192,20 +192,20 @@ Example evidence record for a synthetic exercise, with illustrative values only.
 
 ## Campaigns and Lakebase
 
-Lakebase provides PostgreSQL transactions for the cloud version. Keep the large scientific archive in the lakehouse. A campaign stores references to the selected observations and its own changing state.
+The [tested local schema](../service/migrations/001_campaigns.sql) uses PostgreSQL transactions. Lakebase is the proposed managed database. Keep the scientific archive in the lakehouse. A campaign stores references to the selected observations and its own changing state. Each table includes the player ID in its keys and enforces row-level security. Notebook content remains local. There is no analytics outbox in this version.
 
-| Proposed relation | Identity | Contents |
+| Relation | Identity | Contents |
 | --- | --- | --- |
 | `campaigns` | campaign ID | Owner, revision, release ID, seed, story and simulation versions, location, clocks and route |
-| `evidence` | campaign ID and evidence ID | Player finding, source reference, confidence and Atlas note |
+| `evidence` | campaign ID, evidence ID and revision | Snapshot of the trace, interpretation, status and prior evidence link |
 | `letters` | campaign ID and letter ID | Sender, recipient, recording time, emission, delivery, status and attachment |
 | `actions` | campaign ID and client action ID | Committed choice, resulting revision and remembered callback |
-| `event_outbox` | event ID | Optional minimal analytics event and export status |
+| `event_outbox` (future) | event ID | Optional minimal analytics event and export status |
 
 ### Sending a letter
 
 1. Preview the delivery date using the [clock rules](science.md). Reading or composing advances no time. A letter to stationary Earth from 12 light-years away takes 12 years.
-2. Submit the action ID, expected revision, evidence reference and wording to the game API. Derive ownership from the authenticated session. Validate the release, evidence and permitted action.
+2. In the optional service, submit the action ID, expected revision and a typed choice. Derive ownership from the authenticated session. Rebuild the letter from the verified campaign, its story version, evidence and draft controls. Reject client-supplied wording or dates.
 3. In one transaction, check for a prior receipt, guard the campaign revision, record the choice, enqueue the letter and update the save. Retry of the same action returns the original receipt. A conflicting revision requires reloading before choosing again.
 4. On time advancement, process arrivals once in time order with a stable ID tie-breaker. Recompute outstanding Earth-to-Lumen interceptions after route changes. In-game years can pass in seconds. No wall-clock scheduler sends messages.
 5. Use equivalent IndexedDB transactions offline. For the first cloud version use explicit import into a new campaign. Avoid silently merging two diverged histories.

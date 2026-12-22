@@ -52,6 +52,8 @@ The [local PySpark and Delta build](lakehouse/README.md) recreates the exact gam
 
 The [Databricks job guide](lakehouse/databricks/README.md) shows how to rehearse publication with an in-memory Blob emulator. [Terraform checks](infra/README.md) run against mocked providers. No Azure deployment is needed.
 
+The [optional save API](service/README.md) uses the same game engine with FastAPI and a disposable local PostgreSQL database. Its tests cover two devices trying to send a letter at once. The browser still saves locally.
+
 ## Verify
 
 ```sh

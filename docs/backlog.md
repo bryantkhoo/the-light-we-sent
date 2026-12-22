@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**M0–M9 complete.** [Play First Light locally](../README.md#run-locally) or read the [verified handoff](verification.md). The [human playtest](playtest.md) is still open. Work has resumed on the episode, local data pipeline and offline Azure preparation. See the [acceptance plan](first-light.md) and [build brief](build-brief.md).
+**M0–M10 and local M11 preparation complete.** [Play First Light locally](../README.md#run-locally) or read the [verified handoff](verification.md). The [human playtest](playtest.md) is still open. The live Azure demo is deferred until deployment is requested. See the [acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -23,7 +23,7 @@
 - [x] **M10 · Local lakehouse** — After M9. Rebuild the curated game release with PySpark and Delta. Verify idempotent snapshots, corrections, quality checks and reproducibility. Add a measured MLflow baseline where appropriate.
 - [x] **M11a · Infrastructure design** — Validate the Azure foundation and Unity Catalog roles against provider schemas and mocked plans.
 - [x] **M11b · Data jobs and publication rehearsal** — Validate the Databricks bundle offline. Check package eligibility, replacement conflicts, rollback and cost queries without connecting to Azure.
-- [ ] **M11c · Save service rehearsal** — Test authenticated campaign writes, conflict handling, retry and recovery against local PostgreSQL.
+- [x] **M11c · Save service rehearsal** — Test authenticated campaign writes, conflict handling, retry and recovery against local PostgreSQL.
 - [ ] **M11 · Live Azure demo** — Deferred until deployment is requested. Verify identity, live Lakeflow processing, publication, rollback, cost reporting and managed Lakebase in a real workspace. Follow [the platform plan](architecture.md#delivery-and-verification).
 
 ## Session handoff
@@ -52,3 +52,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M10 | [Measured rebuild](lakehouse-run.md). Four exact output files from real Delta, 6,488 survey profiles, Gaia, Kepler and TESS. Seven Python tests, two idempotent replays, two MLflow candidates, nine independent SQL checks per program. | Experimental estimates withheld. The public data archives can change. | M11 local preparation only |
 | M11a | [Terraform checks](../infra/README.md) passed in both roots with seven mocked plan tests. | Resource creation, access denial and cost controls need a real subscription to verify. | M11b offline |
 | M11b | [Offline rehearsal](../lakehouse/databricks/README.md). Both targets passed strict CLI checks. Twelve lake and release tests, a billing SQL test and the two-snapshot rehearsal passed. | Managed Auto Loader, serverless expectations, identity and live billing remain deployment checks. | M11c PostgreSQL |
+| M11c | [Save rehearsal](../service/README.md). Eight tests passed on both PostgreSQL 16.2 and 17.12. Verified HTTP import, duplicate advance, replay and a 2292 arrival. Both Ross 128 b timelines, user isolation, interrupted mail and two-device conflicts passed. | No deployed identity, browser sync, token renewal or managed Lakebase. | Playtesting and optional live checks after authorization |

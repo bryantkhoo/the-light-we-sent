@@ -35,4 +35,5 @@ mlruns/
 .terraform.tfstate.lock.info
 crash.*.log
 *.duckdb*
+/service/.pg-*/
 !*.tfvars.example

@@ -1,0 +1,17 @@
+# Optional, disposable PostgreSQL for service/demo.py. No externally reachable ports or persistent files.
+name: first-light-local
+services:
+  database:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    environment:
+      POSTGRES_DB: first_light_demo
+      POSTGRES_PASSWORD: ${TLWS_COMPOSE_PASSWORD:?Use a fresh generated password for this rehearsal}
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "first_light_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
