@@ -1,0 +1,319 @@
+.instrument {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.64rem, 1.65vh, 1.6rem);
+  margin: auto;
+  max-width: 1080px;
+}
+.instrument header h2 {
+  font-size: clamp(1.5rem, 2.15vw, 2.7rem);
+}
+.help {
+  display: flex;
+  align-items: center;
+  font-size: 0.87rem;
+  color: var(--mint);
+  gap: 0.32em;
+}
+.help .explain {
+  font-size: 1.12rem;
+  min-width: 44px;
+  margin-left: 0.32em;
+  border: 1px dashed var(--faint);
+}
+.choice,
+.measure {
+  font-size: 0.92rem;
+  color: var(--mint);
+}
+.timeseries,
+.folded {
+  position: relative;
+  margin-left: 4em;
+  display: flex;
+  isolation: isolate;
+}
+.timeseries {
+  height: clamp(82px, 13.8vh, 170px);
+  margin-bottom: 2em;
+}
+.timeseries svg,
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.timeseries button {
+  position: relative;
+  flex: 1;
+  align-items: flex-end;
+  padding: 0 0 0.25em;
+  height: 100%;
+  font-size: 0.9rem;
+  color: var(--dim);
+}
+.timeseries button i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0;
+  pointer-events: none;
+}
+.timeseries button i:before,
+.folded i {
+  content: '';
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  box-shadow: 0 0 10px #ffa35365;
+}
+.timeseries button span {
+  position: absolute;
+  top: calc(100% + 0.36em);
+}
+.timeseries button[aria-pressed='true'] i:before {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+.timeseries button:hover,
+.segments button:hover {
+  background-color: #a8e4cd0b;
+}
+.timeseries button.highlight {
+  outline: 2px dashed var(--coral);
+}
+.folded {
+  height: clamp(70px, 11.5vh, 125px);
+  border-block: 1px solid var(--grid);
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 0.5px),
+      var(--faint) 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      transparent 19.5%,
+      var(--grid) 20%,
+      transparent 20.5%,
+      transparent 79.5%,
+      var(--grid) 80%,
+      transparent 80.5%
+    );
+}
+.folded i {
+  background: var(--mint);
+  width: 8px;
+  height: 7px;
+  box-shadow: none;
+  border: 1px solid #112f32;
+}
+.folded i.dip {
+  background: var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.folded i.gap {
+  background: transparent;
+  border-color: var(--dim);
+}
+.normal,
+.low,
+.axis {
+  position: absolute;
+  font-size: 0.87rem;
+  left: -4.5em;
+  color: var(--mint);
+}
+.normal,
+.low {
+  top: 20%;
+  transform: translateY(-50%);
+}
+.low {
+  top: 80%;
+}
+.dial input {
+  flex: 1;
+  min-width: 110px;
+}
+input[type='range'] {
+  min-height: 38px;
+  margin: 0;
+  cursor: pointer;
+}
+.dial button {
+  min-width: 44px;
+}
+.dial label {
+  min-width: 9em;
+}
+.feedback {
+  padding-top: 0.8em;
+  border-top: 1px solid var(--grid);
+}
+.feedback span {
+  color: var(--dim);
+  max-width: 70ch;
+}
+.feedback p {
+  font-size: 1.03rem;
+}
+.feedback .thought:before {
+  display: none;
+}
+.feedback > .row {
+  margin-top: 0.6em;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.91rem;
+  overflow-wrap: anywhere;
+}
+caption {
+  text-align: left;
+  color: var(--mint);
+  margin-block: 0.65em;
+}
+td,
+th {
+  padding: 0.45em;
+  border-bottom: 1px solid var(--grid);
+}
+th {
+  font-weight: 500;
+  color: var(--mint);
+}
+.choices {
+  gap: 0.2em;
+}
+.key {
+  font-size: 0.88em;
+  color: var(--dim);
+}
+.key:before {
+  content: '';
+  display: inline-block;
+  width: 1.9em;
+  border-top: 2px solid var(--gold);
+  margin-right: 0.6em;
+  vertical-align: middle;
+}
+.key.dotted:before {
+  border-top: 2px dashed var(--mint);
+}
+.trace-group {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5vh 0;
+}
+.trace-group.double {
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.plot {
+  position: relative;
+  width: 100%;
+}
+.plot figcaption {
+  font-size: 0.89rem;
+  color: var(--mint);
+  margin-bottom: 0.5em;
+}
+.axis {
+  inset: 2.1rem auto 2rem 0.1rem;
+  display: grid;
+  grid-template-rows: 50% 30% 20%;
+  align-items: start;
+}
+.segments {
+  display: flex;
+  position: relative;
+  height: clamp(90px, 16vh, 196px);
+  margin: 0 0 2.25rem 2rem;
+}
+.segments > * {
+  display: block;
+  position: relative;
+  flex: 1;
+  text-align: center;
+  color: var(--dim);
+  border-right: 1px solid var(--grid);
+  border-block: 1px solid var(--grid);
+  padding: 0;
+}
+.segments > *:first-child {
+  border-left: 1px solid var(--grid);
+}
+.segments span {
+  position: absolute;
+  top: calc(100% + 0.32em);
+  left: 0;
+  right: 0;
+}
+.missing,
+.segments .missing[aria-pressed='true'] {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 6px, #a8e4cd45 6px 7px);
+}
+.attachments .segments,
+.decision .segments {
+  height: clamp(72px, 12.5vh, 136px);
+}
+@media (max-width: 760px) {
+  .instrument {
+    gap: 1rem;
+  }
+  .trace-group.double {
+    grid-template-columns: 1fr;
+  }
+  .instrument header,
+  .choices {
+    gap: 0.1em;
+  }
+  .help .explain {
+    border: none;
+  }
+  .help button {
+    padding: 0.44em;
+  }
+  .timeseries {
+    margin-left: 2.45em;
+    height: 104px;
+  }
+  .folded {
+    margin-left: 2.45em;
+  }
+  .normal,
+  .low {
+    font-size: 0.72rem;
+    left: -3.45em;
+  }
+  .dial {
+    gap: 0.2em;
+  }
+  .dial label {
+    width: 100%;
+  }
+  .instrument table {
+    font-size: 0.82rem;
+  }
+  .instrument td,
+  .instrument th {
+    padding: 0.16em;
+  }
+  .choices button {
+    font-size: 0.9em;
+    padding: 0.5em;
+  }
+  .segments {
+    height: 100px;
+  }
+}

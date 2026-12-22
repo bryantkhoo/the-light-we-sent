@@ -1,0 +1,287 @@
+import { BIRTH, DRAWING, date, knownSignals, preview, rail, voyage } from './clock'
+import {
+  bands,
+  evaluateFold,
+  letters,
+  mark,
+  observe,
+  readings,
+  templates,
+  type Finding,
+  type Mark,
+  type Observation,
+  type Route,
+} from './evidence'
+
+export interface Target {
+  id: string
+  name: string
+  host: string
+  ly: number
+  route: Route
+}
+export const fixture: Target = {
+  id: 'test-12',
+  name: 'Meridian b',
+  host: 'Meridian',
+  ly: 12,
+  route: 'middle',
+}
+
+export const memoryLines = {
+  sound: ['What does your ocean sound like?', 'Will you let me hear the water where you live?'],
+} as const
+export type Memory = keyof typeof memoryLines
+export const question =
+  'I’m six. My teacher says there might be a whole planet covered in water. Could you send me a picture if you find one? I drew you a whale.'
+export const thoughts = {
+  near: 'Two marks now. I wonder what she will see in them.',
+  middle: 'I am glad I looked twice.',
+  far: 'It came back. The other part is still missing.',
+}
+
+type Stage =
+  | 'arrival'
+  | 'letter'
+  | 'curve'
+  | 'spectrum'
+  | 'decide'
+  | 'review'
+  | 'compose'
+  | 'transit'
+  | 'coda'
+  | 'atlas'
+type Reference = keyof typeof templates
+export type Comparison = { selected: number; ref: Reference; marks: Partial<Record<number, Mark>> }
+export type Dial = { period: number; marked: number[]; gapped: boolean }
+export type Draft = { personal: boolean; uncertain: boolean }
+interface Report {
+  id: string
+  recorded: number
+  reaches: number
+  text: string
+  attachments: string[]
+  memory: Memory
+}
+interface Reply {
+  id: string
+  recorded: number
+  reaches: number
+  text: string
+  rail: ReturnType<typeof rail>
+  age: number
+  attachment: Memory
+}
+export interface Campaign {
+  id: string
+  revision: number
+  version: 1
+  release: string
+  story: string
+  simulation: string
+  seed: number
+  stage: Stage
+  target: Target
+  year: number
+  memory?: Memory
+  dial: Dial
+  calibration?: 'candidate' | 'ambiguous'
+  comparison: Comparison
+  observations: Observation[]
+  draft: Draft
+  report?: Report
+  reply?: Reply
+  keepsakes: string[]
+}
+
+function resetComparison(): Comparison {
+  return { selected: 0, ref: 'water', marks: {} }
+}
+
+export function start(id: string, seed: number): Campaign {
+  return {
+    id,
+    seed,
+    revision: 0,
+    version: 1,
+    release: 'practice-1',
+    story: 'first-light-1',
+    simulation: 'radial-1',
+    stage: 'arrival',
+    target: fixture,
+    year: voyage(fixture.ly).ready,
+    dial: { period: 2, marked: [], gapped: false },
+    comparison: resetComparison(),
+    observations: [],
+    draft: { personal: true, uncertain: false },
+    keepsakes: ['drawing'],
+  }
+}
+export function archive(run: Campaign) {
+  return knownSignals(voyage(run.target.ly).path, run.year, run.report?.recorded)
+}
+
+export function finished(run: Campaign) {
+  return run.observations.length === 2 || run.stage === 'review'
+}
+export function currentValues(run: Campaign) {
+  return readings[run.target.route][finished(run) ? 1 : 0]
+}
+
+export function compared(run: Campaign) {
+  const { marks, ref } = run.comparison
+  const values = currentValues(run)
+  return bands.every((_, i) => marks[i] === mark(values[i], templates[ref][i]))
+}
+
+export function reportText(run: Campaign) {
+  const result = run.observations.at(-1)!
+  return [
+    letters[run.draft.uncertain ? 'uncertain' : result.finding],
+    run.draft.personal
+      ? memoryLines[run.memory!][1]
+      : 'I’ve been thinking of the whale you drew. ' + memoryLines[run.memory!][1],
+  ].join(' ')
+}
+
+export function answer(report: Report, reaches: number): Reply {
+  const year = report.reaches
+  const age = Math.floor(year - BIRTH)
+  const where = rail(year)
+  const intro =
+    year === 2272
+      ? 'I was six when I drew that whale. Today I turned thirty.'
+      : `I was six when I drew that whale. I’m ${age} now.`
+  const text =
+    intro +
+    ' That’s my coat hitting the microphone. The sea starts just after. ' +
+    (where === 'iron'
+      ? 'That little ringing sound is the rail. I hit it with my sleeve.'
+      : 'They replaced the iron. I miss the little bell sound it made.')
+  return {
+    recorded: year,
+    reaches,
+    age,
+    text,
+    id: report.id + '-reply',
+    rail: where,
+    attachment: report.memory,
+  }
+}
+
+export type Action =
+  | { type: 'open' }
+  | { type: 'remember'; memory: Memory }
+  | { type: 'adjust'; dial: Partial<Dial> }
+  | { type: 'calibrate'; result: 'candidate' | 'ambiguous' }
+  | { type: 'compare'; comparison: Partial<Comparison> }
+  | { type: 'record'; finding: Finding }
+  | { type: 'decide'; wait: boolean }
+  | { type: 'edit'; draft: Partial<Draft> }
+  | { type: 'back' }
+  | { type: 'send' }
+  | { type: 'advance' }
+  | { type: 'close' }
+  | { type: 'nextSignal' }
+
+// Only these commands can advance mission time. Reading and replays never dispatch one.
+export function apply(run: Campaign, action: Action): Campaign {
+  const { stage, year, target, observations, report } = run
+  const patch = (changes: Partial<Campaign>): Campaign => ({
+    ...run,
+    ...changes,
+    revision: run.revision + 1,
+  })
+  switch (action.type) {
+    case 'open':
+      if (stage === 'arrival' && year >= voyage(target.ly).ready) return patch({ stage: 'letter' })
+      break
+    case 'remember':
+      if (stage === 'letter') return patch({ memory: action.memory, stage: 'curve' })
+      break
+    case 'adjust':
+      if (stage === 'curve') return patch({ dial: { ...run.dial, ...action.dial } })
+      break
+    case 'calibrate': {
+      if (stage !== 'curve') break
+      const { period, gapped, marked } = run.dial
+      const check = evaluateFold(period, gapped, marked)
+      if (action.result === 'candidate' ? !check.accepted : !check.ambiguous) break
+      return patch({ stage: 'spectrum', calibration: action.result })
+    }
+    case 'compare':
+      if (stage === 'spectrum' || stage === 'review')
+        return patch({ comparison: { ...run.comparison, ...action.comparison } })
+      break
+    case 'record': {
+      if ((stage !== 'spectrum' && stage !== 'review') || !compared(run)) break
+      const first = stage === 'spectrum'
+      const entry = observe(
+        target.id,
+        year,
+        currentValues(run),
+        action.finding,
+        first ? undefined : observations[0],
+      )
+      return patch({
+        stage: first ? 'decide' : 'compose',
+        observations: first ? [entry] : [observations[0], entry],
+      })
+    }
+    case 'decide':
+      if (stage === 'decide')
+        return action.wait
+          ? patch({
+              year: preview(target.ly, true).sent,
+              stage: 'review',
+              comparison: resetComparison(),
+            })
+          : patch({ stage: 'compose' })
+      break
+    case 'edit':
+      if (stage === 'compose') return patch({ draft: { ...run.draft, ...action.draft } })
+      break
+    case 'back':
+      if (stage === 'compose') return patch({ stage: finished(run) ? 'review' : 'decide' })
+      break
+    case 'send': {
+      if (stage !== 'compose' || report || !observations.length || !run.memory) break
+      const { earth } = preview(target.ly, finished(run))
+      return patch({
+        stage: 'transit',
+        report: {
+          id: run.id + '-report-1',
+          recorded: year,
+          reaches: earth,
+          memory: run.memory,
+          text: reportText(run),
+          attachments: observations.map((o) => o.id),
+        },
+      })
+    }
+    case 'advance': {
+      if (stage !== 'transit' || !report) break
+      const { returned } = preview(target.ly, finished(run))
+      const reply = answer(report, returned)
+      return patch({
+        stage: 'coda',
+        year: returned,
+        reply,
+        keepsakes: [...run.keepsakes, reply.attachment],
+      })
+    }
+    case 'close':
+      if (stage === 'coda') return patch({ stage: 'atlas' })
+      break
+    case 'nextSignal': {
+      if (stage !== 'atlas') break
+      const signal = knownSignals(voyage(target.ly).path, Infinity).find((s) => s.reception > year)
+      if (signal) return patch({ year: signal.reception })
+      break
+    }
+  }
+  return run
+}
+export function received(run: Campaign) {
+  return `Recorded ${DRAWING} · Received ${date(voyage(run.target.ly).drawing)}`
+}

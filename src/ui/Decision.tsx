@@ -1,0 +1,91 @@
+import { useState } from 'react'
+import { BIRTH, date, preview } from '../engine/clock'
+import { findingText } from '../engine/evidence'
+import { received } from '../engine/campaign'
+import type { Play } from '../session'
+import { TracePlot } from './Spectrum'
+import { Help } from './Guide'
+import { Icon } from './Icon'
+
+export function Decision({ run, act }: Play) {
+  const {
+    target: { ly, name },
+    observations: [entry],
+  } = run
+  const [wait, setWait] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const chosen = preview(ly, wait)
+  return (
+    <article className="decision stack">
+      <header className="row spread">
+        <div>
+          <div className="eyebrow">
+            {name} · {date(ly)} light-years from home
+          </div>
+          <h2>When should I write?</h2>
+        </div>
+        <Help topic="reply" />
+      </header>
+      <div className="split">
+        <section className="stack">
+          <TracePlot values={entry.values} year={entry.year} />
+          <p>{findingText[entry.finding]}</p>
+          <p className="thought">Eight years. She could learn to sail in eight years.</p>
+        </section>
+        <section className="stack">
+          <div className="dim">Amara · {received(run)}</div>
+          <div className="schedule">
+            <div>
+              <span>Compare</span>
+              <span>Send</span>
+              <span>At Earth</span>
+            </div>
+            {[false, true].map((w) => {
+              const { sent, earth } = preview(ly, w)
+              return (
+                <button
+                  key={+w}
+                  aria-pressed={wait === w}
+                  onClick={() => {
+                    setWait(w)
+                    setConfirm(false)
+                  }}
+                >
+                  <span>{w ? 'Observe again' : 'Send now'}</span>
+                  <span>{date(sent)}</span>
+                  <span>{date(earth)}</span>
+                  <i
+                    style={{
+                      marginLeft: ((+w * 8) / (8 + ly)) * 100 + '%',
+                      width: (ly / (ly + 8)) * 100 + '%',
+                    }}
+                  />
+                </button>
+              )
+            })}
+          </div>
+          <p aria-live="polite">
+            Earth could receive this in <b>{date(chosen.earth)}</b>. Amara would be{' '}
+            {Math.floor(chosen.earth - BIRTH)}.
+          </p>
+          <p className="dim">One more look costs eight years. It might weaken the evidence.</p>
+          {confirm ? (
+            <div className="row">
+              <button className="action" onClick={() => act({ type: 'decide', wait: true })}>
+                Confirm 8 years · {date(chosen.sent)}
+              </button>
+              <button onClick={() => setConfirm(false)}>Cancel</button>
+            </div>
+          ) : (
+            <button
+              className="action"
+              onClick={() => (wait ? setConfirm(true) : act({ type: 'decide', wait: false }))}
+            >
+              {wait ? 'Spend 8 years' : 'Write now'} <Icon name="next" />
+            </button>
+          )}
+        </section>
+      </div>
+    </article>
+  )
+}
