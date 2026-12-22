@@ -17,7 +17,9 @@ import type { Campaign } from './engine/campaign'
 import { useSession } from './session'
 import { preference, remember } from './storage'
 import { Icon } from './ui/Icon'
-import { Guide, HelpContext, type Topic } from './ui/Guide'
+import { Guide } from './ui/Guide'
+import { HelpContext, Learning, OpenGuide } from './ui/Help'
+import type { Topic } from './data/topics'
 import { KeplerLab } from './ui/KeplerLab'
 import { Curve } from './ui/Curve'
 import { Decision } from './ui/Decision'
@@ -29,6 +31,7 @@ import './opening.css'
 import './navigation.css'
 import './worlds.css'
 import './correspondence.css'
+import './guide.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
@@ -44,6 +47,7 @@ function Modal({
   useLayoutEffect(() => {
     const el = ref.current!
     el.showModal()
+    el.querySelector<HTMLElement>('[data-dialog-focus]')?.focus({ preventScroll: true })
     return () => el.close()
   }, [])
   return (
@@ -110,8 +114,14 @@ function Game() {
   const tool = stage === 'kepler' || stage === 'curve' || stage === 'spectrum' || stage === 'review'
   const play = run ? { run, act } : null
   const p = run && planetFor(run.target)
-  const [guide, setGuide] = useState<{ topic?: Topic }>()
-  const explain = (topic?: Topic) => setGuide({ topic })
+  const [guide, setGuide] = useState<{ topic?: Topic; demo?: boolean }>()
+  const [enabled, setEnabled] = useState(() => !preference('skip'))
+  const [reset, resetOffers] = useState(0)
+  const offers = (on: boolean) => {
+    setEnabled(on)
+    remember('skip', on ? '' : 'yes')
+  }
+  const explain = (topic?: Topic, demo?: boolean) => setGuide({ topic, demo })
   const home = () => setOverlay({ id: 'home' })
   const sources = () => {
     act({ type: 'inspect' })
@@ -133,9 +143,13 @@ function Game() {
     if (loading) return
     const main = document.querySelector<HTMLElement>('main')!
     main.scrollTop = 0
-    if (!stage)
-      document.querySelector<HTMLButtonElement>('.begin button')?.focus({ preventScroll: true })
-    else (main.querySelector<HTMLElement>('[data-first]') ?? main).focus({ preventScroll: true })
+    const next = main.querySelector<HTMLElement>(stage ? '[data-first]' : '.begin button')
+    // At high zoom, keep the start of the scene visible and Tab to the action.
+    const box = next?.getBoundingClientRect()
+    const viewport = main.getBoundingClientRect()
+    const visible = box && box.bottom <= viewport.bottom && box.top >= viewport.top
+    if (!stage) next?.focus()
+    else (visible && next ? next : main).focus({ preventScroll: true })
     if (['letter', 'coda', 'spectrum', 'atlas'].includes(stage ?? '')) chime()
   }, [stage, loading])
   useEffect(() => {
@@ -146,15 +160,19 @@ function Game() {
         e.altKey ||
         e.repeat ||
         guide ||
-        overlay ||
         e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLInputElement
+        e.target instanceof HTMLSelectElement ||
+        (e.target instanceof HTMLInputElement && e.target.type !== 'range')
       )
         return
       if (e.key === '?') {
-        explain(localTopic(stage))
+        const visible = document.querySelector(overlay ? 'dialog[open]' : 'main')
+        const topic = visible?.querySelector<HTMLElement>('[data-topic]')?.dataset.topic as
+          Topic | undefined
+        explain(topic ?? (stage && !overlay ? localTopic(stage) : undefined))
         e.preventDefault()
       }
+      if (overlay) return
       if (e.key === 'Escape') {
         if (tool) act({ type: 'shelve' })
         else if (stage === 'compose' || stage === 'calibrate') act({ type: 'back' })
@@ -228,7 +246,7 @@ function Game() {
   }
 
   return (
-    <HelpContext.Provider value={{ explain }}>
+    <HelpContext.Provider value={{ explain, enabled, reset, active: guide?.topic }}>
       <div
         className={
           'game ' + (still ? 'still ' : '') + (stage ? (tool ? 'analysis' : 'space') : 'landing')
@@ -318,6 +336,14 @@ function Game() {
                 <button aria-pressed={sound} onClick={audio}>
                   Sound · {sound ? 'On' : 'Off'}
                 </button>
+                <Learning
+                  toggle={() => offers(!enabled)}
+                  reset={() => {
+                    offers(true)
+                    resetOffers((n) => n + 1)
+                  }}
+                />
+                <OpenGuide />
                 {run && (
                   <button className="action" disabled={dirty} onClick={exit}>
                     Save and exit
@@ -349,12 +375,18 @@ function Game() {
             )}
           </Modal>
         )}
+        {guide && (
+          <Modal label="Guide" close={() => setGuide(undefined)}>
+            <Guide
+              run={run}
+              act={act}
+              initial={guide.topic}
+              demo={guide.demo}
+              close={() => setGuide(undefined)}
+            />
+          </Modal>
+        )}
       </div>
-      {guide && (
-        <Modal label="Guide" close={() => setGuide(undefined)}>
-          <Guide initial={guide.topic} />
-        </Modal>
-      )}
     </HelpContext.Provider>
   )
 }

@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**Status: M6 checked.** Resume at M7. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
+**Status: M7 checked.** Resume at M8. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -14,7 +14,7 @@
 - [x] **M4 · Data and navigation** — Requires M3. Package a small attributed release for three real destinations. Validate units, stable IDs, licensing and manifest compatibility. Bundle a small attributed Gaia sample and test Find home. Implement route previews, travel, signal history and actual interception dates. **Exit** Three distinct selections produce correct dates. No network is needed during play.
 - [x] **M5 · Investigation and Atlas** — Requires M4. Implement manual folding, the gapped example, all three spectral exercises, four visually distinct environments, size comparison and reversible model layers. **Exit** Mistaken periods get useful feedback. The Middle contradiction, labelled reconstruction and unresolved finding are playable. Pass S3.
 - [x] **M6 · Correspondence and Earth** — Requires M5. Complete the three memory choices, all attachments, reply variants, letter history, dated Earth bulletin and optional leads. **Exit** Pass S1–S5 and all 18 route, window and memory combinations with exactly one personal response per send.
-- [ ] **M7 · Guide and personal notes** — Requires M6. Complete all [concept entries](field-guide.md), first-use preferences, sample-linked help, search, pins and annotations. **Exit** Pass L1–L5, including a full playthrough with help skipped.
+- [x] **M7 · Guide and personal notes** — Requires M6. Complete all [concept entries](field-guide.md), first-use preferences, sample-linked help, search, pins and annotations. **Exit** Pass L1–L5, including a full playthrough with help skipped.
 - [ ] **M8 · Persistence and recovery** — Requires M7. Verify atomic writes, export/import, pinned releases, missing assets, incompatible versions and duplicate actions. **Exit** Old saves retain dates, notes and evidence. Publish a synthetic sample save without personal data.
 - [ ] **M9 · Playable handoff** — Requires M8. Review sprites, audio, pacing, focus, contrast and both desktop sizes against the boards. Exercise the mobile feasibility checks. Run the full suite, document launch instructions, screenshots, credits, actual evidence and limitations. **Exit** First Light can be completed locally. Identify any unperformed human tests. Stop here for playtesting.
 
@@ -37,3 +37,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M4 | Release checks, build, 14 unit and 7 Chromium tests pass. See [sources and clocks](release.md) | Finish the instruments, real calibration exercise and reversible planet models | M5 |
 | M5 | Release checks, build, 18 unit and 8 Chromium tests pass including S3, archived Kepler, gapped CAL-01 and a camera reload. S3 passed after separating the terrain worker | Complete correspondence and exercise 18 combinations | M6 |
 | M6 | Build and 22 unit tests pass. All 18 route, window and memory combinations in Chromium plus S1 to S5 checks passed | Finish the offline guide and per-journey notes | M7 |
+| M7 | Build, 24 unit tests and 9 Chromium checks including L1–L5 passed. See [keyboard and guide review](checkpoints.md) | Protect atomic writes, validate backups and cache the release offline | M8 |

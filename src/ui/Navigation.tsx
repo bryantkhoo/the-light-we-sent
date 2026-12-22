@@ -5,7 +5,7 @@ import { challenges, planetFor, planets } from '../data/catalogue'
 import { LAUNCH, date, distance, position, preview, transmissions, voyage } from '../engine/clock'
 import { archive } from '../engine/campaign'
 import type { Play } from '../session'
-import { Help } from './Guide'
+import { Help } from './Help'
 import { Icon } from './Icon'
 import { SignalView } from './Signal'
 

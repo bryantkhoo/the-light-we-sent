@@ -1,0 +1,172 @@
+dialog[aria-label='Guide'] {
+  width: min(96vw, 990px);
+  border-color: #476865;
+  background: linear-gradient(128deg, #0a171e, #091120 75%);
+}
+dialog[aria-label='Guide'] .dialogbody {
+  padding: clamp(0.85rem, 3vw, 2.6rem);
+  padding-top: 1em;
+}
+dialog[aria-label='Guide'] .dialogheader {
+  background: #0b1820;
+  border-color: #2e484a;
+}
+dialog[aria-label='Guide'] :focus {
+  scroll-margin: 5rem 0 1rem;
+}
+.notebook button {
+  justify-content: flex-start;
+  min-height: 44px;
+}
+.notebook header {
+  padding: 1.35em 0;
+}
+.notebook h2:focus {
+  outline: none;
+}
+.notebook :is(input, textarea, select) {
+  color: var(--paper);
+  background: #060f18;
+  border: 1px solid #548079;
+  padding: 0.7em;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--gold);
+}
+.notebook :is(textarea, select) {
+  margin: 0.5em 0;
+  resize: vertical;
+}
+.notebook ::placeholder {
+  color: #a6b6bc;
+}
+.notebook select {
+  margin: 0 0 0.5em;
+}
+.topic-list,
+.records,
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2em 6%;
+  align-items: start;
+}
+.topic-list,
+.records section {
+  margin-top: 1.4em;
+}
+.topic-list h3,
+.records h3 {
+  border-bottom: 1px solid #325152;
+  padding-bottom: 0.3em;
+  margin-bottom: 0.3em;
+}
+.topic-list button,
+.saved-topic {
+  display: flex;
+  line-height: 1.5;
+  padding-left: 0;
+}
+.lesson .answer {
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.7;
+  margin-bottom: 0.85em;
+}
+.lesson .row {
+  grid-column: 1 / -1;
+}
+.lesson .sample {
+  border-left: 1px dashed #3b6462;
+  font-size: 0.94rem;
+  padding-left: 1em;
+  color: #d2e6de;
+  margin-top: 1em;
+  overflow-wrap: anywhere;
+}
+.lesson-plot,
+.delivery {
+  padding: 0.6em;
+  background: #061019;
+  border: 1px solid #2f4b50;
+}
+.lesson-plot svg {
+  display: block;
+  width: 100%;
+  font-size: 13px;
+}
+.lesson figcaption {
+  margin: 0.5em;
+  min-height: 2.7em;
+  font-size: 0.9em;
+  color: var(--dim);
+}
+.delivery table {
+  width: 100%;
+}
+.delivery :is(td, th) {
+  padding: 0.65em 0.35em;
+  text-align: right;
+}
+.delivery .selected {
+  color: var(--gold);
+  background: #302619;
+}
+.notebook .records section:first-child {
+  margin-top: 0;
+}
+.records .thought {
+  font-size: 1rem;
+  margin-block: 0.7em;
+}
+.records .annotation {
+  border-top: 1px dashed #365154;
+  padding-top: 0.75em;
+}
+.annotation p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.records details {
+  padding: 0.25em 0;
+  overflow-wrap: anywhere;
+}
+.records details[open] {
+  padding-bottom: 1em;
+}
+.learning {
+  border-block: 1px solid #3c4c5c;
+  padding-block: 1em;
+}
+button.term {
+  display: inline;
+  padding: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  min-height: 1.6em;
+}
+.measure button.term {
+  min-height: 2.1em;
+}
+@media (max-width: 800px) {
+  .topic-list,
+  .records,
+  .lesson {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .notebook > div.row {
+    gap: 0;
+  }
+  .lesson .row {
+    padding-bottom: 0.5em;
+  }
+}
+@media (max-width: 500px) {
+  .delivery {
+    padding: 0.3em;
+  }
+  .delivery :is(td, th) {
+    padding: 0.4em 0.25em;
+    font-size: 0.82rem;
+  }
+}

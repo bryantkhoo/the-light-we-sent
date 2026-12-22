@@ -9,7 +9,7 @@ import { Globe } from '../art/Globe'
 import { OrbitSky } from '../art/CatalogueSky'
 import { TracePlot, TraceTable } from './Spectrum'
 import { Sources } from './Sources'
-import { Help } from './Guide'
+import { Help } from './Help'
 import { Icon } from './Icon'
 
 function CompareSize({ planet: p }: { planet: Planet }) {

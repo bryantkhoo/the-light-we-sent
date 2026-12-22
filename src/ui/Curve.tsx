@@ -4,7 +4,7 @@ import { evaluateFold, isDip, phase, samples } from '../engine/evidence'
 import type { Dial } from '../engine/campaign'
 import type { Play } from '../session'
 import { Shelve } from './Survey'
-import { Help } from './Guide'
+import { Help, Term } from './Help'
 import { Icon } from './Icon'
 
 function levels(f: number | null) {
@@ -131,7 +131,7 @@ export function Curve({ run, act }: Play) {
       </div>
       <TimeSeries dial={dial} toggle={toggle} highlight={check ? highlight : undefined} />
       <div className="row spread measure">
-        <span>Folded brightness</span>
+        <Term topic="period">Folded brightness</Term>
         <span>One cycle · centre = day 1</span>
       </div>
       <Fold dial={dial} />

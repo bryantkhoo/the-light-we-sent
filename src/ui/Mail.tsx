@@ -4,6 +4,7 @@ import { WorldView } from './WorldView'
 import { Home } from './Home'
 import { KeplerTable } from './KeplerLab'
 import { planetFor } from '../data/catalogue'
+import { Term } from './Help'
 import { useState } from 'react'
 import { date, preview, PIER } from '../engine/clock'
 import {
@@ -127,6 +128,7 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
         </header>
         <p className="prose">{report?.text ?? reportText(run)}</p>
         <p>— Lumen</p>
+        {act && <Term topic="reply">How long will the letter take?</Term>}
         {act &&
           (review ? (
             <div className="row">

@@ -1,0 +1,101 @@
+import { test, expect, type Locator } from '@playwright/test'
+import { controls, saved } from './actions'
+test.use({ viewport: { width: 640, height: 360 }, deviceScaleFactor: 2, reducedMotion: 'reduce' })
+test('L5 · a keyboard journey at 200% equivalent, from wake to exit and resume', async ({
+  page,
+}) => {
+  test.setTimeout(125_000)
+  const { button, main, modal, key } = controls(page)
+  async function focusByTab(target: Locator, reverse = false) {
+    const item = target.first()
+    await expect(item).toBeVisible()
+    for (let step = 0; step < 55; step++) {
+      if (await item.evaluate((el) => el === document.activeElement)) {
+        await expect(item).toBeInViewport()
+        return
+      }
+      await key(reverse ? 'Shift+Tab' : 'Tab')
+    }
+    await expect(item).toBeFocused()
+  }
+  async function enter(target: string | RegExp | Locator, reverse = false) {
+    await focusByTab(
+      typeof target === 'string' || target instanceof RegExp ? button(target) : target,
+      reverse,
+    )
+    await key('Enter')
+  }
+  async function checkWidth(element: Locator) {
+    expect(await element.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  }
+  await page.goto('/')
+  await expect(button('Begin')).toBeFocused()
+  await key('Enter')
+  await expect(page.locator('.game')).toHaveClass(/still/)
+  await enter(/Look closer/)
+  await key('e')
+  await enter(/Visit Venus/)
+  await key('e')
+  await enter('Earth')
+  await enter('Earth')
+  await enter(/Band B,/)
+  await enter('Open star map')
+  await enter(/^Ross 128 b/)
+  await enter('Preview course')
+  await enter(/Launch to/)
+  await enter(/Enter orbit|Skip crossing/)
+  await enter('Wait for signal')
+  await enter('Open letter')
+  await enter(/What does/)
+  await enter('Show me')
+  await enter('Mark day 5')
+  await checkWidth(modal)
+  await enter('Done')
+  await expect(button('Explain this')).toBeFocused()
+  await enter('Day 1, 0.99')
+  await enter('Day 5, 0.99')
+  await enter(/Try spacing/, true)
+  const summary = main.locator('summary')
+  await enter(summary)
+  await expect(main.getByRole('table')).toContainText('Phase')
+  await checkWidth(main)
+  await enter(summary)
+  await enter(/Record candidate/, true)
+  await enter('Align dips')
+  await enter(summary)
+  await expect(main.getByRole('table')).toContainText('Flag')
+  await checkWidth(main)
+  await enter(summary)
+  await enter(/Record a possible/, true)
+  await enter(/Observe atmosphere/)
+  await enter(summary)
+  await expect(main.getByRole('table')).toContainText('Depth')
+  await checkWidth(main)
+  await enter(summary)
+  await enter(/✓ Match/, true)
+  await enter(/× Mismatch/)
+  await enter(/✓ Match/, true)
+  await enter(/I need another/)
+  await enter(/Compare delivery dates/)
+  await enter(/Observe again/)
+  await key('Shift+Slash')
+  await expect(modal).toContainText('Ross 128 b')
+  await checkWidth(modal)
+  await key('Escape')
+  await expect(button(/Observe again/)).toBeFocused()
+  await enter(/Send now/, true)
+  await enter('Write now')
+  await enter('Review letter')
+  await enter(/Send to Earth/)
+  await enter('Advance to reply')
+  await enter('Play captions')
+  await expect(main).toContainText('Wind brushes')
+  await enter('Close letter')
+  await enter('Save and exit')
+  await expect(button('Continue')).toBeFocused()
+  await key('Enter')
+  await expect(main).toContainText('I listened twice.')
+  const run = await saved(page)
+  expect(run.stage).toBe('atlas')
+  expect(run.reply?.attachment).toBe('sound')
+})

@@ -4,7 +4,7 @@ import { findingText } from '../engine/evidence'
 import { received } from '../engine/campaign'
 import type { Play } from '../session'
 import { TracePlot } from './Spectrum'
-import { Help } from './Guide'
+import { Help } from './Help'
 import { Icon } from './Icon'
 
 export function Decision({ run, act }: Play) {

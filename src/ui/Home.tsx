@@ -3,7 +3,7 @@ import { StarField } from '../art/CatalogueSky'
 import { stars, type Planet } from '../data/catalogue'
 import { homeDirection, project, examples, type Point } from '../engine/projection'
 import { date, origin } from '../engine/clock'
-import { Help } from './Guide'
+import { Help } from './Help'
 
 const orbits = [
   ['Mercury', 0.39],

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { date, distance, position, voyage, waveRadius, type Signal } from '../engine/clock'
 import { Lumen } from '../art/Lumen'
-import { Help } from './Guide'
+import { Help } from './Help'
 import type { Target } from '../engine/campaign'
 
 export function SignalView({

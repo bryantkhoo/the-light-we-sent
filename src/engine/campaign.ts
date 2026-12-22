@@ -1,3 +1,4 @@
+import { topicIds, type Topic } from '../data/topics'
 import { answer, reportText, type Memory, type Report, type Reply } from './story'
 export { memoryLines, question, thoughts, reportText, type Memory } from './story'
 import { fitsKepler, kepler } from './kepler'
@@ -58,6 +59,8 @@ type Reference = keyof typeof templates
 export type Comparison = { selected: number; ref: Reference; marks: Partial<Record<number, Mark>> }
 export type Dial = { period: number; marked: number[]; gapped: boolean }
 export type Draft = { personal: boolean; uncertain: boolean; picture: boolean }
+export type FieldNote = { id: number; year: number; body: string; observation?: string }
+export const noteLimit = 1200
 export interface Campaign {
   id: string
   revision: number
@@ -94,6 +97,7 @@ export interface Campaign {
   reply?: Reply
   lead?: number
   keepsakes: string[]
+  journal?: { bookmarks: Topic[]; notes: FieldNote[] }
 }
 
 function resetComparison(): Comparison {
@@ -173,6 +177,9 @@ export type Action =
   | { type: 'close' }
   | { type: 'lead'; option: number }
   | { type: 'nextSignal' }
+  | { type: 'bookmark'; topic: Topic }
+  | { type: 'annotate'; id?: number; body: string; observation?: string }
+  | { type: 'erase'; id: number }
 
 // Only these commands can advance mission time. Reading and replays never dispatch one.
 export function apply(run: Campaign, action: Action): Campaign {
@@ -182,7 +189,42 @@ export function apply(run: Campaign, action: Action): Campaign {
     ...changes,
     revision: run.revision + 1,
   })
+  const { bookmarks, notes } = run.journal ?? { bookmarks: [], notes: [] }
   switch (action.type) {
+    case 'bookmark': {
+      if (!topicIds.includes(action.topic)) break
+      const topics = bookmarks.includes(action.topic)
+        ? bookmarks.filter((t) => t !== action.topic)
+        : [...bookmarks, action.topic]
+      return patch({ journal: { notes, bookmarks: topics } })
+    }
+    case 'annotate': {
+      const body = action.body.trim()
+      const existing = notes.find((item) => item.id === action.id)
+      if (!body || body.length > noteLimit || (action.id !== undefined && !existing)) break
+      if (
+        action.observation !== undefined &&
+        !observations.some((o) => o.id === action.observation)
+      )
+        break
+      const note = {
+        id: existing?.id ?? run.revision + 1,
+        year: existing?.year ?? year,
+        body,
+        observation: action.observation,
+      }
+      return patch({
+        journal: {
+          bookmarks,
+          notes: existing ? notes.map((n) => (n === existing ? note : n)) : [note, ...notes],
+        },
+      })
+    }
+    case 'erase': {
+      if (notes.some((n) => n.id === action.id))
+        return patch({ journal: { bookmarks, notes: notes.filter((n) => n.id !== action.id) } })
+      break
+    }
     case 'focus':
       if (stage === 'home') return patch({ reference: { ...run.reference, spot: action.spot } })
       break

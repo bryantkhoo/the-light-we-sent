@@ -3,7 +3,7 @@ import { photometry, kepler, dips, alignKepler, fitsKepler, median } from '../en
 import { phase } from '../engine/evidence'
 import type { Play } from '../session'
 import { Shelve } from './Survey'
-import { Help } from './Guide'
+import { Help } from './Help'
 import { Icon } from './Icon'
 
 type Row = (typeof photometry)[number]

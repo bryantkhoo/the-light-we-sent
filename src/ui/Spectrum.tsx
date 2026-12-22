@@ -13,7 +13,7 @@ import { date } from '../engine/clock'
 import type { Play } from '../session'
 import { Globe } from '../art/Globe'
 import { Shelve } from './Survey'
-import { Help } from './Guide'
+import { Help, Term } from './Help'
 import { Icon } from './Icon'
 
 type Ref = keyof typeof templates
@@ -226,7 +226,9 @@ export function Spectrum({ run, act }: Play) {
             {bands[selected]} · {n === null ? 'No reading' : n >= 3 ? 'Mark observed' : 'Clear'}
           </b>
           <span> / {expected ? 'Mark' : 'Clear'} expected</span>
-          <div className="dim">3 or more counts as a mark. Stripes mean no data.</div>
+          <div className="dim">
+            3 or more counts as a mark. <Term topic="gaps">Stripes mean no data.</Term>
+          </div>
         </div>
         <div className="row choices">
           {(Object.keys(options) as Mark[]).map((k) => (

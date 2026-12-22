@@ -1,16 +1,15 @@
 import { useState } from 'react'
+import { earth, venus } from '../data/practice'
 import type { Play } from '../session'
 import { Lumen } from '../art/Lumen'
 import { Icon } from './Icon'
-import { Help } from './Guide'
+import { Help } from './Help'
 
 const spots = [
   ['Thin blue edge', 51, 52],
   ['Clouds', 68, 61],
   ['Ocean', 59, 71],
 ] as const
-const earth = [2, 1, 3],
-  venus = [2, 4, 3]
 
 function Limb({ run, act }: Play) {
   const [wrong, setWrong] = useState(false)
