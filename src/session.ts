@@ -45,7 +45,11 @@ export function useSession() {
   }
   function begin() {
     savedRevision.current = -1
-    latest.current = start(crypto.randomUUID(), crypto.getRandomValues(new Uint32Array(1))[0])
+    latest.current = start(
+      crypto.randomUUID(),
+      crypto.getRandomValues(new Uint32Array(1))[0],
+      new URLSearchParams(location.search).has('practice'),
+    )
     setRun(latest.current)
     void flush()
   }

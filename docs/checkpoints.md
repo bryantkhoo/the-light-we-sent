@@ -9,3 +9,9 @@ Visual review at 1280 × 720 used Chromium. Compared the upright probe and spare
 ### Original assets
 
 The three generated background and paper assets in `public/art` are original image generation outputs created for the episode. The drawing is fictional. Lumen, the title, star particles, rail layers, instruments and audio are authored in code. The studies in `docs/visuals` remain visual references only. IBM Plex Mono is bundled from Fontsource under the SIL Open Font License.
+
+## M3 · First light at Earth and Venus
+
+Added two original generated orbit backgrounds with independent Lumen, focus and stipple layers. The reference bands are game values measured in multiples of a noise level. Their shapes illustrate an exercise. Neither is an observed planetary spectrum.
+
+Chromium at 1280 × 720 showed the glow inside the selector, each exchange in the open sky and both reference lines on the dark instrument layer. At 390 × 844 a first check exposed horizontal scrolling and overlap with Lumen. After reframing, Wake and the selection view had zero horizontal and vertical overflow. The reduced-motion keyboard test tries the ocean or cloud region first, marks the edge, hides one reference, leaves and restores the instrument and opens Earth's clean image from the Atlas. M4 replaces the temporary training route on the map.

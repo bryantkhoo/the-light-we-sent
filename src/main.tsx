@@ -16,7 +16,9 @@ import { Curve } from './ui/Curve'
 import { Decision } from './ui/Decision'
 import { Spectrum } from './ui/Spectrum'
 import { Compose, Ending, Inbox, Letter, Reply, ReturnSignal } from './ui/Mail'
+import { Opening } from './ui/Opening'
 import './style.css'
+import './opening.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'guide'; topic?: Topic }
 function Modal({
@@ -55,6 +57,14 @@ function Modal({
 }
 function localTopic(stage?: Campaign['stage']): Topic {
   switch (stage) {
+    case 'wake':
+    case 'home':
+    case 'earth':
+      return 'earth'
+    case 'venus':
+    case 'calibrate':
+    case 'unlock':
+      return 'venus'
     case 'curve':
       return 'curve'
     case 'spectrum':
@@ -100,7 +110,7 @@ function Game() {
     main.scrollTop = 0
     if (!stage)
       document.querySelector<HTMLButtonElement>('.begin button')?.focus({ preventScroll: true })
-    else main.focus({ preventScroll: true })
+    else (main.querySelector<HTMLElement>('[data-first]') ?? main).focus({ preventScroll: true })
     if (['letter', 'coda', 'spectrum', 'atlas'].includes(stage ?? '')) chime()
   }, [stage, loading])
   useEffect(() => {
@@ -120,9 +130,11 @@ function Game() {
         e.preventDefault()
       }
       if (e.key === 'Escape') {
-        if (stage === 'compose') act({ type: 'back' })
+        if (stage === 'compose' || stage === 'calibrate') act({ type: 'back' })
         else settings()
       }
+      if ((stage === 'home' || stage === 'venus') && e.key.toLowerCase() === 'e')
+        document.querySelector<HTMLButtonElement>('[data-observe]')?.click()
       if (stage === 'arrival' && e.key.toLowerCase() === 'e') act({ type: 'open' })
     }
     const changed = () => setFull(!!document.fullscreenElement)
@@ -148,6 +160,14 @@ function Game() {
         </Title>
       )
     switch (run.stage) {
+      case 'wake':
+      case 'home':
+      case 'earth':
+      case 'venus':
+      case 'calibrate':
+      case 'unlock':
+      case 'map':
+        return <Opening {...play} />
       case 'arrival':
         return (
           <article className="arrival stack">

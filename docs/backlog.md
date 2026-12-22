@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**Status: M2 checked.** Resume at M3. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
+**Status: M3 checked.** Resume at M4. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -10,7 +10,7 @@
 
 ## Complete First Light
 
-- [ ] **M3 · Visual foundation and opening** — Requires M2. Use the [planet and sky spec](planet-generation.md). Build the title, Lumen sprite, Earth and Venus transition from [board 01](visuals/README.md). Add keyboard focus, text layers and reduced motion. **Exit** A new player can reach the map through the two reference observations.
+- [x] **M3 · Visual foundation and opening** — Requires M2. Use the [planet and sky spec](planet-generation.md). Build the title, Lumen sprite, Earth and Venus transition from [board 01](visuals/README.md). Add keyboard focus, text layers and reduced motion. **Exit** A new player can reach the map through the two reference observations.
 - [ ] **M4 · Data and navigation** — Requires M3. Package a small attributed release for three real destinations. Validate units, stable IDs, licensing and manifest compatibility. Bundle a small attributed Gaia sample and test Find home. Implement route previews, travel, signal history and actual interception dates. **Exit** Three distinct selections produce correct dates. No network is needed during play.
 - [ ] **M5 · Investigation and Atlas** — Requires M4. Implement manual folding, the gapped example, all three spectral exercises, four visually distinct environments, size comparison and reversible model layers. **Exit** Mistaken periods get useful feedback. The Middle contradiction, labelled reconstruction and unresolved finding are playable. Pass S3.
 - [ ] **M6 · Correspondence and Earth** — Requires M5. Complete the three memory choices, all attachments, reply variants, letter history, dated Earth bulletin and optional leads. **Exit** Pass S1–S5 and all 18 route, window and memory combinations with exactly one personal response per send.
@@ -33,3 +33,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M0 | Clean index checkout, npm ci, build, one unit test, Chromium local-only smoke passed | Implement the signal clock and evidence model | M1 |
 | M1 | Typecheck and 9 tests pass including both 12 ly timelines, moving receiver, reception boundary and spectra | Build the first playable exchange | M2 |
 | M2 | Build and 9 unit tests pass. Three Chromium tests cover both timelines with reload, signal replay, sound captions, drawing and bulletin. See [visual review](checkpoints.md) | Add the Earth and Venus opening before the encounter | M3 |
+| M3 | Build, 9 unit and 4 Chromium tests pass. Keyboard opening, reduced motion, image recall and mobile framing checked | Replace the map training stop with three sourced systems and a common star field | M4 |

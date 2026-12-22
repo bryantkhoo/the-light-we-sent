@@ -1,4 +1,4 @@
-import { BIRTH, DRAWING, date, knownSignals, preview, rail, voyage } from './clock'
+import { BIRTH, DRAWING, LAUNCH, date, knownSignals, preview, rail, voyage } from './clock'
 import {
   bands,
   evaluateFold,
@@ -41,6 +41,13 @@ export const thoughts = {
 }
 
 type Stage =
+  | 'wake'
+  | 'home'
+  | 'earth'
+  | 'venus'
+  | 'calibrate'
+  | 'unlock'
+  | 'map'
   | 'arrival'
   | 'letter'
   | 'curve'
@@ -81,6 +88,13 @@ export interface Campaign {
   simulation: string
   seed: number
   stage: Stage
+  reference: {
+    earth: boolean
+    venus: boolean
+    hidden?: 'earth' | 'venus'
+    toggled: boolean
+    spot: number
+  }
   target: Target
   year: number
   memory?: Memory
@@ -98,23 +112,24 @@ function resetComparison(): Comparison {
   return { selected: 0, ref: 'water', marks: {} }
 }
 
-export function start(id: string, seed: number): Campaign {
+export function start(id: string, seed: number, practice = false): Campaign {
   return {
     id,
     seed,
     revision: 0,
     version: 1,
-    release: 'practice-1',
+    release: practice ? 'practice-1' : 'first-light-1',
     story: 'first-light-1',
     simulation: 'radial-1',
-    stage: 'arrival',
+    stage: practice ? 'arrival' : 'wake',
+    reference: { earth: false, venus: false, toggled: false, spot: 0 },
     target: fixture,
-    year: voyage(fixture.ly).ready,
+    year: practice ? voyage(fixture.ly).ready : LAUNCH,
     dial: { period: 2, marked: [], gapped: false },
     comparison: resetComparison(),
     observations: [],
     draft: { personal: true, uncertain: false },
-    keepsakes: ['drawing'],
+    keepsakes: practice ? ['drawing'] : [],
   }
 }
 export function archive(run: Campaign) {
@@ -170,6 +185,12 @@ export function answer(report: Report, reaches: number): Reply {
 }
 
 export type Action =
+  | { type: 'focus'; spot: number }
+  | { type: 'toggle'; world: 'earth' | 'venus' }
+  | { type: 'look' }
+  | { type: 'reference'; band: number }
+  | { type: 'moveOn' }
+  | { type: 'launch' }
   | { type: 'open' }
   | { type: 'remember'; memory: Memory }
   | { type: 'adjust'; dial: Partial<Dial> }
@@ -193,6 +214,42 @@ export function apply(run: Campaign, action: Action): Campaign {
     revision: run.revision + 1,
   })
   switch (action.type) {
+    case 'focus':
+      if (stage === 'home') return patch({ reference: { ...run.reference, spot: action.spot } })
+      break
+    case 'look':
+      if (stage === 'home' && run.reference.spot === 0)
+        return patch({ stage: 'earth', reference: { ...run.reference, earth: true } })
+      if (stage === 'venus') return patch({ stage: 'calibrate' })
+      break
+    case 'toggle':
+      if (stage === 'calibrate')
+        return patch({
+          reference: {
+            ...run.reference,
+            toggled: true,
+            hidden: run.reference.hidden === action.world ? undefined : action.world,
+          },
+        })
+      break
+    case 'reference':
+      if (
+        stage === 'calibrate' &&
+        run.reference.toggled &&
+        action.band === 1 &&
+        !run.reference.hidden
+      )
+        return patch({ stage: 'unlock', reference: { ...run.reference, venus: true } })
+      break
+    case 'moveOn':
+      if (stage === 'wake') return patch({ stage: 'home' })
+      if (stage === 'earth') return patch({ stage: 'venus' })
+      if (stage === 'unlock') return patch({ stage: 'map' })
+      break
+    case 'launch':
+      if (stage === 'map')
+        return patch({ stage: 'arrival', year: voyage(target.ly).ready, keepsakes: ['drawing'] })
+      break
     case 'open':
       if (stage === 'arrival' && year >= voyage(target.ly).ready) return patch({ stage: 'letter' })
       break
@@ -242,6 +299,7 @@ export function apply(run: Campaign, action: Action): Campaign {
       if (stage === 'compose') return patch({ draft: { ...run.draft, ...action.draft } })
       break
     case 'back':
+      if (stage === 'calibrate') return patch({ stage: 'venus' })
       if (stage === 'compose') return patch({ stage: finished(run) ? 'review' : 'decide' })
       break
     case 'send': {

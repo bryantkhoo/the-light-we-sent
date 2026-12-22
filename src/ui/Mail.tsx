@@ -231,6 +231,25 @@ export function Inbox({
           {found && (
             <SignalView target={run.target} signal={found} forecast={found.reception > run.year} />
           )}
+          {(open === 'earth' || open === 'venus') && (
+            <section className="stack">
+              <h2>{open === 'earth' ? 'Earth' : 'Venus'}</h2>
+              <img
+                src={'/art/' + open + '.png'}
+                alt={
+                  open === 'earth'
+                    ? 'The blue edge of Earth above clouds and ocean'
+                    : 'A thick cloud deck on Venus'
+                }
+              />
+              <span className="eyebrow">2200 · Reference illustration</span>
+              <p>
+                {open === 'earth'
+                  ? 'The atmosphere is thinner than I expected.'
+                  : 'Our reference spectra differ at band B. Colour alone could not tell me that.'}
+              </p>
+            </section>
+          )}
           {open === 'drawing' && <Letter run={run} />}
           {open === 'report' && <Compose run={run} />}
           {open === 'reply' && <Reply run={run} muted={muted} />}
@@ -252,6 +271,12 @@ export function Inbox({
       ) : (
         <>
           <h2>{atlas ? 'Atlas' : 'Mail'}</h2>
+          {atlas && run.reference?.earth && (
+            <button onClick={() => setOpen('earth')}>Earth · First image</button>
+          )}
+          {atlas && run.reference?.venus && (
+            <button onClick={() => setOpen('venus')}>Venus · Reference clouds</button>
+          )}
           {atlas && run.observations.length > 0 ? (
             <button onClick={() => setOpen('readings')}>
               {run.target.name} · Simulated spectra ({run.observations.length})

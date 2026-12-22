@@ -2,6 +2,16 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { preference, remember } from '../storage'
 
 const topics = {
+  earth: [
+    'Why does the edge glow?',
+    'Sunlight scatters in the air. Viewed edge-on, this thin layer wraps around Earth. Its name is the atmosphere.',
+    'Look for the bright line above the clouds. Colour alone cannot tell us every gas in the air.',
+  ],
+  venus: [
+    'What does colour tell us?',
+    'Some gases absorb particular colours of light. Dips in a spectrum give us clues about those gases.',
+    'Hide a reference, show it again and look for a change in the depth of a dip. These are practice bands.',
+  ],
   signal: [
     'How far has a message travelled?',
     'A signal spreads at light speed. In one year, its front moves one light-year. The ring is a slice through that expanding sphere.',

@@ -1,0 +1,313 @@
+.game:has(.opening) .bar {
+  position: relative;
+  z-index: 4;
+  background: linear-gradient(#060817b8, transparent);
+}
+.game:has(.opening) .sky {
+  display: none;
+}
+.scene:has(.opening) {
+  animation: none;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.opening {
+  min-height: min(78dvh, 540px);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 2em;
+}
+.opening button,
+.opening details,
+.opening .reference {
+  pointer-events: auto;
+}
+.tableau,
+.look-frame,
+.tableau:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tableau {
+  animation: arrive 0.55s both;
+  z-index: -1;
+  overflow: hidden;
+}
+.look-frame {
+  width: max(100vw, 177.68dvh);
+  height: max(56.28vw, 100dvh);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.limb,
+.contours {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  position: absolute;
+}
+.tableau:after {
+  content: '';
+  background:
+    radial-gradient(ellipse 65% 91% at 0 0, #03061770 10%, transparent 75%),
+    linear-gradient(0deg, #050919cf, transparent 32%);
+}
+.script {
+  max-width: min(50%, 60ch);
+  animation: arrive 0.35s ease-in;
+  color: #fff8e5;
+  margin-top: 4vh;
+  text-shadow: 0 2px 5px #030516;
+}
+.script h2 {
+  font-size: clamp(1.55rem, 2.25vw, 2.66rem);
+  line-height: 1.45;
+}
+.script p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  max-width: 43ch;
+}
+.script p span {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--mint);
+  letter-spacing: 0.15em;
+}
+.scene-foot {
+  animation: arrive 0.42s ease-in;
+  text-shadow: 0 1px 4px #070920;
+  padding: 0.5rem 0;
+  align-self: flex-start;
+}
+.scene-foot small,
+.scene-foot button:not(.action),
+.scene-foot .stack > div:not(.row) {
+  color: var(--paper);
+  background: #090b1acd;
+  padding: 0.5rem 0.7rem;
+}
+.scene-foot button.action {
+  background-color: #080917db;
+}
+.scene-foot button.action:hover {
+  background-color: #26202f;
+}
+.voyager {
+  width: clamp(105px, 13.8vw, 280px);
+  position: absolute;
+  left: 14vw;
+  top: 44vh;
+}
+.opening:has(.script p) .voyager {
+  left: 53vw;
+  top: 22vh;
+  width: clamp(70px, 9vw, 210px);
+}
+.reticle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(44px, 5.25vw, 130px);
+  height: clamp(44px, 5.25vw, 130px);
+  padding: 0;
+  min-height: 0;
+  color: var(--paper);
+  filter: drop-shadow(1px 2px 2px #030414);
+}
+.reticle i {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: all 0.2s;
+}
+.reticle:hover i {
+  width: 20px;
+  height: 20px;
+}
+button.reticle[aria-pressed='true'] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--gold);
+}
+button.reticle[aria-pressed='true'] i {
+  transform: none;
+  border: 3px solid currentColor;
+  width: 93%;
+  height: 93%;
+  clip-path: polygon(
+    0 0,
+    26% 0,
+    26% 36%,
+    74% 36%,
+    74% 0,
+    100% 0,
+    100% 26%,
+    59% 26%,
+    59% 74%,
+    100% 74%,
+    100% 100%,
+    74% 100%,
+    74% 64%,
+    26% 64%,
+    26% 100%,
+    0 100%,
+    0 74%,
+    40% 74%,
+    40% 26%,
+    0 26%
+  );
+}
+button.reticle[aria-pressed='true']:focus-visible {
+  outline: 1px dashed var(--gold);
+}
+kbd {
+  font: inherit;
+  border: 1px solid #ffcf8069;
+  min-width: 1.8em;
+  text-align: center;
+  font-size: 0.82em;
+}
+.comparing .limb {
+  opacity: 0.12;
+}
+.contours {
+  opacity: 0.38;
+}
+.comparing .tableau {
+  background: #081718;
+  animation: arrive 0.35s ease-out;
+}
+.comparing .reference {
+  width: min(960px, 100%);
+  background: linear-gradient(130deg, #07181af7, #071618ef 72%, #07181aa8);
+  padding: clamp(1rem, 3vw, 3.6rem);
+  animation: arrive 0.35s both;
+}
+.reference .segments {
+  margin-left: 0;
+}
+.reference .row:has(details) {
+  align-items: flex-start;
+}
+@media (max-width: 950px), (max-height: 625px) {
+  .script {
+    margin-top: 1vh;
+    max-width: 58%;
+  }
+  .script p {
+    background: #08091add;
+    padding: 0.6em;
+  }
+  .script h2 {
+    font-size: 1.37rem;
+  }
+  .script p {
+    font-size: 1rem;
+  }
+  .opening:has(.script p) .voyager {
+    left: 70vw;
+  }
+}
+@media (max-width: 730px), (max-height: 530px) {
+  .opening {
+    position: relative;
+    min-height: max(455px, 79dvh);
+  }
+  .scene:has(.opening) {
+    width: 100%;
+    padding-inline: 5%;
+  }
+  .game:has(.opening) main {
+    position: relative;
+  }
+  .tableau {
+    inset: -8vh -6vw -7vh;
+    z-index: -1;
+  }
+  .look-frame {
+    width: max(100vw, 130dvh, 540px);
+    height: max(56.28vw, 100dvh, 450px);
+  }
+  .opening:has(.reticle) .look-frame {
+    left: 38%;
+  }
+  .script {
+    max-width: min(100%, 44ch);
+  }
+  .scene-foot {
+    padding-bottom: 0;
+  }
+  .script h2,
+  .scene-foot small {
+    background: #08091abb;
+  }
+  .opening:has(.script p) .voyager {
+    top: 60%;
+  }
+  .opening .voyager {
+    top: 43%;
+  }
+  .reticle[aria-label='Ocean'] {
+    margin-left: -5vw;
+  }
+}
+@media (max-width: 560px) {
+  .opening:has(.reticle) .look-frame {
+    left: 26%;
+  }
+  .script h2 {
+    font-size: 1.3rem;
+  }
+  .reference {
+    padding: 1em 0.5em;
+  }
+  .scene-foot button {
+    font-size: 0.89rem;
+  }
+}
+@media (max-width: 730px), (max-height: 530px) {
+  .game:has(.opening) .scene {
+    overflow: clip;
+  }
+  .opening:has(.reticle) .voyager {
+    top: 33%;
+    left: 46vw;
+    width: 92px;
+  }
+  .opening:has(.script p) .voyager {
+    top: 41%;
+    left: 68vw;
+  }
+  .opening:has(.reticle) .look-frame {
+    width: min(153vw, 130dvh);
+  }
+  .opening:has(.reticle) .tableau .look-frame {
+    width: min(153vw, 130dvh);
+    left: calc(5% + 0.9 * 38%);
+  }
+  .reticle[aria-label='Ocean'] {
+    margin-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .opening:has(.reticle) .look-frame {
+    left: 35%;
+    height: calc(100% + 15vh);
+  }
+  .opening:has(.reticle) .tableau .look-frame {
+    left: 36.5%;
+    height: 100%;
+  }
+  .opening:has(.script p) .voyager {
+    top: 45%;
+  }
+}
