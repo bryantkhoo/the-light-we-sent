@@ -40,10 +40,22 @@
       "doi": "10.1051/0004-6361/202243940",
       "credit": "ESA/Gaia/DPAC · CC BY-NC 3.0 IGO · selected, reordered, reprojected",
       "terms": "https://www.cosmos.esa.int/web/gaia-users/license"
+    },
+    {
+      "id": "kepler-q0",
+      "table": "KIC 11446443 · Q0 · DR25",
+      "endpoint": "https://archive.stsci.edu/missions/kepler/lightcurves/0114/011446443/kplr011446443-2009131105131_llc.fits",
+      "query": "kplr011446443-2009131105131_llc.fits",
+      "retrievedUTC": "2026-12-22T15:01:42+00:00",
+      "sourceSha256": "e1699c5dd0089c35d908b711b302f72ba974edc68e030dae3e9a65d5065f7d0c",
+      "credit": "NASA Kepler · MAST/STScI · selected numeric columns",
+      "terms": "https://archive.stsci.edu/publishing/mission-acknowledgements",
+      "parser": "kepler.py/1"
     }
   ],
   "sha256": {
     "stars.json": "acac8fc4184e7473df855ea70bd63867af818532438d4069346e7183fb107823",
-    "planets.json": "0c106301ea5aa34e0494e2c30e1e28b9b6215e357800b1cf6994c26ada4f8196"
+    "planets.json": "0c106301ea5aa34e0494e2c30e1e28b9b6215e357800b1cf6994c26ada4f8196",
+    "kepler.json": "5f4f2de8d171dd77de5aea72866c0a7aba4d62def9080e33e7c878e9a28ff7cc"
   }
 }

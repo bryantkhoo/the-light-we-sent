@@ -1,10 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export const random = (seed: number) => () => {
-  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
-  return seed / 4294967296
-}
-
+import { stream as random } from '../engine/random'
 export function Sky({ quiet = false }: { quiet?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {

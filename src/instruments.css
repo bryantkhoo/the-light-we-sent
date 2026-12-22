@@ -317,3 +317,51 @@ th {
     height: 100px;
   }
 }
+.example-row {
+  font-size: 0.89em;
+  color: var(--mint);
+}
+.example-row button {
+  padding: 0 0.45em;
+}
+.observed-plot {
+  margin-left: 4.1em;
+  height: clamp(85px, 13vh, 160px);
+  position: relative;
+  cursor: crosshair;
+}
+.observed-plot .low {
+  top: 68%;
+}
+.observed-plot .normal {
+  top: 16.4%;
+}
+.observed-plot svg {
+  height: 100%;
+  width: 100%;
+}
+.kepler {
+  gap: 1.2vh;
+}
+.sample-control {
+  font-size: 0.9em;
+  justify-content: center;
+}
+.sample-control button {
+  min-width: 44px;
+  font-size: 1.35em;
+}
+.kepler table {
+  font-size: 0.86em;
+}
+@media (max-width: 600px) {
+  .sample-control span {
+    flex: 1;
+  }
+  .kepler table {
+    font-size: 0.72em;
+  }
+  .kepler table button {
+    padding: 0;
+  }
+}

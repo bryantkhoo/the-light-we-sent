@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { random } from './Sky'
+import { stream as random } from '../engine/random'
 import { Icon } from '../ui/Icon'
 import type { Campaign } from '../engine/campaign'
 type Rail = NonNullable<Campaign['reply']>['rail']

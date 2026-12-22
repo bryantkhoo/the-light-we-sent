@@ -1,3 +1,5 @@
+import { fitsKepler, kepler } from './kepler'
+import { buildModel, type Model } from './worlds'
 import { planets, destination, manifest } from '../data/catalogue'
 import { BIRTH, DRAWING, LAUNCH, date, knownSignals, preview, rail, voyage } from './clock'
 import {
@@ -53,6 +55,9 @@ type Stage =
   | 'arrival'
   | 'letter'
   | 'curve'
+  | 'kepler'
+  | 'discovery'
+  | 'orbit'
   | 'spectrum'
   | 'decide'
   | 'review'
@@ -90,6 +95,7 @@ export interface Campaign {
   simulation: string
   seed: number
   stage: Stage
+  returnTo?: 'curve' | 'kepler' | 'spectrum' | 'review'
   offered: string[]
   pins: string[]
   inspected: string[]
@@ -101,9 +107,13 @@ export interface Campaign {
     spot: number
   }
   target: Target
+  model?: Model
+  angle: number
   year: number
   memory?: Memory
   dial: Dial
+  keplerDial: { period: number; index: number }
+  archiveResult?: { id: string; period: number; candidate: boolean }
   calibration?: 'candidate' | 'ambiguous'
   comparison: Comparison
   observations: Observation[]
@@ -133,6 +143,9 @@ export function start(id: string, seed: number, practice = false): Campaign {
     reference: { earth: false, venus: false, toggled: false, spot: 0 },
     target: practice ? fixture : destination(planets[0]),
     year: practice ? voyage(fixture.ly).ready : LAUNCH,
+    angle: 0,
+    model: practice ? buildModel(fixture, seed, 'practice-1') : undefined,
+    keplerDial: { period: 3, index: 108 },
     dial: { period: 2, marked: [], gapped: false },
     comparison: resetComparison(),
     observations: [],
@@ -196,11 +209,13 @@ export type Action =
   | { type: 'focus'; spot: number }
   | { type: 'toggle'; world: 'earth' | 'venus' }
   | { type: 'look' }
+  | { type: 'shelve' }
   | { type: 'reference'; band: number }
   | { type: 'moveOn' }
   | { type: 'select'; id: string }
   | { type: 'pin'; id: string }
   | { type: 'inspect' }
+  | { type: 'rotate'; angle: number }
   | { type: 'land' }
   | { type: 'receive' }
   | { type: 'launch' }
@@ -208,6 +223,8 @@ export type Action =
   | { type: 'remember'; memory: Memory }
   | { type: 'adjust'; dial: Partial<Dial> }
   | { type: 'calibrate'; result: 'candidate' | 'ambiguous' }
+  | { type: 'tune'; dial: Partial<Campaign['keplerDial']> }
+  | { type: 'kepler'; candidate: boolean }
   | { type: 'compare'; comparison: Partial<Comparison> }
   | { type: 'record'; finding: Finding }
   | { type: 'decide'; wait: boolean }
@@ -230,7 +247,13 @@ export function apply(run: Campaign, action: Action): Campaign {
     case 'focus':
       if (stage === 'home') return patch({ reference: { ...run.reference, spot: action.spot } })
       break
+    case 'shelve':
+      if (stage === 'curve' || stage === 'kepler' || stage === 'spectrum' || stage === 'review')
+        return patch({ stage: 'orbit', returnTo: stage })
+      break
     case 'look':
+      if (stage === 'orbit' && run.returnTo)
+        return patch({ stage: run.returnTo, returnTo: undefined })
       if (stage === 'home' && run.reference.spot === 0)
         return patch({ stage: 'earth', reference: { ...run.reference, earth: true } })
       if (stage === 'venus') return patch({ stage: 'calibrate' })
@@ -255,6 +278,7 @@ export function apply(run: Campaign, action: Action): Campaign {
         return patch({ stage: 'unlock', reference: { ...run.reference, venus: true } })
       break
     case 'moveOn':
+      if (stage === 'discovery') return patch({ stage: finished(run) ? 'compose' : 'decide' })
       if (stage === 'wake') return patch({ stage: 'home' })
       if (stage === 'earth') return patch({ stage: 'venus' })
       if (stage === 'unlock') return patch({ stage: 'map' })
@@ -277,8 +301,13 @@ export function apply(run: Campaign, action: Action): Campaign {
       if (!run.inspected.includes(target.id))
         return patch({ inspected: [...run.inspected, target.id] })
       break
+    case 'rotate':
+      if (run.model && action.angle >= 0 && action.angle < 360)
+        return patch({ angle: action.angle })
+      break
     case 'launch':
-      if (stage === 'map' && run.reference.venus) return patch({ stage: 'cruise' })
+      if (stage === 'map' && run.reference.venus)
+        return patch({ stage: 'cruise', model: buildModel(target, run.seed, run.release) })
       break
     case 'land': {
       const trip = voyage(target.ly)
@@ -310,8 +339,26 @@ export function apply(run: Campaign, action: Action): Campaign {
       const { period, gapped, marked } = run.dial
       const check = evaluateFold(period, gapped, marked)
       if (action.result === 'candidate' ? !check.accepted : !check.ambiguous) break
-      return patch({ stage: 'spectrum', calibration: action.result })
+      return patch({
+        stage: run.release === 'practice-1' ? 'spectrum' : 'kepler',
+        calibration: action.result,
+      })
     }
+    case 'tune':
+      if (stage === 'kepler') return patch({ keplerDial: { ...run.keplerDial, ...action.dial } })
+      break
+    case 'kepler':
+      if (stage === 'kepler' && fitsKepler(run.keplerDial.period))
+        return patch({
+          stage: 'orbit',
+          returnTo: 'spectrum',
+          archiveResult: {
+            id: kepler.product,
+            period: run.keplerDial.period,
+            candidate: action.candidate,
+          },
+        })
+      break
     case 'compare':
       if (stage === 'spectrum' || stage === 'review')
         return patch({ comparison: { ...run.comparison, ...action.comparison } })
@@ -325,9 +372,10 @@ export function apply(run: Campaign, action: Action): Campaign {
         currentValues(run),
         action.finding,
         first ? undefined : observations[0],
+        run.comparison.ref,
       )
       return patch({
-        stage: first ? 'decide' : 'compose',
+        stage: run.release !== 'practice-1' ? 'discovery' : first ? 'decide' : 'compose',
         observations: first ? [entry] : [observations[0], entry],
       })
     }

@@ -2,6 +2,9 @@ import { createRoot } from 'react-dom/client'
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '@fontsource/ibm-plex-mono/latin-500.css'
+import { prepare } from './art/surface'
+import { Survey } from './ui/Survey'
+import { WorldView } from './ui/WorldView'
 import { MapView, Cruise, Arrival } from './ui/Navigation'
 import { Sources } from './ui/Sources'
 import { Home } from './ui/Home'
@@ -15,6 +18,7 @@ import { useSession } from './session'
 import { preference, remember } from './storage'
 import { Icon } from './ui/Icon'
 import { Guide, HelpContext, type Topic } from './ui/Guide'
+import { KeplerLab } from './ui/KeplerLab'
 import { Curve } from './ui/Curve'
 import { Decision } from './ui/Decision'
 import { Spectrum } from './ui/Spectrum'
@@ -23,6 +27,7 @@ import { Opening } from './ui/Opening'
 import './style.css'
 import './opening.css'
 import './navigation.css'
+import './worlds.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
@@ -71,6 +76,8 @@ function localTopic(stage?: Campaign['stage']): Topic {
     case 'calibrate':
     case 'unlock':
       return 'venus'
+    case 'kepler':
+      return 'period'
     case 'curve':
       return 'curve'
     case 'spectrum':
@@ -79,6 +86,7 @@ function localTopic(stage?: Campaign['stage']): Topic {
     case 'decide':
     case 'compose':
       return 'reply'
+    case 'discovery':
     case 'atlas':
       return 'atlas'
     default:
@@ -95,7 +103,10 @@ function Game() {
   )
   const [full, setFull] = useState(!!document.fullscreenElement)
   const stage = run?.stage
-  const tool = stage === 'curve' || stage === 'spectrum' || stage === 'review'
+  useEffect(() => {
+    if (run?.model) void prepare(run.model)
+  }, [run?.model])
+  const tool = stage === 'kepler' || stage === 'curve' || stage === 'spectrum' || stage === 'review'
   const play = run ? { run, act } : null
   const p = run && planetFor(run.target)
   const [guide, setGuide] = useState<{ topic?: Topic }>()
@@ -144,12 +155,13 @@ function Game() {
         e.preventDefault()
       }
       if (e.key === 'Escape') {
-        if (stage === 'compose' || stage === 'calibrate') act({ type: 'back' })
+        if (tool) act({ type: 'shelve' })
+        else if (stage === 'compose' || stage === 'calibrate') act({ type: 'back' })
         else settings()
       }
       if ((stage === 'home' || stage === 'venus') && e.key.toLowerCase() === 'e')
         document.querySelector<HTMLButtonElement>('[data-observe]')?.click()
-      if (stage === 'arrival' && e.key.toLowerCase() === 'e')
+      if ((stage === 'arrival' || stage === 'orbit') && e.key.toLowerCase() === 'e')
         document.querySelector<HTMLButtonElement>('[data-first]')?.click()
     }
     const changed = () => setFull(!!document.fullscreenElement)
@@ -186,15 +198,21 @@ function Game() {
         return <MapView {...play} sources={sources} />
       case 'cruise':
         return <Cruise {...play} still={still} paused={!!overlay || !!guide} />
+      case 'orbit':
+        return <Survey {...play} />
       case 'arrival':
         return <Arrival {...play} sources={sources} home={home} />
       case 'letter':
         return <Letter {...play} />
+      case 'kepler':
+        return <KeplerLab {...play} />
       case 'curve':
         return <Curve {...play} />
       case 'spectrum':
       case 'review':
         return <Spectrum {...play} />
+      case 'discovery':
+        return <WorldView {...play} live />
       case 'decide':
         return <Decision {...play} />
       case 'compose':
@@ -326,7 +344,7 @@ function Game() {
             {p && overlay.id === 'sources' && <Sources planet={p} />}
             {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
             {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
-              <Inbox atlas={overlay.id === 'atlas'} run={run} muted={!sound} />
+              <Inbox act={act} atlas={overlay.id === 'atlas'} run={run} muted={!sound} />
             )}
           </Modal>
         )}

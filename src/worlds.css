@@ -1,0 +1,239 @@
+.world {
+  width: 100%;
+}
+.world-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.06fr;
+  align-items: center;
+  width: 100%;
+  gap: 4.8%;
+}
+.history {
+  gap: 1.3vh;
+  min-width: 0;
+}
+.history header h2 {
+  font-size: 1.9rem;
+}
+.history .help {
+  gap: 0;
+  font-size: 0.84rem;
+}
+.history .help button {
+  padding-inline: 0.45em;
+}
+.world-visual {
+  isolation: isolate;
+  text-align: center;
+  align-self: center;
+}
+.world-visual small {
+  display: block;
+  text-align: left;
+  margin-top: 0.55em;
+}
+.world-visual .eyebrow {
+  color: #f5dab0;
+  text-shadow: 0 0 8px #120b20;
+  background: #090b1ab8;
+}
+.world-visual figure.stack {
+  text-align: left;
+}
+.world-visual figure.stack svg {
+  width: 100%;
+}
+.world-visual figure:not(.stack) small {
+  min-height: 3em;
+}
+.globe {
+  width: min(100%, 55vh);
+  margin: 0.5em auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 38px #6b55772c);
+}
+.turnable {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.turnable:active {
+  cursor: grabbing;
+}
+.layers {
+  width: 100%;
+  border-bottom: 1px solid #393d55;
+}
+.layers button {
+  font-size: 0.88em;
+  padding-inline: 0.42em;
+}
+.finding {
+  width: 100%;
+}
+.finding .segments {
+  height: clamp(85px, 12vh, 140px);
+}
+.finding p {
+  padding-top: 0.75rem;
+}
+.record {
+  font-size: 0.84em;
+}
+.turn {
+  justify-content: center;
+  font-size: 0.91em;
+  color: var(--dim);
+  gap: 0.4em;
+}
+.turn input {
+  width: min(55%, 230px);
+}
+.turn button {
+  width: 44px;
+  font-size: 1.4em;
+}
+.turn span {
+  width: 4em;
+}
+.echo {
+  color: var(--mint);
+  max-width: 48ch;
+}
+.unresolved {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+}
+.unresolved figcaption {
+  font-size: 0.84em;
+  color: var(--dim);
+}
+.world .eyebrow {
+  font-size: 0.8rem;
+}
+@media (max-width: 1000px) {
+  .world-grid {
+    gap: 3%;
+  }
+  .history .row {
+    gap: 0.45em;
+  }
+  .history button {
+    padding-inline: 0.46em;
+  }
+}
+@media (max-width: 810px) {
+  .world-grid {
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
+  }
+  .world-visual {
+    grid-row: 1;
+  }
+  .globe {
+    width: min(75vw, 36vh);
+  }
+  .world-visual figure:not(.stack) small {
+    min-height: 0;
+  }
+}
+@media (max-height: 790px) and (min-width: 810px) {
+  .scene:has(.instrument) {
+    padding-block: 1vh 2vh;
+  }
+  .instrument {
+    gap: 1.28vh;
+  }
+  .instrument .timeseries {
+    height: 12vh;
+  }
+  .history .row {
+    gap: 0.48em;
+  }
+}
+.orbit-sky {
+  mask-image: radial-gradient(ellipse 42% 46% at 72% 48%, #000 9%, #0009 64%, #0002 96%);
+  opacity: 0.86;
+}
+.history .help {
+  gap: 0.45em;
+}
+.history .help button {
+  padding-inline: 0.36em;
+}
+@media (max-width: 810px) {
+  .orbit-sky {
+    mask-image: linear-gradient(#0009, #0002 55%);
+  }
+}
+.survey-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  margin-block: 6vh;
+}
+.distant {
+  display: grid;
+  justify-items: center;
+  gap: 2em;
+  position: relative;
+  font-size: 0.93em;
+  color: var(--dim);
+}
+.distant i {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: clamp(120px, 23vw, 380px);
+  height: clamp(65px, 10vw, 180px);
+  border-radius: 50%;
+  border: 1px dotted var(--mint);
+  transform: translate(-50%, -50%) rotate(-15deg);
+}
+.distant .target-light {
+  width: 11px;
+  height: 11px;
+}
+.table-row {
+  font-size: 0.95rem;
+  align-items: flex-start;
+}
+.table-row details[open] {
+  width: 100%;
+}
+.shelve {
+  font-size: 0.89em;
+}
+.spectrometer > header {
+  position: relative;
+  min-height: clamp(80px, 14vh, 150px);
+}
+.scan {
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  left: 59%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.scan .globe {
+  width: clamp(95px, 17vh, 184px);
+}
+@media (max-width: 960px) {
+  .scan {
+    display: none;
+  }
+}
+@media (max-height: 790px) {
+  .spectrometer .segments {
+    height: 13vh;
+  }
+  .spectrometer .trace-group {
+    margin: 0.85vh 0;
+  }
+  .instrument section {
+    gap: 0.65em;
+  }
+}

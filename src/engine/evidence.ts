@@ -55,6 +55,8 @@ export interface Observation {
   values: Trace
   finding: Finding
   prior?: string
+  reference: keyof typeof templates
+  marks: Mark[]
 }
 export function observe(
   target: string,
@@ -62,6 +64,7 @@ export function observe(
   values: Trace,
   finding: Finding,
   previous?: Observation,
+  reference: keyof typeof templates = 'water',
 ): Observation {
   if (previous && (previous.target !== target || previous.year >= year))
     throw new Error('Incorrect evidence history')
@@ -75,6 +78,8 @@ export function observe(
     values: [...values],
     finding,
     prior: previous?.id,
+    reference,
+    marks: values.map((v, i) => mark(v, templates[reference][i])),
   }
 }
 

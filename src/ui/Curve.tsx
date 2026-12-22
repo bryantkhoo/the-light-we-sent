@@ -1,7 +1,9 @@
+import { preference, remember } from '../storage'
 import { useState } from 'react'
 import { evaluateFold, isDip, phase, samples } from '../engine/evidence'
 import type { Dial } from '../engine/campaign'
 import type { Play } from '../session'
+import { Shelve } from './Survey'
 import { Help } from './Guide'
 import { Icon } from './Icon'
 
@@ -89,6 +91,7 @@ export function Curve({ run, act }: Play) {
   const { dial } = run
   const { period, marked, gapped } = dial
   const [check, setCheck] = useState(false)
+  const [assisted] = useState(() => !!preference('folded'))
   const [hint, setHint] = useState(false)
   const result = evaluateFold(period, gapped, marked)
   const values = samples(gapped)
@@ -113,12 +116,17 @@ export function Curve({ run, act }: Play) {
           <div className="eyebrow">Photometer · CAL-01 · Practice data</div>
           <h2>Choose two dips</h2>
         </div>
-        <Help topic="curve" />
+        <Help key={gapped ? 'gaps' : 'curve'} topic={gapped ? 'gaps' : 'curve'} />
       </header>
       <div className="row spread measure">
         <span>Relative brightness · days</span>
         <span>
-          {separation ? `${separation} days apart` : `${chosen.length} low points selected`}
+          {separation ? (
+            <button className="text" onClick={() => setPeriod(separation)}>
+              Try spacing · {separation} days apart
+            </button>
+          ) : null}
+          {separation ? null : `${chosen.length} low points selected`}
         </span>
       </div>
       <TimeSeries dial={dial} toggle={toggle} highlight={check ? highlight : undefined} />
@@ -144,7 +152,7 @@ export function Curve({ run, act }: Play) {
           onKeyDown={(e) => {
             if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
               e.preventDefault()
-              setPeriod(period * 1 + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 0.01 : 0.1))
+              setPeriod(period + (e.key === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 0.01 : 0.1))
             }
           }}
           onChange={(e) => setPeriod(Math.round(+e.target.value * 10) / 10)}
@@ -158,58 +166,92 @@ export function Curve({ run, act }: Play) {
       </div>
       <div className="row spread feedback">
         <span role="status">
-          {!check
-            ? 'Line up the low points. Look for bright samples in the same phase.'
-            : !separation
-              ? 'Select at least two low points on the top chart.'
-              : contradictions.length
-                ? `Day ${contradictions[0]} stays bright where a dip should be.`
-                : missed.length
-                  ? `Day ${missed[0]} falls outside the centre. Try a shorter or longer cycle.`
-                  : 'The centres almost align. Fine-tune with − or +.'}
+          {gapped
+            ? 'Gaps on days 3 and 7. Select one to request another cycle.'
+            : result.accepted
+              ? 'The dips align. A planet is one possible cause.'
+              : !check
+                ? 'Line up the low points. Look for bright samples in the same phase.'
+                : !separation
+                  ? 'Select at least two low points on the top chart.'
+                  : contradictions.length
+                    ? `Day ${contradictions[0]} stays bright where a dip should be.`
+                    : missed.length
+                      ? `Day ${missed[0]} falls outside the centre. Try a shorter or longer cycle.`
+                      : 'The centres almost align. Fine-tune with − or +.'}
         </span>
         {check && <button onClick={() => setHint(true)}>Hint</button>}
         <button
           className="action"
-          onClick={() =>
-            result.accepted ? act({ type: 'calibrate', result: 'candidate' }) : setCheck(true)
-          }
+          onClick={() => {
+            if (result.accepted) {
+              remember('folded', 'yes')
+              act({ type: 'calibrate', result: 'candidate' })
+            } else setCheck(true)
+          }}
         >
           {result.accepted ? 'Record candidate' : 'Test period'} <Icon name="next" />
         </button>
       </div>
+      <div className="row spread example-row">
+        <button
+          aria-pressed={gapped}
+          onClick={() =>
+            adjust({ gapped: !gapped, marked: marked.filter((i) => i !== 3 && i !== 7) })
+          }
+        >
+          {gapped ? 'Restore samples' : 'Try missing samples'}
+        </button>
+        {assisted && (
+          <button
+            onClick={() => {
+              adjust({ period: 4, marked: [1, 5, 9] })
+            }}
+          >
+            Align dips
+          </button>
+        )}
+        {result.ambiguous && (
+          <button className="text" onClick={() => act({ type: 'calibrate', result: 'ambiguous' })}>
+            Leave unresolved · Request another cycle
+          </button>
+        )}
+      </div>
       {hint ? (
         <p>Days 1, 5 and 9 are dim. Try their spacing. A planet is only one possible cause.</p>
       ) : null}
-      <details>
-        <summary>Sample table · days and cycles</summary>
-        <table>
-          <thead>
-            <tr>
-              <th>Day</th>
-              <th>Flux</th>
-              <th>Cycle</th>
-              <th>Phase</th>
-              <th>Quality</th>
-            </tr>
-          </thead>
-          <tbody>
-            {values.map((f, i) => (
-              <tr key={i}>
-                <td>
-                  <button aria-pressed={marked.includes(i)} onClick={() => toggle(i)}>
-                    Day {i}
-                  </button>
-                </td>
-                <td>{f ?? '—'}</td>
-                <td>{Math.floor((i - 1) / period)}</td>
-                <td>{phase(i, period).toFixed(3)}</td>
-                <td>{f === null ? 'Missing' : 'Valid'}</td>
+      <div className="row spread table-row">
+        <details>
+          <summary>Sample table · days and cycles</summary>
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Flux</th>
+                <th>Cycle</th>
+                <th>Phase</th>
+                <th>Quality</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
+            </thead>
+            <tbody>
+              {values.map((f, i) => (
+                <tr key={i}>
+                  <td>
+                    <button aria-pressed={marked.includes(i)} onClick={() => toggle(i)}>
+                      Day {i}
+                    </button>
+                  </td>
+                  <td>{f ?? '—'}</td>
+                  <td>{Math.floor((i - 1) / period)}</td>
+                  <td>{phase(i, period).toFixed(3)}</td>
+                  <td>{f === null ? 'Missing' : 'Valid'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+        <Shelve act={act} />
+      </div>
     </article>
   )
 }

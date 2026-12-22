@@ -19,3 +19,11 @@ Chromium at 1280 × 720 showed the glow inside the selector, each exchange in th
 ## M4 · A sky shared by three journeys
 
 The [release notes](release.md) include attribution, permissions, data format and route calculations. Chromium checks use real bundled IDs, including the long Gaia integers. All three routes can be previewed, cancelled and flown. In the automated tests Proxima and Ross wait for their signals and GJ 876 receives one in transit. No names appear before reception. At 1440 × 810 the revised Proxima chart and unresolved Earth explanation fit together. The two-observer chart switches without advancing time. The synthetic Meridian walkthrough stays available at `/?practice`.
+
+## M5 · Instrument and Atlas
+
+Use the two readings on Ross 128 b for the S3 walkthrough. The first exercise can be left ambiguous by choosing two dips and a striped gap. The real Kepler segment has its own target and product, plus a separate archive entry. Recording a possible transit never changes a destination period. Opening the instrument after returning to orbit retains the current selections. The comparison template and marks now travel with each dated spectrum.
+
+After the reading, choose Evidence, Reconstruction or Compare size. Inspecting a source unlocks the dotted orbit. The chart table, camera angle and dated Atlas revisions survive log navigation. In Chromium the S3 test captures the first reconstruction, spends eight years, observes a weaker mark, then returns to a pixel-identical first reconstruction. It also verifies the saved camera after reload. A no-data region is hatched and never filled with a measured zero.
+
+The software globe uses sphere coordinates, procedural relief, latitude currents and separate weather. Terrain creation runs on a worker with a local fallback. We compared two seeds each for the three fictional environments, a 1280 × 720 reference-size instrument run and the wireframe transition. The terrain seed can change a fracture or cloud, never a measured source coordinate. See [the data notes](release.md).

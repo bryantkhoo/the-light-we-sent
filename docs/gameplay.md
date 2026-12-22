@@ -117,3 +117,7 @@ The first playthrough rewards a new ability, a personal keepsake and a finding t
 **Hear Earth change.** An independent dated event alters the old pier in Amara's town. The player's choice changes which pier she knows at recording. The event has its own incoming bulletin, separate from her personal letter. Keep it in the chronological log when a fast-forward crosses it. The [story example](narrative.md#the-pier) defines what is safe to reveal.
 
 At any point the player can open [Guide or Notes](field-guide.md). Help is a separate view over paused state. Completing an explanation awards no advantage. Only observations change the Atlas evidence. A guide demonstration never consumes a live attempt or observation.
+
+### Implemented archive stop
+
+The r001 journey moves from CAL-01 to a separate real Kepler record. Players can align it by hand or request an interval computed from the dimming events. They choose a possible transit or ask for more cycles, then return to orbit before observing the destination. The synthetic 12-light-year regression route keeps its original shorter sequence. After a real route's simulated reading, the Atlas opens on the new revision before the date comparison or draft. Returning to orbit from an instrument keeps its selections. No additional time passes at these stops.

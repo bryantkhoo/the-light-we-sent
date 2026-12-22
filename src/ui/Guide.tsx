@@ -2,6 +2,16 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { preference, remember } from '../storage'
 
 const topics = {
+  period: [
+    'How do we line up the dips?',
+    'Folding stacks cycles of the same length. If the star dims every four days, low points four days apart will land in the same place.',
+    'Watch for bright points at the same phase. They can rule out a shorter interval. Missing points cannot.',
+  ],
+  gaps: [
+    'What is missing?',
+    'A striped region has no reliable reading. Treat it as a missing page.',
+    'We can ask for a new observation at that time or wavelength. A gap cannot rule out a signal.',
+  ],
   map: [
     'How far is a light-year?',
     'A light-year measures distance. Light crosses one light-year in a year. Lumen cruises at one fifth of light speed, taking five years to go that far.',

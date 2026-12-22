@@ -1,3 +1,7 @@
+import { WorldView } from './WorldView'
+import { Home } from './Home'
+import { KeplerTable } from './KeplerLab'
+import { planetFor } from '../data/catalogue'
 import { useState } from 'react'
 import { date, preview } from '../engine/clock'
 import {
@@ -200,13 +204,17 @@ export function Reply({ run, act, muted }: { run: Campaign; act?: Act; muted: bo
 
 export function Inbox({
   run,
+  act,
   muted,
   atlas = false,
 }: {
   run: Campaign
   muted: boolean
   atlas?: boolean
+  act: Act
 }) {
+  const planet = planetFor(run.target)
+  const settled = run.stage !== 'cruise' && !!run.model
   const [open, setOpen] = useState('')
   const names = {
     drawing: 'Amara’s drawing',
@@ -253,6 +261,19 @@ export function Inbox({
           {open === 'drawing' && <Letter run={run} />}
           {open === 'report' && <Compose run={run} />}
           {open === 'reply' && <Reply run={run} muted={muted} />}
+          {open === 'world' && <WorldView run={run} act={act} />}
+          {open === 'sky' && planet && <Home planet={planet} year={run.year} />}
+          {open === 'archive' && run.archiveResult && (
+            <section className="stack">
+              <h2>Kepler · KIC 11446443</h2>
+              <p>
+                {run.archiveResult.period.toFixed(2)} days ·{' '}
+                {run.archiveResult.candidate ? 'Possible transit' : 'Request more cycles'} ·
+                Calibration only
+              </p>
+              <KeplerTable period={run.archiveResult.period} />
+            </section>
+          )}
           {open === 'readings' && <Attachments run={run} />}
           {open === 'bulletin' && (
             <section className="stack">
@@ -271,6 +292,15 @@ export function Inbox({
       ) : (
         <>
           <h2>{atlas ? 'Atlas' : 'Mail'}</h2>
+          {atlas && settled && (
+            <button className="text" onClick={() => setOpen('world')}>
+              {run.target.name} · View layers
+            </button>
+          )}
+          {atlas && settled && planet && <button onClick={() => setOpen('sky')}>Find home</button>}
+          {atlas && run.archiveResult && (
+            <button onClick={() => setOpen('archive')}>Kepler · Calibration</button>
+          )}
           {atlas && run.reference?.earth && (
             <button onClick={() => setOpen('earth')}>Earth · First image</button>
           )}

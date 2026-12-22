@@ -11,6 +11,8 @@ import {
 import { compared, currentValues, thoughts } from '../engine/campaign'
 import { date } from '../engine/clock'
 import type { Play } from '../session'
+import { Globe } from '../art/Globe'
+import { Shelve } from './Survey'
 import { Help } from './Guide'
 import { Icon } from './Icon'
 
@@ -58,6 +60,7 @@ export function TracePlot({
                 {n !== null && (
                   <path
                     d={path(n)}
+                    opacity={n !== null && n < 3 ? 0.67 : 1}
                     stroke="var(--gold)"
                     strokeWidth="2.4"
                     fill="none"
@@ -172,12 +175,24 @@ export function Spectrum({ run, act }: Play) {
     setIssue('')
   }
   return (
-    <article className="instrument">
+    <article className="instrument spectrometer">
       <header className="row spread">
         <div>
           <div className="eyebrow">Spectrometer · {target.name} · Simulation</div>
           <h2>{previous ? 'What changed?' : 'Match the marks'}</h2>
         </div>
+        {run.model && (
+          <div className="scan" aria-hidden="true">
+            <Globe
+              model={run.model}
+              size={144}
+              wire
+              year={year}
+              angle={run.angle}
+              values={values}
+            />
+          </div>
+        )}
         <Help topic="spectrum" />
       </header>
       <div className="row spread">
@@ -244,15 +259,18 @@ export function Spectrum({ run, act }: Play) {
           </>
         )}
       </div>
-      <details>
-        <summary>Sample table · teaching bands</summary>
-        {previous && <TraceTable values={previous.values} year={previous.year} />}
-        <TraceTable values={values} year={year} />
-        <p>
-          No laboratory wavelengths. The threshold is a practice rule. Water in air cannot establish
-          an ocean.
-        </p>
-      </details>
+      <div className="row spread table-row">
+        <details>
+          <summary>Sample table · teaching bands</summary>
+          {previous && <TraceTable values={previous.values} year={previous.year} />}
+          <TraceTable values={values} year={year} />
+          <p>
+            No laboratory wavelengths. The threshold is a practice rule. Water in air cannot
+            establish an ocean.
+          </p>
+        </details>
+        <Shelve act={act} />
+      </div>
     </article>
   )
 }
