@@ -1,11 +1,11 @@
 # Development backlog · The Light We Sent
 
-**Status: M0 checked.** Resume at M1. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
+**Status: M1 checked.** Resume at M2. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
 - [x] **M0 · Reproducible local project** — Start here. Inspect the repository, set up the client, lock dependencies and document install, dev, test, typecheck and build commands. Add a small local fixture and offline asset policy. **Exit** A clean checkout builds and renders locally without cloud credentials.
-- [ ] **M1 · Time, evidence and Earth** — Requires M0. Implement the 12-light-year timeline, signal intersections, versioned evidence and pier event as deterministic functions. **Exit** Tests cover 2260 contact, 2272/2280 Earth receipt, 2284/2292 replies, the 2288 bulletin, moving receivers and a single shared endpoint.
+- [x] **M1 · Time, evidence and Earth** — Requires M0. Implement the 12-light-year timeline, signal intersections, versioned evidence and pier event as deterministic functions. **Exit** Tests cover 2260 contact, 2272/2280 Earth receipt, 2284/2292 replies, the 2288 bulletin, moving receivers and a single shared endpoint.
 - [ ] **M2 · One complete decision** — Requires M1. Connect the Middle trace, whale drawing, sound choice, follow-up preview, signal replay and two pier variants on one route. Include a first-use offer, manual replay and a save on send. **Exit** Both branches reach a personal reply, survive reload and pass the [reference walkthrough](first-light.md#reference-walkthrough). Record the first visual comparison and continue.
 
 ## Complete First Light
@@ -31,3 +31,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | --- | --- | --- | --- |
 | Pre-production | Design documents and reference boards only | Implementation and playtesting | M0 |
 | M0 | Clean index checkout, npm ci, build, one unit test, Chromium local-only smoke passed | Implement the signal clock and evidence model | M1 |
+| M1 | Typecheck and 9 tests pass including both 12 ly timelines, moving receiver, reception boundary and spectra | Build the first playable exchange | M2 |
