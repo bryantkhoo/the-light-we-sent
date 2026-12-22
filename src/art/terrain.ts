@@ -6,7 +6,7 @@ const TAU = Math.PI * 2
 const lerp = (a: number, b: number, f: number) => a + (b - a) * f
 const fade = (t: number) => t * t * (3 - 2 * t)
 export const clamp = (t: number) => Math.max(0, Math.min(1, t))
-function field(seed: number) {
+export function field(seed: number) {
   const rand = stream(seed)
   const noise = Float32Array.from({ length: 64 * 64 * 64 }, rand)
   function n(x: number, y: number, z: number) {

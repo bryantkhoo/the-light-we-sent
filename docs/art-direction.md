@@ -121,3 +121,9 @@ The score follows the scene. The four-note figure at sunrise returns on the pier
 Enable sound on the title or in Settings. The music and effects levels persist on this device. Sound starts only on request. The 13-second pier attachment lowers the music while playing. The changing rail, waveform and captions carry the same detail without audio. Hiding the tab silences the mix. No external samples or network access are needed.
 
 Run `npm run listen` with a Playwright Chromium installation or set `CHROMIUM_PATH` to a local executable. Add `-- /tmp/first-light-music` to keep six stereo WAVs. The test renders one pass of each movement at 44.1 kHz in an OfflineAudioContext. It checks for silence, clipping, abrupt jumps and loss of stereo separation. It cannot judge a listener's comfort or the balance on a particular device.
+
+## Light and motion
+
+Sun glints, the probe’s shutter, the moving crests at the pier and three gulls use independent pixel layers. The background paintings keep their original framing. The Earth sights and the illustration share a coordinate system, including on narrow screens. The in-game or device motion preference stops animated layers. A covered view pauses them.
+
+Crossing projects the Gaia sample from a succession of points on the route, with the motion of the stars themselves held fixed. Scrubbing changes the light reaching Lumen and the view of the sky. The route diagram, time compression and foreground artwork are illustrative. The destination star uses the Atlas estimate of angular diameter at the catalogue orbit and effective temperature in kelvin. The close-up magnifies the disc. Its colours, simulated spots, rotation and coronal loops are artistic choices. No atmosphere, surface or planet photograph is implied.

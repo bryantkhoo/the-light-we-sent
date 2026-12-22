@@ -80,8 +80,25 @@ export function StarField({ points, w, h }: { points: Point[]; w: number; h: num
 }
 
 const orbitView: View = { ra: 260, dec: -24, fov: 94, width: 640, height: 360 }
-export function OrbitSky({ at = origin, host }: { at?: Vec; host?: string }) {
-  const points = useMemo(() => project(stars, orbitView, at, host), [at, host])
+export function OrbitSky({
+  at = origin,
+  host,
+  toward,
+}: {
+  at?: Vec
+  host?: string
+  toward?: Pick<Star, 'ra' | 'dec'>
+}) {
+  const points = useMemo(
+    () =>
+      project(
+        stars,
+        toward ? { ...orbitView, ra: toward.ra, dec: toward.dec } : orbitView,
+        at,
+        host,
+      ),
+    [at, host, toward],
+  )
   return (
     <div className="orbit-sky">
       <StarField points={points} w={orbitView.width} h={orbitView.height} />

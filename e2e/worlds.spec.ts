@@ -47,7 +47,7 @@ for (const p of planets) {
     await depart(page, p.name)
     if (p.route !== 'far') await hit('Wait for signal')
     await hit('Open letter')
-    await hit(/I would like to thank/)
+    await hit(/I’d like to thank/)
     await survey(page)
     await classify(page, p.route)
     const globe = main.locator('canvas.globe')

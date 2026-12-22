@@ -3,6 +3,7 @@ import { synth, seconds, rate } from './waves'
 import { playClip } from './score'
 import { Covered } from '../ui/Covered'
 import { Icon } from '../ui/Icon'
+import { Highlights } from './Highlights'
 import { usePicture } from './Picture'
 import type { Campaign } from '../engine/campaign'
 type Rail = NonNullable<Campaign['reply']>['rail']
@@ -17,6 +18,7 @@ export function Harbour({ rail, decorative }: { rail: Rail; decorative?: boolean
   return (
     <figure className="harbour" aria-label={`Sunset at Amara’s pier with a ${rail} railing`}>
       <img {...image} />
+      <Highlights scene="tide" />
       <svg viewBox="0 0 800 450" shapeRendering="crispEdges" aria-hidden="true">
         {posts.map((x, i) => {
           const w = wood ? 3 + Math.floor(i * 0.6) : i > 5 ? 4 : 2

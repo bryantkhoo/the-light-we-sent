@@ -1,3 +1,4 @@
+import { Layer, type Paint } from './Motion'
 import { useLayoutEffect, useRef } from 'react'
 
 // One hand-built sprite. Rasterise at the same pitch as the world, never as text.
@@ -112,6 +113,36 @@ function paint(c: CanvasRenderingContext2D) {
     rect(29, 27 + side * 4, 2, 1, ivory)
   }
 }
+const glint: Paint = (c, seconds) => {
+  // Light moves cell by cell over each panel. Keep the outline sharp at all scales.
+  const step = (seconds % 10) * 9 - 18
+  for (let y = 1; y < 13; y++) {
+    for (let x = 1; x < 26; x++) {
+      const shine = Math.max(0, 1 - Math.abs(x + y * 0.35 - step) / 6)
+      if (!shine) continue
+      c.globalAlpha = shine * shine * 0.57
+      c.fillStyle = x % 5 === 1 || y % 6 === 1 ? '#ffe7ba' : '#6da2ea'
+      for (const side of [-1, 1])
+        c.fillRect(
+          5 + x - Math.floor(y * 0.27),
+          27 + side * (4 + y + Math.round((26 - x) * 0.1)),
+          1,
+          1,
+        )
+    }
+  }
+  c.fillStyle = '#ffefa9'
+  c.globalAlpha = 0.34 + 0.31 * Math.cos(seconds * 1.8)
+  c.fillRect(37, 20, 8, 1)
+  c.fillRect(49, 21, 1, 3)
+  // The three-pixel shutter closes and opens twice per scan.
+  const iris = Math.round(3 * Math.max(0, 1 - Math.abs((seconds % 7) - 4.3) * 3))
+  c.fillStyle = '#47516e'
+  c.globalAlpha = 0.85
+  c.fillRect(51, 24, 7, iris)
+  c.fillRect(51, 31 - iris, 7, iris)
+}
+
 export function Lumen({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useLayoutEffect(() => {
@@ -124,6 +155,7 @@ export function Lumen({ className = '' }: { className?: string }) {
       aria-label="Lumen, a gold probe with two blue solar panels"
     >
       <canvas ref={ref} width={64} height={50} />
+      <Layer paint={glint} width={64} height={50} fps={15} />
       <i />
     </span>
   )

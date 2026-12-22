@@ -45,7 +45,7 @@ The [First Light episode](first-light.md) follows one expedition to its first an
 ### What the player learns to do
 
 1. **Look.** At Earth, move the focus across the sunlit limb. Mark the thin illuminated band. Lumen records a reference image and asks whether it can identify the gases by colour alone.
-2. **Compare.** At Venus, compare two labelled atmospheric reference spectra. Toggle a reference line and select the region where the two differ. This unlocks the spectrometer. The map opens after the comparison.
+2. **Compare.** At Venus, compare two labelled atmospheric reference spectra. Select the band where Venus absorbs more light. Hiding and restoring either line is an optional aid. Both lines must be visible when answering. This unlocks the spectrometer. The map opens after the comparison.
 3. **Choose.** Compare three systems. Show one research question, available observations and elapsed years for each. Let the player pin two stars and toggle between them before committing.
 4. **Interpret.** At the destination, open Amara's letter, save the drawing and pick what to remember. Complete the archive calibration, then investigate the selected world. Keep the calibration star's name visible.
 5. **Answer.** Spend the window or send now. Attach one finding, choose a personal line and confirm the delivery year. Advancing to Amara’s response processes any intervening bulletin first.

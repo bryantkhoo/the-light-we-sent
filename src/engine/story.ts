@@ -1,43 +1,18 @@
 import { BIRTH, rail } from './clock'
-import { letters, type Finding, type Route } from './evidence'
+import type { Finding, Route } from './evidence'
 import type { Campaign } from './campaign'
+import * as earlier from './firstEdition'
+import * as current from './secondEdition'
+export { memoryLines, reflections, thoughts, question } from './secondEdition'
 
-export const question =
-  'I’m six. My teacher says there might be a whole planet covered in water. Could you send me a picture if you find one? I drew you a whale.'
-export const memoryLines = {
-  promise: [
-    'I will look for one.',
-    'I kept your question beside the telescope.',
-    'I promised to look. Your whale has the best seat by the telescope.',
-  ],
-  sound: [
-    'What does your ocean sound like?',
-    'Will you let me hear the water where you live?',
-    'I know what a whale sounds like. What does the water around it sound like where you live?',
-  ],
-  drawing: [
-    'I would like to thank her.',
-    'Your whale has been travelling with me.',
-    'Thank you for the whale. I turn the page each morning so it can see the stars.',
-  ],
-} as const
-export type Memory = keyof typeof memoryLines
-export const thoughts = {
-  near: 'Two marks now. I wonder what she will see in them.',
-  middle: 'I am glad I looked twice.',
-  far: 'It came back. The other part is still missing.',
+export const currentStory = 'first-light-2'
+export type Story = 'first-light-1' | typeof currentStory
+export type Memory = keyof typeof current.memoryLines
+
+export function edition(story: Story) {
+  return story === 'first-light-1' ? earlier : current
 }
-export const reflections = {
-  sound: ['I listened twice.', 'The second time I kept the sound of her coat.'],
-  drawing: [
-    'There are two of them now.',
-    'I put both drawings beside my first picture of Earth. On the newer one, she drew me a star.',
-  ],
-  promise: [
-    'She sent me a question back.',
-    'I had thought a question was something to finish. I have made room beside the telescope for another.',
-  ],
-}
+
 export interface Report {
   id: string
   recorded: number
@@ -71,24 +46,16 @@ export const annotations: Record<Finding, [number, string]> = {
 
 export function reportText(run: Campaign) {
   const finding = run.observations.at(-1)!.finding
-  const lines = memoryLines[run.memory!]
+  const words = edition(run.story)
+  const lines = words.memoryLines[run.memory!]
   return [
-    letters[run.draft.uncertain ? 'uncertain' : finding],
-    run.draft.picture ? 'I made a picture of one possibility. The colours are my guess.' : '',
+    words.letters[run.draft.uncertain ? 'uncertain' : finding],
+    run.draft.picture ? words.picture : '',
     lines[run.draft.personal ? 1 : 2],
   ]
     .filter(Boolean)
     .join(' ')
 }
-
-const life = [
-  [2248, 'I took your letter to school. My teacher read it twice.'],
-  [2261, 'I work on the morning boat now. We leave before the gulls wake up.'],
-  [2269, 'I still come to the pier after work.'],
-  [2276, 'I brought my daughter to the pier to read your letter.'],
-  [2288, 'My daughter has a boat of her own now. She brought me your letter.'],
-  [2296, 'My granddaughter asked if you could see us waving. We waved anyway.'],
-] as const
 
 // A family handover is an authored event. Age alone never transfers a letter.
 export function correspondent(
@@ -100,27 +67,16 @@ export function correspondent(
   return 'Amara'
 }
 
-export function answer(report: Report, reaches: number): Reply {
+export function answer(report: Report, reaches: number, story: Story = currentStory): Reply {
   const year = report.reaches
   const age = Math.floor(year - BIRTH)
   const where = rail(year)
-  const chapter = life.findLast(([start]) => start <= year)!
+  const words = edition(story)
+  const chapter = words.life.findLast(([start]) => start <= year)!
   const intro =
     year === 2272
       ? 'I was six when I drew that whale. Today I turned thirty.'
       : `I was six when I drew that whale. I’m ${age} now.`
-  const image = report.image ? 'I pinned your picture by the window. ' : ''
-  const body = {
-    sound:
-      'That’s my coat hitting the microphone. The sea starts just after. ' +
-      (where === 'iron'
-        ? 'That little ringing sound is the rail. I hit it with my sleeve.'
-        : 'They replaced the iron. I miss the little bell sound it made.'),
-    promise: image + 'I circled the bit I don’t understand. I think you might like that.',
-    drawing:
-      image +
-      'I tried again without looking at the first one. I thought your whale might like some company.',
-  }
   return {
     recorded: year,
     reaches,
@@ -136,7 +92,7 @@ export function answer(report: Report, reaches: number): Reply {
       report.finding,
       report.image ? 'image' : 'trace',
     ].join('/'),
-    text: [intro, chapter[1], body[report.memory]].join(' '),
+    text: [intro, chapter[1], words.personalReply(report, where)].join(' '),
     detail:
       report.memory === 'promise'
         ? annotations[report.finding][1]

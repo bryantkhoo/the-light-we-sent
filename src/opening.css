@@ -34,7 +34,6 @@
   pointer-events: none;
 }
 .tableau {
-  animation: arrive 0.55s both;
   z-index: -1;
   overflow: hidden;
 }
@@ -129,6 +128,43 @@
   transform: rotate(45deg);
   transition: all 0.2s;
 }
+.reading {
+  display: grid;
+  gap: 0.25em;
+  max-width: 40ch;
+  font-size: 0.96em;
+}
+.reading b {
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+}
+.optic {
+  position: absolute;
+  inset: 7%;
+  overflow: hidden;
+}
+.optic:after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--mint);
+  box-shadow: 0 0 8px 1px #86e8db;
+  animation: acquire 0.74s cubic-bezier(0.45, 0, 0.47, 1) forwards;
+  opacity: 0;
+}
+@keyframes acquire {
+  10% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
 .reticle:hover i {
   width: 20px;
   height: 20px;
@@ -177,7 +213,16 @@ kbd {
   font-size: 0.82em;
 }
 .comparing .limb {
-  opacity: 0.12;
+  opacity: 0.22;
+  animation: gain 0.4s ease-out;
+}
+@keyframes gain {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.22;
+  }
 }
 .contours {
   opacity: 0.38;
@@ -194,6 +239,32 @@ kbd {
 }
 .reference .segments {
   margin-left: 0;
+}
+.reference .checked {
+  box-shadow: inset 0 -2px var(--coral);
+}
+.reference header {
+  row-gap: 0.3em;
+}
+.reference header h2 {
+  max-width: 23ch;
+}
+.reference .segments svg {
+  animation: trace-in 0.56s ease-out backwards;
+}
+.reference .segments button:nth-child(2) svg {
+  animation-delay: 0.12s;
+}
+.reference .segments button:nth-child(3) svg {
+  animation-delay: 0.24s;
+}
+@keyframes trace-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 .reference .row:has(details) {
   align-items: flex-start;
@@ -234,11 +305,8 @@ kbd {
     z-index: -1;
   }
   .look-frame {
-    width: max(100vw, 130dvh, 540px);
-    height: max(56.28vw, 100dvh, 450px);
-  }
-  .opening:has(.reticle) .look-frame {
-    left: 38%;
+    width: max(100vw, 177.68dvh);
+    height: max(56.28vw, 100dvh);
   }
   .script {
     max-width: min(100%, 44ch);
@@ -256,58 +324,47 @@ kbd {
   .opening .voyager {
     top: 43%;
   }
-  .reticle[aria-label='Ocean'] {
-    margin-left: -5vw;
-  }
-}
-@media (max-width: 560px) {
-  .opening:has(.reticle) .look-frame {
-    left: 26%;
-  }
-  .script h2 {
-    font-size: 1.3rem;
-  }
-  .reference {
-    padding: 1em 0.5em;
-  }
-  .scene-foot button {
-    font-size: 0.89rem;
-  }
-}
-@media (max-width: 730px), (max-height: 530px) {
   .game:has(.opening) .scene {
     overflow: clip;
   }
   .opening:has(.reticle) .voyager {
-    top: 33%;
-    left: 46vw;
-    width: 92px;
+    top: 31%;
+    left: 38vw;
+    width: clamp(72px, 16vw, 92px);
   }
   .opening:has(.script p) .voyager {
-    top: 41%;
+    top: 42%;
     left: 68vw;
   }
+  /* The image and its reticles use the same frame, even on a tall phone. */
   .opening:has(.reticle) .look-frame {
-    width: min(153vw, 130dvh);
+    width: min(512vw, max(100vw, 177.68dvh));
+    aspect-ratio: 1672/941;
+    height: auto;
+    inset: auto;
+    left: calc(50% - min(40.96vw, max(8vw, 14.2144dvh)));
+    top: 50%;
   }
-  .opening:has(.reticle) .tableau .look-frame {
-    width: min(153vw, 130dvh);
-    left: calc(5% + 0.9 * 38%);
+  .opening:has(.reticle) .tableau {
+    inset: 0 -6vw;
   }
-  .reticle[aria-label='Ocean'] {
-    margin-left: 0;
+  .reading {
+    width: 100%;
+    line-height: 1.38;
+    font-size: 0.9rem;
   }
 }
 @media (max-width: 560px) {
-  .opening:has(.reticle) .look-frame {
-    left: 35%;
-    height: calc(100% + 15vh);
+  .script h2 {
+    font-size: 1.3rem;
   }
-  .opening:has(.reticle) .tableau .look-frame {
-    left: 36.5%;
-    height: 100%;
+  .scene-foot button {
+    font-size: 0.88rem;
   }
   .opening:has(.script p) .voyager {
-    top: 45%;
+    top: 46%;
+  }
+  .reference .segments button {
+    font-size: 0.84rem;
   }
 }

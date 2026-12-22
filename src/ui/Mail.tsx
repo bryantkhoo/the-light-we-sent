@@ -1,6 +1,6 @@
 import { Picture, usePicture } from '../art/Picture'
 import { Globe } from '../art/Globe'
-import { annotations, leads, reflections } from '../engine/story'
+import { annotations, leads } from '../engine/story'
 import { WorldView } from './WorldView'
 import { Home } from './Home'
 import { KeplerTable } from './KeplerLab'
@@ -12,8 +12,7 @@ import { date, preview, PIER } from '../engine/clock'
 import {
   archive,
   finished,
-  memoryLines,
-  question,
+  edition,
   received,
   reportText,
   type Campaign,
@@ -43,6 +42,7 @@ export function Whale({ second = false }: { second?: boolean }) {
 }
 
 export function Letter({ run, act }: { run: Campaign; act?: Act }) {
+  const { question, memoryLines } = edition(run.story)
   return (
     <article className="letter split">
       <div className="stack">
@@ -53,7 +53,7 @@ export function Letter({ run, act }: { run: Campaign; act?: Act }) {
         <p className="prose">{question}</p>
         {act ? (
           <div className="stack thoughts">
-            <span className="dim">Lumen · Keep a thought for my reply</span>
+            <span className="dim">Lumen · What shall I write back?</span>
             {(Object.keys(memoryLines) as Memory[]).map((m) => (
               <button
                 key={m}
@@ -64,7 +64,7 @@ export function Letter({ run, act }: { run: Campaign; act?: Act }) {
                 {memoryLines[m][0]}
               </button>
             ))}
-            <small>Drawing saved in the Atlas · Nothing sent yet</small>
+            <small>I’ll save this thought until I’ve looked at the light.</small>
           </div>
         ) : run.memory ? (
           <p className="thought">{memoryLines[run.memory][0]}</p>
@@ -506,7 +506,7 @@ function NextLead({
 export function Ending({ run, act, open, exit }: Play & { open: () => void; exit: () => void }) {
   const [lead, showLead] = useState(false)
   const focus = useSubview(lead)
-  const reflection = reflections[run.reply!.attachment]
+  const reflection = edition(run.story).reflections[run.reply!.attachment]
   const future = PIER + run.target.ly
   const pending = !archive(run).some((s) => s.id === 'bulletin')
   if (lead)

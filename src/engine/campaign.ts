@@ -1,6 +1,14 @@
 import { topicIds, type Topic } from '../data/topics'
-import { answer, reportText, type Memory, type Report, type Reply } from './story'
-export { memoryLines, question, thoughts, reportText, type Memory } from './story'
+import {
+  answer,
+  currentStory,
+  type Story,
+  reportText,
+  type Memory,
+  type Report,
+  type Reply,
+} from './story'
+export { edition, reportText, type Memory } from './story'
 import { fitsKepler, kepler } from './kepler'
 import { buildModel, type Model } from './worlds'
 import { planets, destination, manifest } from '../data/catalogue'
@@ -66,7 +74,7 @@ export interface Campaign {
   revision: number
   version: 1
   release: string
-  story: string
+  story: Story
   simulation: string
   seed: number
   stage: Stage
@@ -104,7 +112,12 @@ function resetComparison(): Comparison {
   return { selected: 0, ref: 'water', marks: {} }
 }
 
-export function start(id: string, seed: number, practice = false): Campaign {
+export function start(
+  id: string,
+  seed: number,
+  practice = false,
+  story: Story = currentStory,
+): Campaign {
   return {
     id,
     seed,
@@ -114,7 +127,7 @@ export function start(id: string, seed: number, practice = false): Campaign {
     offered: practice ? [fixture.id] : planets.map((p) => p.id),
     pins: [],
     inspected: [],
-    story: 'first-light-1',
+    story,
     simulation: 'radial-1',
     stage: practice ? 'arrival' : 'wake',
     reference: { earth: false, venus: false, toggled: false, spot: 0 },
@@ -226,7 +239,8 @@ export function apply(run: Campaign, action: Action): Campaign {
       break
     }
     case 'focus':
-      if (stage === 'home') return patch({ reference: { ...run.reference, spot: action.spot } })
+      if (stage === 'home' && [0, 1, 2].includes(action.spot))
+        return patch({ reference: { ...run.reference, spot: action.spot } })
       break
     case 'shelve':
       if (stage === 'curve' || stage === 'kepler' || stage === 'spectrum' || stage === 'review')
@@ -250,12 +264,7 @@ export function apply(run: Campaign, action: Action): Campaign {
         })
       break
     case 'reference':
-      if (
-        stage === 'calibrate' &&
-        run.reference.toggled &&
-        action.band === 1 &&
-        !run.reference.hidden
-      )
+      if (stage === 'calibrate' && action.band === 1 && !run.reference.hidden)
         return patch({ stage: 'unlock', reference: { ...run.reference, venus: true } })
       break
     case 'moveOn':
@@ -399,7 +408,7 @@ export function apply(run: Campaign, action: Action): Campaign {
     case 'advance': {
       if (stage !== 'transit' || !report) break
       const { returned } = preview(target.ly, finished(run))
-      const reply = answer(report, returned)
+      const reply = answer(report, returned, run.story)
       return patch({
         stage: 'coda',
         year: returned,

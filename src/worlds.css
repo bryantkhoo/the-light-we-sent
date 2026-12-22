@@ -192,35 +192,6 @@
     mask-image: linear-gradient(#0009, #0002 55%);
   }
 }
-.survey-field {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  width: 100%;
-  margin-block: 6vh;
-}
-.distant {
-  display: grid;
-  justify-items: center;
-  gap: 2em;
-  position: relative;
-  font-size: 0.93em;
-  color: var(--dim);
-}
-.distant i {
-  position: absolute;
-  top: 3px;
-  left: 50%;
-  width: clamp(120px, 23vw, 380px);
-  height: clamp(65px, 10vw, 180px);
-  border-radius: 50%;
-  border: 1px dotted var(--mint);
-  transform: translate(-50%, -50%) rotate(-15deg);
-}
-.distant .target-light {
-  width: 11px;
-  height: 11px;
-}
 .table-row {
   font-size: 0.95rem;
   align-items: flex-start;

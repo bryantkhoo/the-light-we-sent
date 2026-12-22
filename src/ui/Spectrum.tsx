@@ -8,7 +8,7 @@ import {
   type Mark,
   type Trace,
 } from '../engine/evidence'
-import { compared, currentValues, thoughts } from '../engine/campaign'
+import { compared, currentValues, edition } from '../engine/campaign'
 import { date } from '../engine/clock'
 import type { Play } from '../session'
 import { Globe } from '../art/Globe'
@@ -249,7 +249,9 @@ export function Spectrum({ run, act }: Play) {
         ) : (
           <>
             <p className="thought">
-              {previous ? thoughts[target.route] : 'She asked for a picture. I have a line.'}
+              {previous
+                ? edition(run.story).thoughts[target.route]
+                : 'She asked for a picture. I have a line.'}
             </p>
             <div className="row">
               <button className="action" onClick={() => act({ type: 'record', finding })}>

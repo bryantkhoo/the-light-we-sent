@@ -11,7 +11,7 @@ import {
 } from './campaign'
 import { mark, templates } from './evidence'
 import { photometry } from './kepler'
-import { memoryLines } from './story'
+import { currentStory, memoryLines } from './story'
 
 // A save contains one committed snapshot. Validate it before it can be selected or written.
 // Only player choices are inputs. Recompute every clock, observation, message and attachment.
@@ -63,7 +63,8 @@ function restore(s: Campaign) {
     'This release is unavailable. Open the matching game files to resume.',
   )
   check(
-    s.story === manifest.story && s.simulation === manifest.simulation,
+    (s.story === manifest.story || s.story === currentStory) &&
+      s.simulation === manifest.simulation,
     'This story or clock version is unavailable.',
   )
   check(typeof s.id === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(s.id))
@@ -73,7 +74,7 @@ function restore(s: Campaign) {
   const practice = s.release === 'practice-1'
   const stopped = s.stage === 'orbit' ? s.returnTo : s.stage
   check(stopped)
-  let r = start(s.id, s.seed, practice)
+  let r = start(s.id, s.seed, practice, s.story)
   const years = new Set([r.year])
   const act = (action: Action) => {
     const next = apply(r, action)

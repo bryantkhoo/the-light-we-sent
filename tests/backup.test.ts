@@ -168,3 +168,24 @@ test('Restore every intermediate state across real routes, both windows, shelvin
       }
   assert.ok(count > 900)
 })
+
+test('A direct comparison unlocks the map and both editions replay their own mail', () => {
+  let r = start('test', 315)
+  assert.equal(r.story, 'first-light-2')
+  for (const a of [
+    { type: 'moveOn' },
+    { type: 'look' },
+    { type: 'moveOn' },
+    { type: 'look' },
+  ] as const)
+    r = apply(r, a)
+  assert.equal(r.stage, 'calibrate')
+  assert.strictEqual(apply(r, { type: 'reference', band: 2 }), r)
+  assert.equal(verifyCampaign(apply(r, { type: 'reference', band: 1 })).stage, 'unlock')
+  const old = readBackup(sample)
+  assert.equal(old.story, 'first-light-1')
+  assert.throws(() => verifyCampaign({ ...old, story: r.story }))
+  const received = apply(old, { type: 'advance' })
+  assert.match(verifyCampaign(received).reply!.text, /miss the little bell/)
+  assert.throws(() => verifyCampaign({ ...received, story: r.story }))
+})

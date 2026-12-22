@@ -19,7 +19,8 @@
   font-size: 1.12rem;
   min-width: 44px;
   margin-left: 0.32em;
-  border: 1px dashed var(--faint);
+  border: 1px solid #63878a;
+  background: #05141975;
 }
 .choice,
 .measure {

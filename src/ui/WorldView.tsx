@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useSubview } from './useSubview'
 import { planetFor, type Planet } from '../data/catalogue'
-import { currentValues, thoughts } from '../engine/campaign'
+import { currentValues, edition } from '../engine/campaign'
 import { date, voyage } from '../engine/clock'
 import { bands, findingText, threshold } from '../engine/evidence'
 import { diameter, gravity, materials } from '../engine/worlds'
@@ -151,7 +151,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
     )
   return (
     <article className="world stack">
-      {live && p && <OrbitSky at={p.source.xyz} host={p.hostId} />}
+      {live && p && <OrbitSky at={p.source.xyz} host={p.hostId} toward={p.source} />}
       <div className="world-grid">
         <div className="stack history">
           <header className="row spread">
@@ -265,7 +265,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
           {live && (
             <p className="echo">
               {version === 1
-                ? thoughts[target.route]
+                ? edition(run.story).thoughts[target.route]
                 : 'I can imagine a place long before I know what it looks like.'}
             </p>
           )}

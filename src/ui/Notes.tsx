@@ -4,7 +4,7 @@ import { earth, venus } from '../data/practice'
 import { noteLimit, type Campaign, type FieldNote } from '../engine/campaign'
 import { date, voyage } from '../engine/clock'
 import { bands, findingText, samples, type Observation } from '../engine/evidence'
-import { memoryLines, thoughts, reflections } from '../engine/story'
+import { edition } from '../engine/story'
 import type { Act } from '../session'
 import { TracePlot, TraceTable } from './Spectrum'
 import { KeplerTable } from './KeplerLab'
@@ -29,6 +29,7 @@ function Reading({ run, o }: { run: Campaign; o: Observation }) {
 }
 function Records({ run }: { run: Campaign }) {
   const { reference, memory, observations, reply } = run
+  const { memoryLines, thoughts, reflections } = edition(run.story)
   if (!reference.earth && !memory && !observations.length) return null
   return (
     <section>
@@ -37,7 +38,7 @@ function Records({ run }: { run: Campaign }) {
         <details>
           <summary>2200 · Earth · Reference illustration</summary>
           <p className="thought">
-            I know how large the Moon is. I was surprised how little air you have.
+            I know how large the Moon is. I didn’t know how little air there was between you and me.
           </p>
           <p>
             A thin blue edge above the clouds. The image alone cannot tell us which gases are in the

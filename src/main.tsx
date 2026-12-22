@@ -11,6 +11,8 @@ import { Home } from './ui/Home'
 import { planetFor } from './data/catalogue'
 import { Sky } from './art/Sky'
 import { Covered } from './ui/Covered'
+import { Still } from './art/Motion'
+import { Highlights } from './art/Highlights'
 import { Picture } from './art/Picture'
 import { Title } from './art/Title'
 import { chime, enableSound, mixLevel, setCue, silenceHidden, type Channel } from './art/score'
@@ -316,199 +318,210 @@ function Game() {
   }
 
   return (
-    <HelpContext.Provider value={{ explain, enabled, shortcuts, reset, active: guide?.topic }}>
-      <div
-        data-offline={offline.status}
-        data-shortcuts={shortcuts}
-        className={
-          'game ' + (still ? 'still ' : '') + (stage ? (tool ? 'analysis' : 'space') : 'landing')
-        }
-      >
-        {!run && <Picture id="first-light" cover alt="" />}
-        <Sky quiet={!stage || tool} />
-        <header className="bar">
-          {run ? (
-            <div className="chronometer">
-              <span className="lamp" />{' '}
-              {stage === 'cruise' ? (
-                'Cruising'
-              ) : (
+    <Still.Provider value={still}>
+      <HelpContext.Provider value={{ explain, enabled, shortcuts, reset, active: guide?.topic }}>
+        <div
+          data-stage={stage ?? 'title'}
+          data-obscured={!!overlay || !!guide || !!error || hidden}
+          data-offline={offline.status}
+          data-shortcuts={shortcuts}
+          className={
+            'game ' + (still ? 'still ' : '') + (stage ? (tool ? 'analysis' : 'space') : 'landing')
+          }
+        >
+          {!run && (
+            <Covered.Provider value={!!overlay || !!guide || !!error || hidden}>
+              <Picture id="first-light" cover alt="" />
+              <div className="dawn-frame">
+                <Highlights scene="dawn" />
+              </div>
+            </Covered.Provider>
+          )}
+          <Sky quiet={!stage || tool} />
+          <header className="bar">
+            {run ? (
+              <div className="chronometer">
+                <span className="lamp" />{' '}
+                {stage === 'cruise' ? (
+                  'Cruising'
+                ) : (
+                  <>
+                    {date(run.year)} <span>Earth year</span>
+                  </>
+                )}
+              </div>
+            ) : (
+              <span />
+            )}
+            <nav aria-label="Mission controls">
+              {run && (
                 <>
-                  {date(run.year)} <span>Earth year</span>
+                  <button onClick={atlas} aria-label="Atlas">
+                    <Icon name="atlas" />
+                    <span>Atlas</span>
+                  </button>
+                  <button onClick={() => setOverlay({ id: 'mail' })} aria-label="Mail">
+                    <Icon name="mail" />
+                    <span>Mail</span>
+                  </button>
                 </>
               )}
-            </div>
-          ) : (
-            <span />
-          )}
-          <nav aria-label="Mission controls">
-            {run && (
-              <>
-                <button onClick={atlas} aria-label="Atlas">
-                  <Icon name="atlas" />
-                  <span>Atlas</span>
-                </button>
-                <button onClick={() => setOverlay({ id: 'mail' })} aria-label="Mail">
-                  <Icon name="mail" />
-                  <span>Mail</span>
-                </button>
-              </>
-            )}
-            <button onClick={() => explain()}>
-              <Icon name="guide" />
-              Guide
-            </button>
-            {!noAudio && (
-              <button
-                aria-label={sound ? 'Mute' : 'Enable sound'}
-                title={sound ? 'Mute' : 'Enable sound'}
-                onClick={audio}
-              >
-                <Icon name={sound ? 'audio' : 'muted'} />
-                {!run && <span className="audio-label">{sound ? 'Sound on' : 'Sound off'}</span>}
+              <button onClick={() => explain()}>
+                <Icon name="guide" />
+                Guide
               </button>
-            )}
-            <button aria-label="Settings" title="Settings" onClick={settings}>
-              <Icon name="settings" />
-            </button>
-            {document.fullscreenEnabled && (
-              <button
-                aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
-                title={full ? 'Exit fullscreen' : 'Fullscreen'}
-                className="wide-fullscreen"
-                onClick={toggleFull}
-              >
-                <Icon name="screen" />
+              {!noAudio && (
+                <button
+                  aria-label={sound ? 'Mute' : 'Enable sound'}
+                  title={sound ? 'Mute' : 'Enable sound'}
+                  onClick={audio}
+                >
+                  <Icon name={sound ? 'audio' : 'muted'} />
+                  {!run && <span className="audio-label">{sound ? 'Sound on' : 'Sound off'}</span>}
+                </button>
+              )}
+              <button aria-label="Settings" title="Settings" onClick={settings}>
+                <Icon name="settings" />
               </button>
-            )}
-          </nav>
-        </header>
-        <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
-          <div key={run ? run.id + '-' + stage : 'title'} className="scene">
-            <Covered.Provider value={hidden || !!overlay || !!guide || !!error}>
-              {showScreen()}
-            </Covered.Provider>
-          </div>
-        </main>
-        {session.temporary && (
-          <div className="temporary">Temporary session · Export your journey in Settings</div>
-        )}
-        {!run && session.unreadable.length > 0 && (
-          <button className="temporary" onClick={settings}>
-            A saved journey needs attention · Open settings
-          </button>
-        )}
-        {overlay && (
-          <Modal label={overlay.id} close={() => setOverlay(undefined)}>
-            {overlay.id === 'settings' && (
-              <div className="stack settings-list">
-                <h2>Settings</h2>
+              {document.fullscreenEnabled && (
                 <button
-                  disabled={deviceStill}
-                  aria-pressed={still}
-                  onClick={() => {
-                    remember('still', still ? '' : 'yes')
-                    setStill(!still)
-                  }}
+                  aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
+                  title={full ? 'Exit fullscreen' : 'Fullscreen'}
+                  className="wide-fullscreen"
+                  onClick={toggleFull}
                 >
-                  Reduced motion · {deviceStill ? 'On (device)' : still ? 'On' : 'Off'}
+                  <Icon name="screen" />
                 </button>
-                {noAudio ? (
-                  <small>Audio unavailable · captions on</small>
-                ) : (
-                  <div className="audio-mix">
-                    <div className="row spread">
-                      <button aria-pressed={sound} onClick={audio}>
-                        Sound · {sound ? 'On' : 'Off'}
-                      </button>
-                      {sound && mix.music > 0 && <small>♫ {cues[cueFor(stage)].name}</small>}
-                    </div>
-                    {(['music', 'effects'] as const).map((key) => (
-                      <label key={key}>
-                        <span>{key === 'music' ? 'Music' : 'Effects & waves'}</span>
-                        <input
-                          type="range"
-                          min="0"
-                          max="100"
-                          value={mix[key]}
-                          aria-valuetext={mix[key] + '%'}
-                          onChange={(e) => {
-                            const value = e.target.valueAsNumber
-                            remember(key, String(value))
-                            setMix((previous) => ({ ...previous, [key]: value }))
-                          }}
-                        />
-                        <span aria-hidden="true">{mix[key]}%</span>
-                      </label>
-                    ))}
-                  </div>
-                )}
-                <button
-                  aria-pressed={shortcuts}
-                  onClick={() => {
-                    remember('keys', shortcuts ? 'off' : 'on')
-                    setShortcuts(!shortcuts)
-                  }}
-                >
-                  Single-key shortcuts · {shortcuts ? 'On' : 'Off'}
-                </button>
-                <Learning
-                  toggle={() => offers(!enabled)}
-                  reset={() => {
-                    offers(true)
-                    resetOffers((n) => n + 1)
-                  }}
-                />
-                {document.fullscreenEnabled && (
-                  <button className="small-fullscreen" onClick={toggleFull}>
-                    <Icon name="screen" />
-                    {full ? 'Exit fullscreen' : 'Fullscreen'}
-                  </button>
-                )}
-                <OpenGuide />
-                {run && (
-                  <button className="action" disabled={dirty} onClick={exit}>
-                    Save and exit
-                  </button>
-                )}
-                <Library session={session} close={leave} />
-                <Offline {...offline} />
-                <Credits />
-              </div>
-            )}
-            {p && overlay.id === 'sources' && <Sources planet={p} />}
-            {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
-            {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
-              <Covered.Provider value={hidden || !!guide || !!error}>
-                <Inbox
-                  act={act}
-                  audio={noAudio ? undefined : audio}
-                  atlas={overlay.id === 'atlas'}
-                  run={run}
-                  muted={!sound}
-                />
+              )}
+            </nav>
+          </header>
+          <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
+            <div key={run ? run.id + '-' + stage : 'title'} className="scene">
+              <Covered.Provider value={hidden || !!overlay || !!guide || !!error}>
+                {showScreen()}
               </Covered.Provider>
-            )}
-          </Modal>
-        )}
-        {guide && (
-          <Modal label="Guide" close={() => setGuide(undefined)}>
-            <Guide
-              run={run}
-              act={act}
-              initial={guide.topic}
-              demo={guide.demo}
-              close={() => setGuide(undefined)}
-            />
-          </Modal>
-        )}
-        {error && (
-          <Modal label="Local storage">
-            <Recovery session={session} leave={leave} />
-          </Modal>
-        )}
-      </div>
-    </HelpContext.Provider>
+            </div>
+          </main>
+          {session.temporary && (
+            <div className="temporary">Temporary session · Export your journey in Settings</div>
+          )}
+          {!run && session.unreadable.length > 0 && (
+            <button className="temporary" onClick={settings}>
+              A saved journey needs attention · Open settings
+            </button>
+          )}
+          {overlay && (
+            <Modal label={overlay.id} close={() => setOverlay(undefined)}>
+              {overlay.id === 'settings' && (
+                <div className="stack settings-list">
+                  <h2>Settings</h2>
+                  <button
+                    disabled={deviceStill}
+                    aria-pressed={still}
+                    onClick={() => {
+                      remember('still', still ? '' : 'yes')
+                      setStill(!still)
+                    }}
+                  >
+                    Reduced motion · {deviceStill ? 'On (device)' : still ? 'On' : 'Off'}
+                  </button>
+                  {noAudio ? (
+                    <small>Audio unavailable · captions on</small>
+                  ) : (
+                    <div className="audio-mix">
+                      <div className="row spread">
+                        <button aria-pressed={sound} onClick={audio}>
+                          Sound · {sound ? 'On' : 'Off'}
+                        </button>
+                        {sound && mix.music > 0 && <small>♫ {cues[cueFor(stage)].name}</small>}
+                      </div>
+                      {(['music', 'effects'] as const).map((key) => (
+                        <label key={key}>
+                          <span>{key === 'music' ? 'Music' : 'Effects & waves'}</span>
+                          <input
+                            type="range"
+                            min="0"
+                            max="100"
+                            value={mix[key]}
+                            aria-valuetext={mix[key] + '%'}
+                            onChange={(e) => {
+                              const value = e.target.valueAsNumber
+                              remember(key, String(value))
+                              setMix((previous) => ({ ...previous, [key]: value }))
+                            }}
+                          />
+                          <span aria-hidden="true">{mix[key]}%</span>
+                        </label>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    aria-pressed={shortcuts}
+                    onClick={() => {
+                      remember('keys', shortcuts ? 'off' : 'on')
+                      setShortcuts(!shortcuts)
+                    }}
+                  >
+                    Single-key shortcuts · {shortcuts ? 'On' : 'Off'}
+                  </button>
+                  <Learning
+                    toggle={() => offers(!enabled)}
+                    reset={() => {
+                      offers(true)
+                      resetOffers((n) => n + 1)
+                    }}
+                  />
+                  {document.fullscreenEnabled && (
+                    <button className="small-fullscreen" onClick={toggleFull}>
+                      <Icon name="screen" />
+                      {full ? 'Exit fullscreen' : 'Fullscreen'}
+                    </button>
+                  )}
+                  <OpenGuide />
+                  {run && (
+                    <button className="action" disabled={dirty} onClick={exit}>
+                      Save and exit
+                    </button>
+                  )}
+                  <Library session={session} close={leave} />
+                  <Offline {...offline} />
+                  <Credits />
+                </div>
+              )}
+              {p && overlay.id === 'sources' && <Sources planet={p} />}
+              {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
+              {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
+                <Covered.Provider value={hidden || !!guide || !!error}>
+                  <Inbox
+                    act={act}
+                    audio={noAudio ? undefined : audio}
+                    atlas={overlay.id === 'atlas'}
+                    run={run}
+                    muted={!sound}
+                  />
+                </Covered.Provider>
+              )}
+            </Modal>
+          )}
+          {guide && (
+            <Modal label="Guide" close={() => setGuide(undefined)}>
+              <Guide
+                run={run}
+                act={act}
+                initial={guide.topic}
+                demo={guide.demo}
+                close={() => setGuide(undefined)}
+              />
+            </Modal>
+          )}
+          {error && (
+            <Modal label="Local storage">
+              <Recovery session={session} leave={leave} />
+            </Modal>
+          )}
+        </div>
+      </HelpContext.Provider>
+    </Still.Provider>
   )
 }
 createRoot(document.getElementById('root')!).render(<Game />)

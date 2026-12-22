@@ -59,7 +59,7 @@ test('A warm local build can start offline, reload a selected dial, investigate,
   await hit('Wait for signal')
   await hit('Open letter')
   await expect(main.locator('img')).toHaveJSProperty('complete', true)
-  await hit(/I would like to thank/)
+  await hit(/I’d like to thank/)
   await hit('Day 9, 0.99')
   await expect.poll(async () => (await saved(page)).dial.marked).toEqual([9])
   await offlineLoad()

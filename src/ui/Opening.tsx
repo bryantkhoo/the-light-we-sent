@@ -3,20 +3,28 @@ import { earth, venus } from '../data/practice'
 import type { Play } from '../session'
 import { usePicture } from '../art/Picture'
 import { Lumen } from '../art/Lumen'
+import { Highlights } from '../art/Highlights'
+import { chime } from '../art/score'
 import { Icon } from './Icon'
 import { Help } from './Help'
 
 const spots = [
   ['Thin blue edge', 51, 52],
-  ['Clouds', 68, 61],
-  ['Ocean', 59, 71],
+  ['Clouds', 59.7, 63.2],
+  ['Ocean', 64.2, 71.4],
 ] as const
 
+const details = [
+  'Sunlight scatters through a thin layer of air.',
+  'Clouds reflect sunlight. Venus has bright clouds too.',
+  'The sea looks dark until it catches the Sun.',
+]
 function Limb({ run, act }: Play) {
   const [wrong, setWrong] = useState(false)
   const [list, setList] = useState(false)
   const spot = run.reference.spot
   function focus(i: number) {
+    if (spot !== i) chime([[78, 71, 66][i]], 0.022)
     act({ type: 'focus', spot: i })
     setWrong(false)
   }
@@ -51,6 +59,7 @@ function Limb({ run, act }: Play) {
             style={{ left: x + '%', top: y + '%' }}
           >
             <i />
+            {spot === i && <span className="optic" key={i} aria-hidden="true" />}
           </button>
         ))}
       </div>
@@ -69,8 +78,9 @@ function Limb({ run, act }: Play) {
               ))}
             </div>
           )}
-          <div aria-live="polite">
-            {wrong ? 'Follow the glow above the clouds.' : 'Focus · ' + spots[spot][0]}
+          <div className="reading" aria-live="polite">
+            <b>{spots[spot][0]}</b>
+            <span>{wrong ? 'Follow the glow above the clouds.' : details[spot]}</span>
           </div>
           <div className="row">
             <button data-observe className="action" onClick={mark}>
@@ -87,25 +97,23 @@ function Limb({ run, act }: Play) {
 }
 
 function ReferencePlot({ run, act }: Play) {
-  const [issue, setIssue] = useState(false)
-  const { hidden, toggled } = run.reference
+  const [issue, setIssue] = useState<number>()
+  const { hidden } = run.reference
   function select(band: number) {
-    setIssue(toggled && !hidden && band !== 1)
+    setIssue(!hidden && band !== 1 ? band : undefined)
     act({ type: 'reference', band })
   }
-  const hint = !toggled
-    ? 'Hide a reference line to see the one underneath.'
-    : hidden
-      ? `Show ${hidden === 'earth' ? 'Earth' : 'Venus'} again to compare both lines.`
-      : issue
-        ? 'Same depth here. Look for a deeper dip.'
-        : 'Select the band where the lines differ.'
+  const hint = hidden
+    ? `Show ${hidden === 'earth' ? 'Earth' : 'Venus'} again to compare both lines.`
+    : issue !== undefined
+      ? 'Same depth here. Find the deeper gold dip.'
+      : 'Choose the band where Venus blocks more light. Tap either name to hide its line.'
   return (
     <section className="reference instrument">
       <header className="row spread">
         <div>
           <div className="eyebrow">Atmospheric references · Practice data</div>
-          <h2>Compare the two lines.</h2>
+          <h2>Where does Venus block more light?</h2>
         </div>
         <Help topic="venus" />
       </header>
@@ -117,20 +125,21 @@ function ReferencePlot({ run, act }: Play) {
             className={'key ' + (w === 'earth' ? 'dotted' : 'solid')}
             aria-pressed={hidden !== w}
             onClick={() => {
-              setIssue(false)
+              setIssue(undefined)
               act({ type: 'toggle', world: w })
             }}
           >
             {w === 'earth' ? 'Earth' : 'Venus'}
           </button>
         ))}
-        <span className="dim">Depth / noise · unitless</span>
+        <span className="dim">Depth ÷ noise · unitless</span>
       </div>
       <div className="segments">
         {['A', 'B', 'C'].map((b, i) => (
           <button
             key={b}
             aria-description={`Earth ${earth[i]}, Venus ${venus[i]} in depth divided by noise`}
+            className={issue === i ? 'checked' : undefined}
             onClick={() => select(i)}
           >
             <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
@@ -202,6 +211,7 @@ export function Opening({ run, act }: Play) {
       <div className="tableau" aria-hidden="true">
         <div className="look-frame">
           {!warning && <img className="limb" {...image} alt="" />}
+          {!warning && !lines && <Highlights scene={blue ? 'earth' : 'venus'} />}
           {lines && (
             <svg className="contours" viewBox="0 0 1672 941">
               {Array.from({ length: 55 }, (_, i) => (
@@ -242,8 +252,8 @@ export function Opening({ run, act }: Play) {
               <span>Control</span>We thought you might say the Moon.
             </p>
             <p>
-              <span>Lumen</span>I know how large the Moon is. I was surprised how little air you
-              have.
+              <span>Lumen</span>I know how large the Moon is. I didn’t know how little air there was
+              between you and me.
             </p>
           </section>
           <div className="scene-foot stack">
@@ -258,9 +268,10 @@ export function Opening({ run, act }: Play) {
         <>
           <section className="script stack">
             <div className="eyebrow">Venus · Lumen</div>
-            <h2>From this distance I would have called them familiar.</h2>
+            <h2>I nearly mistook those clouds for home.</h2>
             <p>
-              <span>Control</span>Try the reference we sent you.
+              <span>Control</span>Let’s see what the clouds hide. Compare the light that gets
+              through.
             </p>
           </section>
           <div className="scene-foot">
@@ -282,11 +293,11 @@ export function Opening({ run, act }: Play) {
             <div className="eyebrow">Mission Control · Recording</div>
             <h2>When you write, tell us what surprised you.</h2>
             <p>
-              <span>Lumen</span>I will. I’ve made room for the things we don’t know yet.
+              <span>Lumen</span>How long will you wait for a letter?
             </p>
           </section>
           <div className="scene-foot stack">
-            <small>Band B absorbed more light in the Venus exercise. Spectrometer ready.</small>
+            <small>Band B · Venus 4, Earth 1. Spectrometer calibrated.</small>
             <button data-first className="action" onClick={() => act({ type: 'moveOn' })}>
               Open star map <Icon name="next" />
             </button>

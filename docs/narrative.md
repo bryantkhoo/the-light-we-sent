@@ -26,9 +26,9 @@ Chapters set questions. The [mission rules](gameplay.md) select suitable observa
 
 ## Amara and the whale
 
-Working script. Amara is the proposed name for the child.
+Amara sends her drawing from Earth in 2248. New journeys use [the second edition](../src/engine/secondEdition.ts). Older saves select the [first edition](../src/engine/firstEdition.ts) on replay, including the text of letters still on their way. Both editions use the same r001 observations and clock.
 
-> I'm six. My teacher says there might be a whole planet covered in water. Could you send me a picture if you find one? I drew you a whale.
+> Lumen, have you found any oceans yet? If you find a planet that’s all sea, can you send me a picture? I drew you a whale. I only had one blue so the water is the same colour.
 
 Save the drawing in the Atlas on receipt. Let the player promise to look, ask what the ocean sounds like or thank Amara for the drawing. Remember the choice even if the player never finds an ocean.
 
@@ -74,7 +74,7 @@ Fade in over the dark side of Earth. Hold the first line until the player advanc
 >
 > **Control** — We thought you might say the Moon.
 >
-> **Lumen** — I know how large the Moon is. I was surprised how little air you have.
+> **Lumen** — I know how large the Moon is. I didn’t know how little air there was between you and me.
 
 Marking the limb places Earth's image in the Atlas. Lumen keeps a copy without the instrument markings. This is the image the player can return to after receiving the whale.
 
@@ -82,9 +82,9 @@ Marking the limb places Earth's image in the Atlas. Lumen keeps a copy without t
 
 At Venus, let the player see the bright cloud deck before opening the instrument.
 
-> **Lumen** — From this distance I would have called them familiar.
+> **Lumen** — I nearly mistook those clouds for home.
 >
-> **Control** — Try the reference we sent you.
+> **Control** — Let’s see what the clouds hide. Compare the light that gets through.
 
 After a comparison, unlock the star map. The last line from Control is a recording that travels with the ship.
 
@@ -94,7 +94,9 @@ After a comparison, unlock the star map. The last line from Control is a recordi
 
 The map previews the first possible report date. Show Earth years passing during the trip. Skip goes to the same arrival state. If the drawing arrives in transit, preserve its true receipt date and surface it at the next quiet pause. If still pending at arrival, offer to advance to interception.
 
-> **Lumen** — I have arrived. There is a drawing in my mail.
+> **Lumen** — They sent me out to keep a part of Earth safe. I carry seeds, languages and eleven thousand recordings of rain.
+
+The player can pause or scrub the crossing. The view shows when light reaching Lumen left Earth. A signal received en route becomes an envelope in orbit. Only entering orbit commits the arrival date.
 
 ### FL04 · The whale
 
@@ -102,25 +104,25 @@ Show the original question and drawing together. The first choice stores a priva
 
 | Memory key | Player's thought | Line added to the outgoing letter | Later attachment |
 | --- | --- | --- | --- |
-| promise | I will look for one. | “I kept your question beside the telescope.” | Amara's annotated copy of the observation |
-| sound | What does your ocean sound like? | “Will you let me hear the water where you live?” | Waves recorded from a pier |
-| drawing | I would like to thank her. | “Your whale has been travelling with me.” | A second whale drawn from memory |
+| promise | I’ll keep looking, Amara. | “I keep your question beside the telescope. I’ll keep looking.” | Amara's annotated copy of the observation |
+| sound | What does your ocean sound like? | “Would you record a little of your sea for me? Even ten seconds.” | Waves recorded from a pier |
+| drawing | I’d like to thank her for the whale. | “Thank you for the whale. I turn the page each morning so it can see the stars.” | A second whale drawn from memory |
 
 ### FL05 · Looking twice
 
 After the calibration curve, place the archive star beside its date. Return to the destination before revealing its simulated spectrum.
 
-> **Lumen** — The dip returns. I like knowing when to look.
+> **Lumen** — Four little shadows. Now I know when to expect the fifth.
 
 After selecting a feature shared by both templates, allow a quiet pause. The player can revisit the letter before choosing.
 
 > **Lumen** — She asked for a picture. I have a line.
 
-If the player spends the window, retain both traces. On the Middle route, where the feature fades, use “I am glad I looked twice.” On Near, use “Two marks now. I wonder what she will see in them.” On Far, use “It came back. The other part is still missing.”
+If the player spends the window, retain both traces. On the Middle route, where the feature fades, use “I had a whole sentence ready for that mark. Now I have to cross it out.” On Near, use “There’s a second mark. I nearly wrote “water” before I finished measuring it.” On Far, use “Eight years for another look, and the part I wanted most is missing.”
 
 ### FL06 · A letter made of evidence
 
-Build the outgoing letter from one supported finding, a personal line and an attachment. For a single shared band, offer “Several things could leave this mark. I would like to look again.” For a compatible pair, offer “There may be water in the air. I still cannot see a shore.” For a weak repeat, offer “The mark faded when I looked again. I have sent you both pictures.”
+Build the outgoing letter from one supported finding, a personal line and an attachment. A single shared band becomes a “little dent in the starlight”. Two bands make water vapour plausible. A weak repeat leads Lumen to send both lines and describe the change. See [all five findings](../src/engine/secondEdition.ts).
 
 The player can describe uncertainty on every path. Display simulation and reconstruction labels on attached images. Preview the exact outgoing text before confirmation.
 
@@ -130,11 +132,11 @@ When the return signal reaches Lumen, show Amara's age at recording. An early re
 
 | Remembered choice | Reply fragment | Last interaction |
 | --- | --- | --- |
-| promise | “I circled the bit I don't understand. I think you might like that.” | Open the marked trace and a new question |
-| sound | “That's my coat hitting the microphone. The sea starts just after.” | Play waves or read the sound description |
-| drawing | “I tried again without looking at the first one.” | Place both drawings side by side |
+| promise | “I’ve circled something on your copy. I know how long an answer takes now. I can wait.” | Open the marked trace and a new question |
+| sound | “That’s my coat against the microphone. Then a little bell sound.” | Play waves or read the sound description |
+| drawing | “I bought a whole box of blues and drew you another whale.” | Place both drawings side by side |
 
-Let the player close the letter before Lumen reflects. For sound, use “I listened twice. The second time I kept the sound of her coat.” Leave the Atlas open on the unanswered question.
+Let the player close the letter before Lumen reflects. For sound, use “I listened twice. The first time I cut out the rustle of her coat. The second time I put it back.” Leave the Atlas open on the unanswered question.
 
 ## Branch integrity and the longer campaign
 
@@ -164,7 +166,7 @@ Proposed First Light story detail for the independent Earth timeline. The pier i
 | 2276 | The harbour replaces the worn rail with timber. The local observatory broadcasts a harbour update in every branch. | On this route the bulletin arrives in 2288. No earlier map or guide can disclose it. |
 | 2280 | In the delayed branch she records beside the new timber. | Her reply arrives in 2292, after the bulletin. |
 
-Select the correct local detail at recording time. For a sound reply before the change, add “That little ringing sound is the rail. I hit it with my sleeve.” After the change, use “They replaced the iron. I miss the little bell sound it made.” Caption each sound. For the promise and drawing variants, place a short dated location note beside the attachment. The attachment still follows the memory choice.
+Select the correct local detail at recording time. For a sound reply before the change, add “I knocked the iron rail with my sleeve. The rest is the sea.” After the change, use “I tapped the rail for you, but they’ve put in timber. The old one used to ring.” Caption each sound. For the promise and drawing variants, place a short dated location note beside the attachment. The attachment still follows the memory choice.
 
 The short ending in 2284 leaves a later bulletin pending. Let the player choose to continue to the next transmission in the Atlas. Never force a second ending. The later branch stores the bulletin before the personal response even if the player skips the crossing. Keep both independently readable.
 

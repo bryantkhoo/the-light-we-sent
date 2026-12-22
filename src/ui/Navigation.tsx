@@ -1,9 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSubview } from './useSubview'
 import { Bearings, OrbitSky, allSky } from '../art/CatalogueSky'
+import { Starlight } from '../art/Starlight'
 import { Lumen } from '../art/Lumen'
 import { challenges, planetFor, planets } from '../data/catalogue'
-import { LAUNCH, date, distance, position, preview, transmissions, voyage } from '../engine/clock'
+import {
+  LAUNCH,
+  date,
+  distance,
+  position,
+  type Vec,
+  preview,
+  transmissions,
+  voyage,
+} from '../engine/clock'
 import { archive } from '../engine/campaign'
 import type { Play } from '../session'
 import { Help } from './Help'
@@ -35,10 +45,10 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
               Leave in {LAUNCH} · Arrive {date(arrival)}
             </h3>
             <p>
-              Travel {date(p.ly)} light-years at one fifth of light speed. Once I leave, this
-              journey stays on the chosen course.
+              I’ll travel {date(p.ly)} light-years at one fifth of light speed. I can’t change
+              course after launch.
             </p>
-            <h3>Forecast a report</h3>
+            <h3>When could Earth hear from me?</h3>
             <div className="row choices">
               <button aria-pressed={!wait} onClick={() => setWait(false)}>
                 First reading
@@ -48,8 +58,8 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
               </button>
             </div>
             <p>
-              After arrival and first contact, I could send in <b>{date(sent)}</b>. Earth could
-              receive it in <b>{date(earth)}</b>.
+              My report could leave in <b>{date(sent)}</b>. It would reach Earth in{' '}
+              <b>{date(earth)}</b>.
             </p>
             <button className="action" onClick={() => act({ type: 'launch' })}>
               Launch to {p.name} <Icon name="next" />
@@ -178,7 +188,7 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
               <dd>{date(earth)}</dd>
             </div>
           </dl>
-          <small>Earth years · First report follows arrival and first contact.</small>
+          <small>Earth years · I’ll write after arrival and first contact.</small>
           <div className="row">
             <button
               ref={focus.trigger()}
@@ -202,34 +212,48 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
 
 export function Cruise({ run, act, still, paused }: Play & { still: boolean; paused: boolean }) {
   const { target } = run
-  const { arrival, path } = voyage(target.ly)
+  const p = planetFor(target)!
+  const { arrival, path, drawing } = voyage(target.ly)
   const [fraction, setFraction] = useState(still ? 1 : 0)
-  const duration = 5200
+  const [holding, hold] = useState(still)
+  const complete = fraction >= 1
+  const duration = 9500
   useEffect(() => {
     if (still) {
+      hold(true)
       setFraction(1)
-      return
     }
-    if (paused || fraction >= 1) return
-    const start = performance.now()
+  }, [still])
+  useEffect(() => {
+    if (paused || holding || complete) return
+    let last = performance.now()
     let frame = 0
     const tick = (now: number) => {
-      const f = Math.min(1, fraction + (now - start) / duration)
-      setFraction(f)
-      if (f < 1) frame = requestAnimationFrame(tick)
+      if (now - last >= 40) {
+        const elapsed = Math.min(150, now - last)
+        last = now
+        setFraction((f) => Math.min(1, f + elapsed / duration))
+      }
+      frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [paused, still, fraction >= 1])
+  }, [paused, holding, complete])
   const year = LAUNCH + (arrival - LAUNCH) * fraction
   const travelled = distance(position(path, year))
+  const at = useMemo<Vec>(
+    () => [p.source.xyz[0] * fraction, p.source.xyz[1] * fraction, p.source.xyz[2] * fraction],
+    [p, fraction],
+  )
+  const behind = year - travelled
   return (
     <article className="stack voyage">
-      <div className="eyebrow">In transit · {target.host} · 0.2 c</div>
+      <OrbitSky at={at} host={p.hostId} toward={p.source} />
+      <div className="eyebrow">Crossing to {target.host} · 0.2 c</div>
       <h2>Earth year {date(year)}</h2>
       <p className="manifest-line">
-        They sent me to carry humanity beyond the Sun. I have their languages, their seeds and
-        eleven thousand recordings of rain.
+        They sent me out to keep a part of Earth safe. I carry seeds, languages and eleven thousand
+        recordings of rain.
       </p>
       <div
         className="journey"
@@ -237,18 +261,52 @@ export function Cruise({ run, act, still, paused }: Play & { still: boolean; pau
       >
         <div className="route-line" style={{ width: fraction * 100 + '%' }} />
         <Lumen className="coasting" />
-
         <span>Earth</span>
         <span>{target.host}</span>
       </div>
-      <div className="row spread">
+      <div className="row spread lookback">
         <span>
           {date(travelled)} of {date(target.ly)} light-years
         </span>
+        <span>
+          Light reaching me left Earth in <b>{date(behind)}</b>.
+        </span>
+      </div>
+      <div className="row crossing-control">
+        {!still && (
+          <button
+            aria-label={
+              complete ? 'Replay crossing' : holding ? 'Resume crossing' : 'Pause crossing'
+            }
+            onClick={() => {
+              if (complete) setFraction(0)
+              hold(complete ? false : !holding)
+            }}
+          >
+            <Icon name={holding || complete ? 'play' : 'pause'} />
+          </button>
+        )}
+        <input
+          type="range"
+          aria-label="Crossing progress"
+          min="0"
+          max="1000"
+          value={Math.round(1000 * fraction)}
+          aria-valuetext={`Earth year ${date(year)}, light left Earth in ${date(behind)}`}
+          onChange={(e) => {
+            hold(true)
+            setFraction(e.target.valueAsNumber / 1000)
+          }}
+        />
         <button className="action" data-first onClick={() => act({ type: 'land' })}>
-          {fraction < 1 ? 'Skip crossing' : 'Enter orbit'} <Icon name="next" />
+          {complete ? 'Enter orbit' : 'Skip crossing'} <Icon name="next" />
         </button>
       </div>
+      <small>
+        {year >= drawing
+          ? `Signal intercepted · ${date(drawing)} · Open in orbit`
+          : 'Gaia DR3 · Sky along the route · Drag to look back in time'}
+      </small>
     </article>
   )
 }
@@ -265,26 +323,27 @@ export function Arrival({
   const trip = voyage(target.ly)
   return (
     <article className="arrival stack">
-      {p && <OrbitSky at={p.source.xyz} host={p.hostId} />}
+      {p && <OrbitSky at={p.source.xyz} host={p.hostId} toward={p.source} />}
       <div className="eyebrow">In orbit · {date(target.ly)} light-years from Earth</div>
       <h2>{target.name}</h2>
       <div className="approach">
         <Lumen className="float" />
-        <span className="target-light" aria-hidden="true" />
+        <Starlight model={run.model} star={target.host} />
       </div>
       <p className="thought">
         {arrived
-          ? 'I have arrived. There is a drawing in my mail.'
-          : 'I have arrived. I wonder how long it will take for the silence to change.'}
+          ? 'A child on Earth sent me a drawing. It’s addressed to me.'
+          : `If I look back now, I’ll see the Sun as it was in ${date(run.year - target.ly)}.`}
       </p>
       {arrived ? (
         <small>
+          <span className="received-pip" aria-hidden="true" />
           Received {date(arrived.reception)}
           {arrived.reception < trip.arrival ? ' during the crossing' : ''} · Drawing saved
         </small>
       ) : (
         <small>
-          Next signal · {date(trip.drawing)} · Advance {date(trip.drawing - run.year)} years
+          Listen until {date(trip.drawing)} · {date(trip.drawing - run.year)} years
         </small>
       )}
       <div className="row">
