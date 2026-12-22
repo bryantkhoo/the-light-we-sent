@@ -1,12 +1,13 @@
 import { test, expect, type Page } from '@playwright/test'
 import { controls, saved, classify } from './actions'
+import { sampleSave } from './kit'
 
 async function openRecording(page: Page, late: boolean) {
   const { hit } = controls(page)
   await page.goto('/?practice')
   if (late) {
     await hit('Settings')
-    await page.getByLabel('Import journey').setInputFiles('docs/examples/meridian.json')
+    await page.getByLabel('Import journey').setInputFiles(sampleSave)
     await hit('Import as new journey')
   } else {
     await hit('Begin')

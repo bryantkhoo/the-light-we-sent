@@ -34,7 +34,7 @@ For development, `npm run dev` serves editable source without offline caching on
 
 ### Make a local playtest ZIP
 
-With Python 3.9 or later, run `python3 scripts/pack.py ../First-Light.zip` after building. Choose a fresh filename. The ZIP includes the verified static files, a [short launch sheet](scripts/start-here.txt) and the synthetic save. It runs with a loopback static server. Opening `index.html` directly does not start the game.
+With Python 3.9 or later, run `python3 scripts/pack.py ../First-Light.zip` after building. Choose a fresh filename. The ZIP includes the verified static files, a [short launch sheet](scripts/start-here.txt) and the synthetic save. It runs with a loopback static server. Start the local server before opening the game. To run the browser checks directly against a trusted, extracted ZIP, [set `FIRST_LIGHT_KIT`](docs/playtest-revision.md#test-the-download).
 
 ## Science and art
 
@@ -64,7 +64,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser tests use the production build and start their own server on port 4180. To use an installed Chromium, set `CHROMIUM_PATH` to its absolute executable path. See the [verification log and screenshots](docs/verification.md) for the full matrix, offline updates, real-time reading test and additional browser checks. The [playtest sheet](docs/playtest.md) keeps the human questions separate. Never commit player exports or raw catalogues.
+The browser tests use the production build and start their own server on port 4180. To use an installed Chromium, set `CHROMIUM_PATH` to its absolute executable path. See the [latest playtest and screenshots](docs/playtest-revision.md) and the [original M9 log](docs/verification.md) for the full matrix, offline updates and real-time reading test. The [playtest sheet](docs/playtest.md) keeps the human questions separate. Never commit player exports or raw catalogues.
 
 ## What changes as you play
 
@@ -92,4 +92,4 @@ Play without interruption or open the [field guide](docs/field-guide.md) to insp
 | [Repository instructions](AGENTS.md) | How should development sessions resume? |
 | [Implementation brief](docs/build-brief.md) | What should the first build deliver? |
 
-First Light stops at M9. The [architecture](docs/architecture.md) separates the local client from the later lakehouse and Azure plans. No Azure resources are required or provisioned.
+First Light reached its first playable handoff at M9. M10 added the local lakehouse. The [M11 rehearsals](docs/backlog.md#extension--local-work-and-deployment-preparation) cover infrastructure, data jobs, release rollback and a separate save service. The live Azure demo is still pending.

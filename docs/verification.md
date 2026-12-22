@@ -1,6 +1,6 @@
 # First Light · M9 verification
 
-**Ready for a human playtest.** The [game revision](https://github.com/bryantkhoo/the-light-we-sent/commit/e97af510cf0e91b3c5eb16fa25b96cb920e30f99) is `e97af510cf0e91b3c5eb16fa25b96cb920e30f99`. The handoff adds documentation, captures, stronger browser checks and fixes to keep data and packaging consistent across line endings. The rebuilt game and archive remained byte-identical on Linux. The episode ends after one personal reply and an optional lead. The data platform and online accounts remain future work.
+**First playable handoff.** See the [later revisions and current playtest](playtest-revision.md) for changes after M9. The [game revision](https://github.com/bryantkhoo/the-light-we-sent/commit/e97af510cf0e91b3c5eb16fa25b96cb920e30f99) is `e97af510cf0e91b3c5eb16fa25b96cb920e30f99`. The handoff adds documentation, captures, stronger browser checks and fixes to keep data and packaging consistent across line endings. The rebuilt game and archive remained byte-identical on Linux. The episode ends after one personal reply and an optional lead. At M9 the client used only the bundled files and local saves.
 
 ## What ran
 

@@ -1,6 +1,6 @@
 # First Light · playtest sheet
 
-Use this with one player at a time. Aim for five exploratory sessions if volunteers are available. The [verification log](verification.md) describes the automated checks. This sheet is for questions only a person can answer.
+Use this with one player at a time. Aim for five exploratory sessions if volunteers are available. The [latest playtest log](playtest-revision.md) describes the automated checks. This sheet is for questions only a person can answer.
 
 ## Before play
 
@@ -29,6 +29,8 @@ Let the player lead. Note what they try before asking for help. If they get stuc
 Ask the player to find the drawing, show where a message was during its journey, and name one measurement they would want next. On a return visit, ask them to find a private note or replay an explanation they dismissed earlier. Do not read the note without permission.
 
 Once the reply arrives, invite the player to use **Replay the years**. Ask “How old was Amara when she wrote this? How old is she on Earth when you receive it?” Let them point to the dates before offering help. If they use **Why two dates?**, note which part clarified the delay or left them unsure.
+
+If they enabled music, ask which sounds they noticed on the crossing and which they remember at the pier. Was anything hard to hear or easy to tire of? Ask people who chose silence whether the captions gave them what they needed. If motion made anything harder to read, record the moment and whether they could pause it.
 
 Record the route, memory, choice, time at each scene, where they hesitated and whether they followed a lead without prompting. Compare their predictions with the dates shown in the game. The 30–45 minute estimate is a hypothesis. Let players finish sooner or take longer.
 

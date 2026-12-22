@@ -42,6 +42,30 @@ For GJ 876 b the drawing catches Lumen in 2260, before arrival in 2276.19. If yo
 
 New journeys use `first-light-2`. Older saves keep their original wording. The release `r001`, numeric clock and drawing date are unchanged. A revised letter cannot rewrite an old keepsake. Help, captions, keyboard access, reduced motion, the sample journey and offline storage still work without audio.
 
+## Test the download
+
+From a checkout with the [game dependencies and Chromium installed](../README.md#verify), extract a trusted playtest ZIP. Use Python 3 on macOS or Linux. The regular tests use the production build on port 4180. Set `FIRST_LIGHT_KIT` to run the local static server, update tests and sample imports against the extracted files instead.
+
+```sh
+trial=$(mktemp -d)
+python3 -m zipfile -e ../First-Light.zip "$trial"
+FIRST_LIGHT_KIT="$trial/First-Light" npm run test:browser -- e2e/start.spec.ts e2e/motion.spec.ts
+```
+
+To include an offline upgrade from M9, build the old revision in a separate directory. Port 4182 must be free. The second command group runs the full screenshot and timing checks. The reading test waits five real minutes.
+
+```sh
+previous=$(mktemp -d)
+git archive e330bad7f09f2b9816231bf751cf7dfbd6b19cd3 | tar -x -C "$previous"
+(cd "$previous" && npm ci && npm run build)
+FIRST_LIGHT_KIT="$trial/First-Light" PREVIOUS_DIST="$previous/dist" \
+  REAL_DWELL=1 CHECK_PIXELS=1 EXTRA_SIZES=1 REVIEW_DIR="$trial/review" \
+  PLAYWRIGHT_JSON_OUTPUT_NAME="$trial/results.json" \
+  npm run test:browser -- --fully-parallel --reporter=list,json
+```
+
+The [PostgreSQL transfer](../service/README.md#check-a-journey-from-browser-to-postgresql-and-back) is a separate opt-in test.
+
 ## Checks on build `6b9c5a75db119c54`
 
 - TypeScript, release checks and 34 unit tests passed. Chromium passed all 65 tests. The full run included the 18 route, memory and observation combinations, a five-minute real-time pause, sound and captions, keyboard-only play, refusal of help, offline reload, concurrent saves and upgrade from M9 (`e330bad`).

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { resolve } from 'node:path'
 import { controls, saved, toMap, depart, survey, classify } from './actions'
+import { gameDir, sampleSave } from './kit'
 
 // Optional because a normal checkout ships only the current version. The older
 // files must be an actual production build, so each worker checks its own assets.
@@ -68,14 +69,14 @@ if (previous) {
       expect(ross.reply).toBeUndefined()
 
       await hit('Settings')
-      await page.getByLabel('Import journey').setInputFiles('docs/examples/meridian.json')
+      await page.getByLabel('Import journey').setInputFiles(sampleSave)
       await hit('Import as new journey')
       await expect(main).toContainText('Earliest answer · 2292')
       const practice = await saved(page)
       expect(practice.release).toBe('practice-1')
 
       await server.close()
-      server = await serve('dist')
+      server = await serve(gameDir)
       await page.evaluate(async () => (await navigator.serviceWorker.ready).update())
       await ready('waiting')
       const caches = await installed()

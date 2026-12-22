@@ -2,9 +2,10 @@ import { expect, test } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { extname } from 'node:path'
+import { extname, join } from 'node:path'
 import { once } from 'node:events'
 import { controls, saved } from './actions'
+import { gameDir, sampleSave } from './kit'
 
 // Three local static builds. Only the HTML marker and cache identity differ.
 // The middle build deliberately fails its HTML integrity check.
@@ -14,8 +15,8 @@ test('Update · a broken install and a replacement preserve the pinned report in
 }) => {
   test.setTimeout(75_000)
   let build = 'old'
-  const offline = readFileSync('dist/offline.js', 'utf-8')
-  const index = readFileSync('dist/index.html', 'utf-8')
+  const offline = readFileSync(join(gameDir, 'offline.js'), 'utf-8')
+  const index = readFileSync(join(gameDir, 'index.html'), 'utf-8')
   const digest = (body: string) => createHash('sha256').update(body).digest('base64')
   const paths = new Set([...offline.matchAll(/"url": "([^"]+)"/g)].map((m) => m[1]))
   const types: Record<string, string> = {
@@ -46,7 +47,7 @@ test('Update · a broken install and a replacement preserve the pinned report in
         ? update
         : path === '/index.html'
           ? marked
-          : readFileSync('dist' + path),
+          : readFileSync(join(gameDir, path)),
     )
   })
   host.listen(0, '127.0.0.1')
@@ -67,7 +68,7 @@ test('Update · a broken install and a replacement preserve the pinned report in
     await page.goto(url)
     await expect(status).toHaveAttribute('data-offline', 'ready', { timeout: 18000 })
     await hit('Settings')
-    await page.getByLabel('Import journey').setInputFiles('docs/examples/meridian.json')
+    await page.getByLabel('Import journey').setInputFiles(sampleSave)
     await hit('Import as new journey')
     await expect(main).toContainText('Earliest answer · 2292')
     const before = await saved(page)

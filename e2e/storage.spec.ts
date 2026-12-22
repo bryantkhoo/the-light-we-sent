@@ -1,13 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { controls, saved, classify } from './actions'
+import { sampleSave } from './kit'
 import { verifyCampaign } from '../src/engine/backup'
 import type { Campaign } from '../src/engine/campaign'
-const file = 'docs/examples/meridian.json'
+
 async function importFile(page: Page) {
   const { hit } = controls(page)
   await hit('Settings')
-  await page.getByLabel('Import journey').setInputFiles(file)
+  await page.getByLabel('Import journey').setInputFiles(sampleSave)
   await hit('Import as new journey')
   await expect(page.getByRole('heading', { name: 'On the way home' })).toBeVisible()
 }

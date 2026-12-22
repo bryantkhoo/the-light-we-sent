@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { controls, saved } from './actions'
+import { sampleSave } from './kit'
 
 test('Sunlight, optical readings, a direct comparison and a scrubbable flight share no save effects', async ({
   page,
@@ -116,25 +117,33 @@ test('Measure two Kepler dips, compare both gases, play an orbit without spendin
 
 test('The full replay can finish, restart and stop with reduced motion', async ({ page }) => {
   const { hit, main, button } = controls(page)
-  await page.clock.install()
+  const initialTime = Date.UTC(2026, 0, 1)
+  await page.clock.install({ time: initialTime })
   await page.goto('/')
   await hit('Settings')
-  await page.getByLabel('Import journey').setInputFiles('docs/examples/meridian.json')
+  await page.getByLabel('Import journey').setInputFiles(sampleSave)
   await hit('Import as new journey')
   await hit('Advance to reply')
   await hit('Close letter')
   await hit('Replay the years')
   const before = await saved(page)
+  const marker = main.getByRole('slider', { name: 'Replay year' })
+  // A year of replay can take under half a second. Check the first frame
+  // before wall time or the browser's rendering speed can move the slider.
+  await page.clock.pauseAt(initialTime + 180_000)
   await hit('Play replay')
   await expect(button('Pause replay')).toBeVisible()
   await page.clock.fastForward(35000)
   await expect(button('Restart replay')).toBeVisible()
   await expect(main).toContainText('Amara on Earth · age 50')
   await hit('Restart replay')
+  await expect(button('Pause replay')).toBeVisible()
+  await expect(marker).toHaveValue('0')
   await expect(main).toContainText('Amara on Earth · age 6')
+  await page.clock.fastForward(1000)
+  await expect(marker).not.toHaveValue('0')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(button('Pause replay')).toHaveCount(0)
-  const marker = main.getByRole('slider', { name: 'Replay year' })
   const stopped = await marker.inputValue()
   await page.clock.fastForward(35000)
   expect(await marker.inputValue()).toBe(stopped)

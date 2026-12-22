@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { planets } from '../src/data/catalogue'
 import { materials } from '../src/engine/worlds'
 import { controls, depart, toMap, saved, survey, classify } from './actions'
+import { sampleSave } from './kit'
 
 const review = process.env.REVIEW_DIR
 test.use({ reducedMotion: 'reduce', viewport: { width: 1280, height: 720 } })
@@ -118,7 +119,7 @@ test('Atlas · the terrain changes to evidence at the same scale and camera', as
   const { hit, modal } = controls(page)
   await page.goto('/')
   await hit('Settings')
-  await page.getByLabel('Import journey').setInputFiles('docs/examples/meridian.json')
+  await page.getByLabel('Import journey').setInputFiles(sampleSave)
   await hit('Import as new journey')
   await hit('Atlas')
   await hit(/View layers/)

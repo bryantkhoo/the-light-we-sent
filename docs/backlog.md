@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**M0–M10 and local M11 preparation complete.** [Play First Light locally](../README.md#run-locally) or read the [verified handoff](verification.md). The [human playtest](playtest.md) is still open. The live Azure demo is deferred until deployment is requested. See the [acceptance plan](first-light.md) and [build brief](build-brief.md).
+**M0–M10 and local M11 preparation complete.** [Play First Light locally](../README.md#run-locally) or read the [latest playtest](playtest-revision.md). The [human playtest](playtest.md) is still open. The live Azure demo is deferred until deployment is requested. See the [acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -56,3 +56,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M10 backup | [Private archive and restore](lakehouse-run.md#verified-portable-lake) covered all 32 Delta versions, both SQL databases and the local release. Three damaged-input trials stopped the export. The checked copy repacked byte for byte. | Regenerate the MLflow store after moving machines. | Playtest review |
 | Letter replay | [The years between us](playtest-revision.md#the-years-between-us). Build `3fbda40f7f23aad9` passed 37 unit checks. The date control tracked the ship within one pixel across 14 widths. After correcting a phone label, a six-width test confirmed the image, label and dates stay separate. | Run final acceptance from the packaged files. | Verify the local handoff |
 | M11c browser exchange | [Browser to PostgreSQL and back](../service/README.md#check-a-journey-from-browser-to-postgresql-and-back) passed on build `3fbda40f7f23aad9`. Two readings, the reconstruction and the letter survived. Repeating the import and advance requests kept one campaign. The original note stayed in the original browser slot. | This is an optional local file transfer test. Live sign-in and sync are outside the rehearsal. | Packaged playtest |
+| Playtest ZIP | Six Chromium checks passed without a local build directory or checkout copy of the sample save. [Run directly from the extracted ZIP](playtest-revision.md#test-the-download). The replay test now checks a fixed first frame before advancing the clock in Chromium, Firefox and WebKit. | Complete the five-size screenshot run. | Packaged results |
