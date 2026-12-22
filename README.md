@@ -6,6 +6,16 @@ You are Lumen, an intelligence sent into interstellar space carrying Earth's bio
 
 **Pre-production · Desktop-first fullscreen browser game.** This repository currently contains design documents. There is no playable build or cloud deployment yet.
 
+[![Concept art of a signal crossing space, a child's whale drawing and the reply from the shore](docs/visuals/02-signals.png)](docs/visuals/README.md)
+
+## What changes as you play
+
+- **Messages cross space at light speed.** Follow the expanding signal until it reaches Lumen. Sending an answer and hearing back are separate events.
+- **Evidence brings the world into focus.** Trace each new detail back to an observation. Sometimes a second look makes the picture less certain.
+- **Earth carries on.** A child grows up and a familiar pier changes while Lumen is away. A recording preserves the world as it was when someone pressed Record.
+
+Play without interruption or open the [field guide](docs/field-guide.md) to inspect a reading, replay a short demonstration or keep a note.
+
 ## Design documents
 
 | Read | Question |
@@ -17,6 +27,10 @@ You are Lumen, an intelligence sent into interstellar space carrying Earth's bio
 | [Scientific data](docs/science.md) | Which claims can the evidence support? |
 | [Local and Azure architecture](docs/architecture.md) | How do we publish a playable universe? |
 | [First Light prototype](docs/first-light.md) | What should we test first? |
+| [Visual reference library](docs/visuals/README.md) | How should the twelve studies inform gameplay? |
+| [Field guide](docs/field-guide.md) | How do players learn at their own pace? |
+| [Development backlog](docs/backlog.md) | What comes next and how is progress verified? |
+| [Repository instructions](AGENTS.md) | How should development sessions resume? |
 | [Implementation brief](docs/build-brief.md) | What should the first build deliver? |
 
 The [product brief](docs/product.md) records the agreed direction. Detailed mechanics, scenes and technical choices are working proposals unless marked agreed.

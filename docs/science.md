@@ -108,3 +108,17 @@ Assume instantaneous replies and a stationary receiver after arrival. Use birthd
 ### Release checks
 
 Test missing time references, all-masked curves, zero median flux, unresolved host aliases, large integer IDs and absent error bounds. Reject invalid assets with an actionable record ID. Compare exported values and provenance with their source rows. Validate each route and each allowed letter attachment before publication.
+
+## Signal geometry
+
+A signal leaves the sender's position at the instant of transmission. In the simplified Earth frame, at year t its radius in light-years equals t minus the emission year. Before emission there is no wave. At emission the radius is zero. Freeze the origin even when Lumen moves on.
+
+For a recipient moving in three dimensions, find the earliest time when the distance from the frozen origin to the recipient equals the radius. Check each segment in order. With speed below light speed, distance minus radius decreases, so bisection on a bracketed crossing is sufficient. Treat a shared endpoint as one event. Compare full-precision positions before rounding the date. Future route changes can revise unreceived estimates only.
+
+The visible ring is a slice through a sphere. Use a plane containing the signal origin and the relevant route segment, or mark a schematic map as such. A crossing on a projected sky chart alone cannot deliver a letter. Distinguish predicted receipt from an acknowledgement travelling back. After arrival, a replay may reveal the original emission date. A replay never re-enqueues a signal.
+
+**Check the return path.** A letter emitted at 12 light-years in 2260 reaches Earth in 2272 even if the vessel leaves immediately. The response may then need a new moving-target calculation. Include this explanation in the [field guide](field-guide.md) under Go deeper.
+
+## Evidence and visual detail
+
+Store article or observation IDs separately from illustration seeds. A displayed layer lists the exact target, input evidence IDs, status, observation time and unavailable properties. A new observation can supersede a previous interpretation without invalidating the old record. A player's notes cannot promote a simulated claim into a reported measurement. Every visual reconstruction remains speculative, even at full resolution.

@@ -1,0 +1,32 @@
+# Development backlog · The Light We Sent
+
+**Status: pre-production.** No implementation milestone is complete. The next task is M0. The first persistent run covers M0–M9. The [build brief](build-brief.md) defines the deliverable and the [acceptance plan](first-light.md) defines the tests. Check off a milestone only after its exit condition is verified.
+
+## First playable encounter
+
+- [ ] **M0 · Reproducible local project** — Start here. Inspect the repository, set up the client, lock dependencies and document install, dev, test, typecheck and build commands. Add a small local fixture and offline asset policy. **Exit** A clean checkout builds and renders locally without cloud credentials.
+- [ ] **M1 · Time, evidence and Earth** — Requires M0. Implement the 12-light-year timeline, signal intersections, versioned evidence and pier event as deterministic functions. **Exit** Tests cover 2260 contact, 2272/2280 Earth receipt, 2284/2292 replies, the 2288 bulletin, moving receivers and a single shared endpoint.
+- [ ] **M2 · One complete decision** — Requires M1. Connect the Middle trace, whale drawing, sound choice, follow-up preview, signal replay and two pier variants on one route. Include a first-use offer, manual replay and a save on send. **Exit** Both branches reach a personal reply, survive reload and pass the [reference walkthrough](first-light.md#reference-walkthrough). Record the first visual comparison and continue.
+
+## Complete First Light
+
+- [ ] **M3 · Visual foundation and opening** — Requires M2. Build the title, Lumen sprite, Earth and Venus transition from [board 01](visuals/README.md). Add keyboard focus, text layers and reduced motion. **Exit** A new player can reach the map through the two reference observations.
+- [ ] **M4 · Data and navigation** — Requires M3. Package a small attributed release for three real destinations. Validate units, stable IDs, licensing and manifest compatibility. Implement route previews, travel, signal history and actual interception dates. **Exit** Three distinct selections produce correct dates. No network is needed during play.
+- [ ] **M5 · Investigation and Atlas** — Requires M4. Implement manual folding, the gapped example, all three spectral exercises and reversible model layers. **Exit** Mistaken periods get useful feedback. The Middle contradiction, labelled reconstruction and unresolved finding are playable. Pass S3.
+- [ ] **M6 · Correspondence and Earth** — Requires M5. Complete the three memory choices, all attachments, reply variants, letter history, dated Earth bulletin and optional leads. **Exit** Pass S1–S5 and all 18 route, window and memory combinations with exactly one personal response per send.
+- [ ] **M7 · Guide and personal notes** — Requires M6. Complete all [concept entries](field-guide.md), first-use preferences, sample-linked help, search, pins and annotations. **Exit** Pass L1–L5, including a full playthrough with help skipped.
+- [ ] **M8 · Persistence and recovery** — Requires M7. Verify atomic writes, export/import, pinned releases, missing assets, incompatible versions and duplicate actions. **Exit** Old saves retain dates, notes and evidence. Publish a synthetic sample save without personal data.
+- [ ] **M9 · Playable handoff** — Requires M8. Review sprites, audio, pacing, focus, contrast and both desktop sizes against the boards. Exercise the mobile feasibility checks. Run the full suite, document launch instructions, screenshots, credits, actual evidence and limitations. **Exit** First Light can be completed locally. Identify any unperformed human tests. Stop here for playtesting.
+
+## Later milestones outside this run
+
+- [ ] **M10 · Local lakehouse** — After M9. Rebuild the curated game release with PySpark and Delta. Verify idempotent snapshots, corrections, quality checks and reproducibility. Add a measured MLflow baseline where appropriate.
+- [ ] **M11 · Azure demo** — After M10 and explicit deployment direction. Validate Terraform and Databricks bundles, identity, Lakeflow publication, rollback and cost monitoring. Test Lakebase save conflicts separately. Follow [the platform plan](architecture.md#delivery-and-verification).
+
+## Session handoff
+
+Keep the next task current. Append one row per meaningful checkpoint. If interrupted, record the exact failing check and how to resume. Avoid personal data and secrets.
+
+| Checkpoint | Evidence or command results | Remaining work | Resume at |
+| --- | --- | --- | --- |
+| Pre-production | Design documents and reference boards only | Implementation and playtesting | M0 |

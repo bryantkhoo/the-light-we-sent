@@ -96,3 +96,12 @@ Keep native text entry and browser shortcuts intact. Do not bind single letters 
 - On a 1280 × 720 desktop check chart labels, attachment inspection and full keyboard play. At 200% zoom, stack plots and let the reading area scroll.
 - At 390 × 844 try one view at a time. Start with mail and the evidence table. Use 44 CSS pixel touch targets, a visible dismissal control and no hover dependency. Record which puzzles need a different layout before promising mobile support.
 - Compare a layered sprite sunrise with a pixel-rendered 3D version using identical framing. Judge shimmer, legibility, frame pacing and ease of authoring a second planet. Keep the first prototype independent of that decision.
+
+## Signature interactions
+
+Use the [twelve visual studies](visuals/README.md) to compare composition. Implement these interactions in the actual interface.
+
+- **Map and signal history.** A mint route, amber expanding ring and single contact marker share a scale. A dashed path indicates a forecast. Step controls and a dated event list communicate the same information without motion. Keep future Earth events private.
+- **Atlas comparison.** Toggle evidence and reconstruction in the same frame. Show the observed region, an explicitly missing region and a source link. Let the player step back to the last model after a contradiction. Retain the label on every illustrated attachment.
+- **Earth memories.** Use the same headland and horizon in the two pier variants. Change the rail, sound and caption according to the recording date. Place recording and receipt dates on separate lines.
+- **Teaching.** Keep a quiet Guide text action on every screen, including Title and Coda. Provide a local “Explain this” control. Give the one-time “Show me” invitation the same visual weight as “Try it myself”. Do not dim the world until the player opens help. On narrow layouts replace the instrument with the guide temporarily and restore the exact sample on return. Follow the [guide specification](field-guide.md).

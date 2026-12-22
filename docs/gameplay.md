@@ -16,7 +16,7 @@ The player opens Amara's drawing while looking at three stars. One has a strikin
 
 ## Two proposed instruments
 
-**Transit photometer.** Drag the trial period or use arrow keys to fold a brightness series. Mark the recurring dip. Show how a half-period can mix flat intervals and dips. Reveal a hint after a mismatch. Accept a candidate period within the fixture's tolerance and let the player flag ambiguity. A recurring dip alone cannot confirm a planet.
+**Transit photometer.** Drag the trial period or use arrow keys to fold a brightness series. Mark the recurring dip. Show how a half-period can mix flat intervals and dips. Offer a hint on request after a mismatch. Accept a candidate period within the fixture's tolerance and let the player flag ambiguity. A recurring dip alone cannot confirm a planet.
 
 **Spectrometer.** Overlay reference bands on a noisy spectrum. Highlight matched and missing features. Spend an observation window to improve signal quality or record an inconclusive result. Water vapour alone cannot establish a surface ocean. A fictional close-up image must carry a reconstruction label.
 
@@ -48,7 +48,7 @@ The following is a playable design proposal for [First Light](first-light.md). U
 2. **Compare.** At Venus, compare two labelled atmospheric reference spectra. Toggle a reference line and select the region where the two differ. This unlocks the spectrometer. The map opens after the comparison.
 3. **Choose.** Compare three systems. Show one research question, available observations and elapsed years for each. Let the player pin two stars and toggle between them before committing.
 4. **Interpret.** At the destination, open Amara's letter, save the drawing and pick what to remember. Complete the archive calibration, then investigate the selected world. Keep the calibration star's name visible.
-5. **Answer.** Spend the window or send now. Attach one finding, choose a personal line and confirm the delivery year. Advancing to the next incoming letter closes the episode.
+5. **Answer.** Spend the window or send now. Attach one finding, choose a personal line and confirm the delivery year. Advancing to Amara’s response processes any intervening bulletin first.
 
 ### State transitions
 
@@ -71,12 +71,12 @@ Opening the Atlas, editing an unsent draft, reading help or cancelling a preview
 
 ### Photometer exercise
 
-Use the [calibration fixture](science.md#instrument-fixtures) for the tutorial. The player chooses two dips to propose a separation. A dial folds all samples into one cycle. Its range is 1–10 days with 0.1-day steps and a separate fine step of 0.01 day. Mark which cycles the samples came from. Keep gaps visible.
+Use the [calibration fixture](science.md#instrument-fixtures) for the first puzzle. Its walkthrough is optional. The player chooses two dips to propose a separation. A dial folds all samples into one cycle. Its range is 1–10 days with 0.1-day steps and a separate fine step of 0.01 day. Mark which cycles the samples came from. Keep gaps visible.
 
 - At half the true period the dips overlap, but normal samples also occur at that phase. Highlight one contradictory sample when the player requests a hint.
 - At twice the period the folded view shows two dips. Let the player halve the trial period in one action.
-- Accept the fixture's candidate period with three aligned events and no contradictory midpoint samples. A deliberately gapped variant also accepts a marked gap and a request for another cycle. Random guesses produce a specific observation to examine.
-- Give the first hint on request and an annotated worked example on the next request. No hint costs time. After one completed exercise allow assisted alignment, leaving interpretation to the player.
+- Accept the fixture's candidate period with three aligned events and no contradictory midpoint samples. A deliberately gapped variant also accepts a marked gap and a request for another cycle. For a mismatch, mark the conflicting sample and let the player request an explanation.
+- Offer hints and an annotated example through the guide only on request. No hint costs time. After one completed exercise allow assisted alignment, leaving interpretation to the player.
 
 ### Spectrometer exercise
 
@@ -99,3 +99,21 @@ The window represents waiting for a suitable geometry and collecting repeated sa
 For each chapter, filter by available evidence before ranking. Break ties with a stable hash of seed, chapter ID and target ID. Save the offered IDs in order. Opening the map repeatedly cannot reroll a mission. If a target is ineligible, use a reviewed substitute or an explicitly named archive exercise. Block release if the three First Light routes cannot be assembled.
 
 The first playthrough rewards a new ability, a personal keepsake and a finding the player can explain. The second should offer a different scientific puzzle and a different piece of family history. Test whether players reopen the drawing or investigate the new lead without a reward prompt.
+
+## How the three mechanics meet in one decision
+
+**Follow a message.** From the map or the inbox, choose a received signal and step through emission, travel and arrival. On the route map compare a prospective outgoing reply with one sent after the extra window. The preview is reversible. Its dates, the inbox and the actual journey share the [signal calculation](science.md#signal-geometry). Before reception, show no message content or sender identity.
+
+**Build a view of the world.** Keep a layer history per destination. Each layer names its evidence and what remains uncertain.
+
+| Player action | Visible result | Limit |
+| --- | --- | --- |
+| Select a catalogue target | Point of light with distance and host | No visible terrain |
+| Inspect its own catalogue record | Dotted orbit if supported, otherwise a position marker and an unknown field | A practice curve never populates a different target |
+| Examine the simulated atmosphere | Stippled model, marks at sampled regions and gaps elsewhere | A shared feature stays ambiguous |
+| Record a finding, even an inconclusive one | Optional imagined landscape beside the trace | Keep Reconstruction on screen and preserve the unresolved questions |
+| Reobserve | Compare versions. Dim the Middle route's weak feature and keep its earlier trace selectable. | Extra time can reduce confidence. Never erase a prior observation. |
+
+**Hear Earth change.** An independent dated event alters the old pier in Amara's town. The player's choice changes which pier she knows at recording. The event has its own incoming bulletin, separate from her personal letter. Keep it in the chronological log when a fast-forward crosses it. The [story example](narrative.md#the-pier) defines what is safe to reveal.
+
+At any point the player can open [Guide or Notes](field-guide.md). Help is a separate view over paused state. Completing an explanation awards no advantage. Only observations change the Atlas evidence. A guide demonstration never consumes a live attempt or observation.

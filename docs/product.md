@@ -59,3 +59,15 @@ Start with five exploratory sessions if volunteers are available. Observe withou
 ## Document ownership
 
 This brief records product direction. [Gameplay](gameplay.md) owns transitions, [science](science.md) owns timing and measurement rules, [narrative](narrative.md) owns dialogue, and [art direction](art-direction.md) owns presentation. Update matching [acceptance checks](first-light.md) when changing a rule. The [build brief](build-brief.md) identifies the next implementation boundary.
+
+## Three signature mechanics · agreed
+
+| Requirement | Player experience | First Light proof |
+| --- | --- | --- |
+| P8 · Light-cone correspondence | Follow a message from its place of emission until its expanding wave reaches the recipient. | Replay the interception of the whale drawing and preview the return journey of a report. |
+| P9 · A universe that comes into focus | See the model change with the evidence. Compare earlier readings and the imagined landscape. | Reveal distinct layers for the destination and revise one when the next sample contradicts it. |
+| P10 · Earth carries on | People and places change on their own schedules. What Lumen learns travels at light speed. | The same coastal event happens on both routes through the eight-year choice. Its order relative to Amara's recording changes. |
+
+**P11 · Learn at your own pace.** The [field guide](field-guide.md) provides optional first encounters, manual explanations and persistent player notes. All routes work with every tutorial skipped. The action itself, scientific status and cost of a commitment are always visible.
+
+Ask playtesters to show where the letter was while they travelled, what is still unknown about the illustrated world and what changed back home. Ask a returning player to recover an explanation without restarting. Use their answer to improve the interaction before adding more text.

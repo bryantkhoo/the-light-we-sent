@@ -226,3 +226,17 @@ Keep Azure credentials out of the repository. Use workload identity federation f
 | 5 · Scale experiments | MLflow, Spark, SQL and cost reporting | Reproduce a held-out evaluation, compare local and distributed runs, and report measured cost per release. |
 
 Open engineering choices include the renderer, Azure region, public hosting configuration and service sizing. Resolve them through the [product tests](product.md) and a measured demo workload.
+
+## Runtime state for the signature mechanics
+
+| Data | Stable key | Restore behaviour |
+| --- | --- | --- |
+| Signal | campaign, message ID | Keep origin, emission, route version and receipt. Derive the ring from time. Replays are read-only. |
+| Observation layer | campaign, target, revision | Keep evidence IDs, status, missing regions, model seed and preceding revision. Select the correct historical layer on reload. |
+| Earth event | story version, event ID | Keep the authored local occurrence, its outbound message and separately recorded receipt. Advance the Earth timeline even without player mail. |
+| Learning preferences | local profile, concept ID | Store offered topics, opt-out and accessibility preferences independently of campaign reset. |
+| Personal notebook | campaign, note ID | Store annotations and pins locally with evidence links. Keep original evidence immutable. Exclude notes from analytics. |
+
+Bundle the offline guide and concept IDs with a compatible story release. Persist event processing, cursor and queued mail atomically. At equal timestamps apply dated changes on Earth before selecting the reply variant, then order independent events by stable ID. Store an authored response at Earth receipt. Expose its contents only on arrival at Lumen. Preview and guide code operate on a copy of the state and cannot write receipt records.
+
+A save export includes personal notes only with a clear disclosure. Keep user preferences separate from imported saves. The offline game derives a view of known information for UI, guide, searches and accessibility text. Do not expose undiscovered story through those views.

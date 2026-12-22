@@ -56,7 +56,7 @@ Repeat from a separate save and send immediately. Expect Earth receipt in 2272 a
 
 Run all 18 combinations of Near, Middle and Far exercises, send now or observe again, and promise, sound or drawing. Use computed dates for each actual route. Check the following invariants for every combination.
 
-- One receipt, one response, one remembered attachment and no duplicate Atlas entry after reload.
+- One outgoing report receipt, one personal response, one remembered attachment and no duplicate Atlas entry after reload.
 - The second trace appears only after spending the observation window. Waiting advances both delivery and return by eight years while Lumen is stationary.
 - Uncertainty is always an available conclusion. No response calls an ocean confirmed.
 - A pause or cancelled preview leaves committed dates, evidence and the window untouched.
@@ -69,3 +69,20 @@ Test an incomplete release, a missing source link, an invalid save version, a re
 ### Evidence to keep
 
 Record the build revision, release, seed, route, chosen memory, expected and actual dates, test command and result. Capture a screenshot of the first view, an instrument, the time comparison and the reply. Distinguish automated checks, observed browser behaviour and human playtest feedback.
+
+## Signature and learning acceptance tests
+
+| ID | Exercise | Required observation |
+| --- | --- | --- |
+| S1 | Replay the 2248 drawing at emission, halfway and contact | Radius 0, 6 and 12 light-years in 2248, 2254 and 2260. One receipt even after skipping and reopening. |
+| S2 | Preview a 2260 report and move the probe after sending | Earth arrival stays 2272. No incoming content appears until it reaches the probe. |
+| S3 | Inspect a destination, complete an unrelated calibration, then record the Middle follow-up | No transferred period. The weak feature fades. Both traces remain available and the landscape remains labelled. |
+| S4 | Play both eight-year choices from the same 12-light-year save | Pier changes in 2276 regardless. The early reply arrives before the 2288 bulletin. The later reply arrives after it. Replay preserves original captions and artwork. |
+| S5 | Ignore the personal letter while advancing a test clock | The pier change and bulletin still occur. No duplicate after reload or reference in the guide before receipt. |
+| L1 | Complete the episode with all demonstrations declined | No explanation blocks progress. Commit dates, sources and uncertainty remain visible. |
+| L2 | Dismiss one offer, reload, revisit the same tool on another target and start another campaign | No repeated invitation. Guide remains available. Manual reset enables first-use offers again. |
+| L3 | Use Explain this on the eight-year preview, replay a lesson and close it | Same selection, focus, unsent draft, time, available window and evidence as before. |
+| L4 | Search “dip” offline, pin an entry, add a note and reload | Reopen from Notes, edit and remove the annotation without changing the source or another campaign. |
+| L5 | Test keyboard navigation, 200% zoom, captions and reduced motion | Read the samples and dates, finish a walkthrough, exit and resume with the keyboard alone. |
+
+Ask a first-time player what they think a dip means, then invite them to find out more. Ask a returning player to locate a note without triggering a walkthrough. Record observed comprehension separately from automated results.

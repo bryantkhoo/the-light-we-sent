@@ -152,3 +152,20 @@ Let the player close the letter before Lumen reflects. For sound, use “I liste
 | VI | A new generation asks what Lumen would do with another century. | Explain a settlement, habitat or continued survey plan using the player's Atlas. End on the chosen memory. |
 
 These later scenes are outlines. First Light ends after the reply and optional lead.
+
+## The pier
+
+Proposed First Light story detail for the independent Earth timeline. The pier is a place Amara knows, even in a campaign where Lumen never asks for a recording.
+
+| Earth year | What happens on Earth | What Lumen may know |
+| --- | --- | --- |
+| 2248 | Amara draws a whale near the old pier. | Only the received letter can introduce her drawing. |
+| 2272 | In the immediate 12-light-year branch she records her reply beside the old iron rail. | The reply reaches the vessel in 2284. |
+| 2276 | The harbour replaces the worn rail with timber. The local observatory broadcasts a harbour update in every branch. | On this route the bulletin arrives in 2288. No earlier map or guide can disclose it. |
+| 2280 | In the delayed branch she records beside the new timber. | Her reply arrives in 2292, after the bulletin. |
+
+Select the correct local detail at recording time. For a sound reply before the change, add “That little ringing sound is the rail. I hit it with my sleeve.” After the change, use “They replaced the iron. I miss the little bell sound it made.” Caption each sound. For the promise and drawing variants, place a short dated location note beside the attachment. The attachment still follows the memory choice.
+
+The short ending in 2284 leaves a later bulletin pending. Let the player choose to continue to the next transmission in the Atlas. Never force a second ending. The later branch stores the bulletin before the personal response even if the player skips the crossing. Keep both independently readable.
+
+For other distances, compare the actual reply year to 2276. Both choices may reach the same version of the pier. Do not move the event to manufacture a difference. A later family handover, new observatories and changes to language can use this same pattern in the full campaign.
