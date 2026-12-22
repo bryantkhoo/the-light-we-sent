@@ -61,6 +61,33 @@ dialog[aria-label='Local storage'] {
   text-align: center;
   padding: 0.3em;
 }
+.audio-mix {
+  width: min(100%, 32rem);
+}
+.audio-mix label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: min(45%, 10rem) 1fr 4ch;
+  gap: 0.9em;
+  padding-inline: 10px;
+  font-size: 0.91rem;
+}
+.audio-mix input {
+  margin: 0;
+  width: 100%;
+  min-width: 40px;
+  height: 44px;
+}
+.audio-mix small,
+.audio-mix label > span:last-child {
+  color: var(--dim);
+  text-align: right;
+}
+@media (max-width: 500px) {
+  .audio-label {
+    display: none;
+  }
+}
 .settings-list {
   gap: 0.6em;
 }

@@ -105,3 +105,41 @@ test('Harbour · caption-only fallback without Web Audio', async ({ page }) => {
   await hit('Settings')
   await expect(modal).toContainText('Audio unavailable')
 })
+
+test('Opt-in score, independent levels, rest bars and saved mix', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.addInitScript(() => {
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (when) {
+      document.body.dataset.notes = String(Number(document.body.dataset.notes ?? 0) + 1)
+      start.call(this, when)
+    }
+  })
+  const { hit, modal, key } = controls(page)
+  await page.goto('/?practice')
+  const notes = async () => Number(await page.locator('body').getAttribute('data-notes'))
+  expect(await notes()).toBe(0)
+  await hit('Enable sound')
+  await expect.poll(notes).toBeGreaterThan(0)
+  await hit('Settings')
+  await expect(modal).toContainText('Blue edge')
+  await modal.getByRole('slider', { name: 'Music' }).press('Home')
+  await modal.getByRole('slider', { name: 'Effects & waves' }).press('End')
+  await key('Escape')
+  await hit('Begin')
+  await hit('Open letter')
+  await hit(/What does/)
+  // The third and fifth measures surround a complete bar of rest.
+  await page.waitForTimeout(8600)
+  const previous = await notes()
+  await expect.poll(notes, { timeout: 4500 }).toBeGreaterThan(previous)
+  await hit('Mute')
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Enable sound' })).toBeVisible()
+  await hit('Settings')
+  await expect(modal.getByRole('slider', { name: 'Music' })).toHaveValue('0')
+  await expect(modal.getByRole('slider', { name: 'Effects & waves' })).toHaveValue('100')
+  expect(await notes()).toBe(0)
+  expect(errors).toEqual([])
+})

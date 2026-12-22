@@ -13,7 +13,8 @@ import { Sky } from './art/Sky'
 import { Covered } from './ui/Covered'
 import { Picture } from './art/Picture'
 import { Title } from './art/Title'
-import { chime, enableSound } from './art/score'
+import { chime, enableSound, mixLevel, setCue, silenceHidden, type Channel } from './art/score'
+import { cues, cueFor } from './art/music'
 import { date } from './engine/clock'
 import type { Campaign } from './engine/campaign'
 import { Offline, useOffline } from './ui/Offline'
@@ -108,6 +109,10 @@ function localTopic(stage?: Campaign['stage']): Topic {
   }
 }
 
+function readLevel(channel: Channel, fallback: number) {
+  const saved = Number(preference(channel, String(fallback)))
+  return Number.isInteger(saved) && saved >= 0 && saved <= 100 ? saved : fallback
+}
 function Game() {
   const session = useSession()
   const offline = useOffline()
@@ -118,6 +123,24 @@ function Game() {
   }
   const [overlay, setOverlay] = useState<Overlay>()
   const [sound, setSound] = useState(false)
+  const [mix, setMix] = useState(() => ({
+    music: readLevel('music', 75),
+    effects: readLevel('effects', 85),
+  }))
+  const [hidden, setHidden] = useState(document.hidden)
+  useEffect(() => {
+    mixLevel('music', mix.music)
+    mixLevel('effects', mix.effects)
+  }, [mix])
+  useEffect(() => {
+    function visibility() {
+      silenceHidden(document.hidden)
+      setHidden(document.hidden)
+    }
+    visibility()
+    document.addEventListener('visibilitychange', visibility)
+    return () => document.removeEventListener('visibilitychange', visibility)
+  }, [])
   const [noAudio, setNoAudio] = useState(typeof AudioContext !== 'function')
   const [shortcuts, setShortcuts] = useState(() => preference('keys') !== 'off')
   const [stillChoice, setStill] = useState(() => preference('still') === 'yes')
@@ -183,7 +206,13 @@ function Game() {
     const visible = box && box.bottom <= viewport.bottom && box.top >= viewport.top
     if (!stage) next?.focus()
     else (visible && next ? next : main).focus({ preventScroll: true })
-    if (['letter', 'coda', 'spectrum', 'atlas'].includes(stage ?? '')) chime()
+    setCue(cueFor(stage))
+    if (stage === 'unlock') chime([66, 69, 74])
+    if (stage === 'arrival') chime([81, 78])
+    if (stage === 'letter') chime([74, 81])
+    if (stage === 'discovery') chime([62, 69, 76])
+    if (stage === 'transit') chime([69, 74, 76, 81])
+    if (stage === 'coda') chime([81, 76, 74, 69])
   }, [stage, run?.id, loading])
   useLayoutEffect(() => {
     function keys(e: KeyboardEvent) {
@@ -257,7 +286,7 @@ function Game() {
       case 'map':
         return <MapView {...play} sources={sources} />
       case 'cruise':
-        return <Cruise {...play} still={still} paused={!!overlay || !!guide || !!error} />
+        return <Cruise {...play} still={still} paused={hidden || !!overlay || !!guide || !!error} />
       case 'orbit':
         return <Survey {...play} />
       case 'arrival':
@@ -336,6 +365,7 @@ function Game() {
                 onClick={audio}
               >
                 <Icon name={sound ? 'audio' : 'muted'} />
+                {!run && <span className="audio-label">{sound ? 'Sound on' : 'Sound off'}</span>}
               </button>
             )}
             <button aria-label="Settings" title="Settings" onClick={settings}>
@@ -355,7 +385,7 @@ function Game() {
         </header>
         <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
           <div key={run ? run.id + '-' + stage : 'title'} className="scene">
-            <Covered.Provider value={!!overlay || !!guide || !!error}>
+            <Covered.Provider value={hidden || !!overlay || !!guide || !!error}>
               {showScreen()}
             </Covered.Provider>
           </div>
@@ -386,9 +416,32 @@ function Game() {
                 {noAudio ? (
                   <small>Audio unavailable · captions on</small>
                 ) : (
-                  <button aria-pressed={sound} onClick={audio}>
-                    Sound · {sound ? 'On' : 'Off'}
-                  </button>
+                  <div className="audio-mix">
+                    <div className="row spread">
+                      <button aria-pressed={sound} onClick={audio}>
+                        Sound · {sound ? 'On' : 'Off'}
+                      </button>
+                      {sound && mix.music > 0 && <small>♫ {cues[cueFor(stage)].name}</small>}
+                    </div>
+                    {(['music', 'effects'] as const).map((key) => (
+                      <label key={key}>
+                        <span>{key === 'music' ? 'Music' : 'Effects & waves'}</span>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value={mix[key]}
+                          aria-valuetext={mix[key] + '%'}
+                          onChange={(e) => {
+                            const value = e.target.valueAsNumber
+                            remember(key, String(value))
+                            setMix((previous) => ({ ...previous, [key]: value }))
+                          }}
+                        />
+                        <span aria-hidden="true">{mix[key]}%</span>
+                      </label>
+                    ))}
+                  </div>
                 )}
                 <button
                   aria-pressed={shortcuts}
@@ -426,7 +479,7 @@ function Game() {
             {p && overlay.id === 'sources' && <Sources planet={p} />}
             {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
             {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
-              <Covered.Provider value={!!guide || !!error}>
+              <Covered.Provider value={hidden || !!guide || !!error}>
                 <Inbox
                   act={act}
                   audio={noAudio ? undefined : audio}

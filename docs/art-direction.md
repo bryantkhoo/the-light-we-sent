@@ -113,3 +113,11 @@ Use the [twelve visual studies](visuals/README.md) to compare composition. Imple
 - **Atlas comparison.** Toggle evidence and reconstruction in the same frame. Show the observed region, an explicitly missing region and a source link. Let the player step back to the last model after a contradiction. Retain the label on every illustrated attachment.
 - **Earth memories.** Use the same headland and horizon in the two pier variants. Change the rail, sound and caption according to the recording date. Place recording and receipt dates on separate lines.
 - **Teaching.** Keep a quiet Guide text action on every screen, including Title and Coda. Provide a local “Explain this” control. Give the one-time “Show me” invitation the same visual weight as “Try it myself”. Do not dim the world until the player opens help. On narrow layouts replace the instrument with the guide temporarily and restore the exact sample on return. Follow the [guide specification](field-guide.md).
+
+## Sound
+
+The score follows the scene. The four-note figure at sunrise returns on the pier at a slower tempo. Flight uses a repeating plucked pulse. The observatory leaves whole bars empty so a player can hear a reading lock in. The two letter scenes share a piano theme. A separate movement holds the decision about eight years. The three arrangements of each 16-bar phrase use different rests and upper parts.
+
+Enable sound on the title or in Settings. The music and effects levels persist on this device. Sound starts only on request. The 13-second pier attachment lowers the music while playing. The changing rail, waveform and captions carry the same detail without audio. Hiding the tab silences the mix. No external samples or network access are needed.
+
+Run `npm run listen` with a Playwright Chromium installation or set `CHROMIUM_PATH` to a local executable. Add `-- /tmp/first-light-music` to keep six stereo WAVs. The test renders one pass of each movement at 44.1 kHz in an OfflineAudioContext. It checks for silence, clipping, abrupt jumps and loss of stereo separation. It cannot judge a listener's comfort or the balance on a particular device.

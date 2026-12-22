@@ -1,94 +1,266 @@
-// A slow, generative score. Start only from an explicit gesture.
+import { cues, measure, type Cue, type Note, type Voice } from './music'
+
+// A small polyphonic instrument, shared by the game and the offline listening test.
+// Partials fade at different rates. A hammer adds a short, bright attack to the keys.
+const spectra: Record<Voice, number[]> = {
+  bow: [1, 0.39, 0.16, 0.07, 0.04, 0.015],
+  felt: [1, 0.32, 0.078, 0.03],
+  glass: [1, 0.06, 0.018, 0.026, 0.012],
+  pluck: [1, 0.49, 0.23, 0.04, 0.02],
+  bass: [1, 0.27, 0.11, 0.026],
+}
+export function instrument(ctx: BaseAudioContext, output: AudioNode) {
+  const input = ctx.createGain()
+  const room = ctx.createBiquadFilter()
+  room.type = 'lowpass'
+  room.frequency.value = 2600
+  input.connect(output)
+  input.connect(room)
+  // Taps end in silence. No feedback or permanently running sources.
+  for (const [time, pan, level] of [
+    [0.087, -0.7, 0.16],
+    [0.14, 0.64, 0.12],
+    [0.36, 0.56, 0.105],
+    [0.54, -0.6, 0.072],
+    [0.89, 0.23, 0.038],
+  ]) {
+    const echo = ctx.createDelay()
+    echo.delayTime.value = time
+    const spread = ctx.createStereoPanner()
+    spread.pan.value = pan
+    const gain = ctx.createGain()
+    gain.gain.value = level
+    room.connect(echo).connect(spread).connect(gain).connect(output)
+  }
+  const waves = new Map<Voice, PeriodicWave>()
+  function play(note: Note, start: number, pulse: number) {
+    const { voice, pitch, pan, gain } = note
+    const frequency = 440 * 2 ** ((pitch - 69) / 12)
+    const t = start + note.at * pulse
+    const length = note.length * pulse
+    function partial(
+      factor: number,
+      volume: number,
+      attack: number,
+      duration: number,
+      side: number,
+      body = false,
+    ) {
+      const osc = ctx.createOscillator()
+      if (body) {
+        if (!waves.has(voice)) {
+          const harmonics = [0, ...spectra[voice]]
+          waves.set(
+            voice,
+            ctx.createPeriodicWave(new Float32Array(harmonics.length), new Float32Array(harmonics)),
+          )
+        }
+        osc.setPeriodicWave(waves.get(voice)!)
+      }
+      osc.frequency.value = frequency * factor
+      if (voice === 'bow') {
+        osc.detune.setValueAtTime(side * 4, t)
+        osc.detune.linearRampToValueAtTime(-side * 2.5, t + duration)
+      }
+      const spread = ctx.createStereoPanner()
+      spread.pan.value = side
+      const env = ctx.createGain()
+      const envelope = env.gain
+      envelope.setValueAtTime(0, t)
+      envelope.linearRampToValueAtTime(volume, t + attack)
+      if (voice === 'bow' || voice === 'bass') {
+        envelope.linearRampToValueAtTime(volume * 0.61, t + duration * 0.65)
+      } else {
+        envelope.exponentialRampToValueAtTime(volume * 0.35, t + duration * 0.24)
+      }
+      envelope.exponentialRampToValueAtTime(0.00001, t + duration)
+      envelope.linearRampToValueAtTime(0, t + duration + 0.015)
+      osc.connect(env).connect(spread).connect(input)
+      osc.start(t)
+      osc.stop(t + duration + 0.02)
+    }
+    partial(
+      1,
+      gain,
+      voice === 'bow' ? length * 0.31 : voice === 'bass' ? 0.12 : 0.009,
+      length,
+      pan,
+      true,
+    )
+    if (voice === 'felt') {
+      partial(2.002, gain * 0.22, 0.004, 0.36, pan)
+      partial(3.015, gain * 0.071, 0.002, 0.14, pan)
+    }
+    if (voice === 'glass') partial(2.756, gain * 0.15, 0.006, length * 0.34, pan)
+    if (voice === 'bow') partial(1.0031, gain * 0.48, length * 0.36, length, -pan)
+  }
+  return {
+    play,
+    fade() {
+      input.gain.setTargetAtTime(0, ctx.currentTime, 0.1)
+      // Leave this mixer connected only until the final reflection has died away.
+      window.setTimeout(() => {
+        input.disconnect()
+        room.disconnect()
+      }, 1800)
+    },
+  }
+}
+
 let context: AudioContext | undefined
-let master: GainNode | undefined
+let mix:
+  | {
+      main: GainNode
+      score: GainNode
+      duck: GainNode
+      effects: GainNode
+      signals: ReturnType<typeof instrument>
+    }
+  | undefined
+let player: ReturnType<typeof instrument> | undefined
+let cue: Cue = 'horizon'
 let timer: number | undefined
 let muted = true
-let chord = 0
+let isHidden = false
+let bar = 0
+let due = 0
+let pending: Note[] = []
+const levels = { music: 75, effects: 85 }
+export type Channel = keyof typeof levels
+function volume(channel: Channel) {
+  return (levels[channel] / 100) ** 1.55
+}
+export function mixLevel(channel: Channel, level: number) {
+  levels[channel] = Math.max(0, Math.min(100, level))
+  if (mix && context)
+    (channel === 'music' ? mix.score : mix.effects).gain.setTargetAtTime(
+      volume(channel),
+      context.currentTime,
+      0.025,
+    )
+}
+function createMix(ctx: AudioContext) {
+  const main = ctx.createGain()
+  main.gain.value = 0
+  main.connect(ctx.destination)
+  const duck = ctx.createGain()
+  const score = ctx.createGain()
+  score.gain.value = volume('music')
+  score.connect(duck).connect(main)
+  const effects = ctx.createGain()
+  effects.gain.value = volume('effects')
+  effects.connect(main)
+  return { main, score, duck, effects, signals: instrument(ctx, effects) }
+}
+
+// Only schedule the next fraction of a beat. On a scene change the old notes
+// release while the new downbeat arrives, even on a very fast playthrough.
+function schedule() {
+  if (muted || isHidden || !context || !player) return
+  const now = context.currentTime
+  const pulse = cues[cue].pulse
+  if (due + pulse * 6 < now) {
+    due = now + 0.02
+    pending = []
+  }
+  while (due <= now + 0.16) {
+    if (!pending.length) pending = measure(cue, bar++).sort((a, b) => a.at - b.at)
+    // A written rest occupies exactly one bar in the observatory.
+    if (!pending.length) {
+      due += pulse * 6
+      continue
+    }
+    const next = pending[0]
+    if (due + next.at * pulse > now + 0.16) break
+    if (due + next.at * pulse >= now - 0.08) player.play(next, due, pulse)
+    pending.shift()
+    if (!pending.length) due += pulse * 6
+  }
+  timer = window.setTimeout(schedule, 65)
+}
+function reset() {
+  window.clearTimeout(timer)
+  player?.fade()
+  player = undefined
+  if (!context || !mix || muted || isHidden) return
+  player = instrument(context, mix.score)
+  due = context.currentTime + 0.035
+  pending = []
+  schedule()
+}
+export function setCue(next: Cue) {
+  if (cue === next) return
+  cue = next
+  bar = 0
+  reset()
+}
+export function silenceHidden(hidden: boolean) {
+  if (isHidden === hidden) return
+  isHidden = hidden
+  if (!muted && context && mix) {
+    mix.main.gain.setTargetAtTime(hidden ? 0 : 1, context.currentTime, 0.03)
+    reset()
+  }
+}
 export function enableSound(enabled: boolean, unavailable: () => void) {
   muted = !enabled
   if (enabled) {
     try {
       context ??= new AudioContext()
+      mix ??= createMix(context)
+      void context.resume().catch(() => {
+        enableSound(false, unavailable)
+        unavailable()
+      })
     } catch {
       muted = true
       unavailable()
       return
     }
-    if (!master) {
-      master = context.createGain()
-      master.connect(context.destination)
-    }
-    void context.resume().catch(() => {
-      enableSound(false, unavailable)
-      unavailable()
-    })
-    if (timer === undefined) playChord()
   }
-  if (master && context) master.gain.setTargetAtTime(enabled ? 1 : 0, context.currentTime, 0.04)
-  if (!enabled) {
-    window.clearTimeout(timer)
-    timer = undefined
-  }
+  if (mix && context)
+    mix.main.gain.setTargetAtTime(enabled && !isHidden ? 1 : 0, context.currentTime, 0.025)
+  reset()
 }
-// Use the same gesture-unlocked context as the score. Duck the score while
-// Amara's microphone is live, including when listening from the Atlas.
+
+export function chime(notes: number[] = [74, 81], volume = 0.043) {
+  if (muted || isHidden || !mix || !context) return
+  const start = context.currentTime
+  notes.forEach((pitch, i) =>
+    mix!.signals.play(
+      {
+        pitch,
+        at: i,
+        length: 7,
+        voice: 'glass',
+        gain: volume,
+        pan: i % 2 ? 0.23 : -0.23,
+      },
+      start,
+      0.14,
+    ),
+  )
+}
+
+// The recording and the instruments have independent levels. Keep the recording
+// at its current position if the player changes the mix while listening.
 export function playClip(data: Float32Array<ArrayBuffer>, rate: number, offset: number) {
-  if (!context || !master || muted || offset >= data.length / rate) return
+  if (!context || !mix || muted || offset >= data.length / rate) return
   const ctx = context
-  const level = master.gain
+  const level = mix.duck.gain
   const buffer = ctx.createBuffer(1, data.length, rate)
   buffer.copyToChannel(data, 0)
   const source = ctx.createBufferSource()
   source.buffer = buffer
   const volume = ctx.createGain()
-  volume.gain.value = 0
-  volume.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.015)
-  source.connect(volume).connect(ctx.destination)
-  level.setTargetAtTime(0.18, ctx.currentTime, 0.1)
+  volume.gain.setValueAtTime(0, ctx.currentTime)
+  volume.gain.linearRampToValueAtTime(0.72, ctx.currentTime + 0.015)
+  source.connect(volume).connect(mix.effects)
+  level.setTargetAtTime(0.12, ctx.currentTime, 0.1)
   source.start(0, Math.max(0, offset))
   return () => {
     volume.gain.setTargetAtTime(0, ctx.currentTime, 0.005)
     source.stop(ctx.currentTime + 0.03)
-    level.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.16)
+    level.setTargetAtTime(1, ctx.currentTime, 0.21)
   }
-}
-function playChord() {
-  if (muted) return
-  const chords = [
-    [38, 57, 64, 69],
-    [35, 54, 62, 69],
-    [31, 50, 57, 66],
-    [33, 52, 59, 62],
-    [35, 57, 62, 66],
-    [31, 54, 59, 69],
-    [38, 57, 64, 66],
-    [33, 55, 62, 64],
-  ]
-  const notes = chords[chord % chords.length]
-  notes.forEach((n, i) => {
-    tone(n, i * 0.42, 10, 0.035 - i * 0.006, 3.5)
-    tone(n + 0.05, i * 0.42, 12, 0.024 - i * 0.004, 4)
-  })
-  tone(notes[3] + 12, 3.2, 4, 0.01, 0.025)
-  if (chord % 2) tone(notes[2] + 12, 5.7, 4, 0.018, 0.03)
-  chord++
-  timer = window.setTimeout(playChord, 8100)
-}
-
-export function chime(notes = [74, 81]) {
-  if (!muted) notes.forEach((n, i) => tone(n, i * 0.18, 2.5, 0.045, 0.012))
-}
-
-function tone(note: number, delay: number, duration: number, level: number, attack: number) {
-  if (!context || !master) return
-  const start = context.currentTime + delay
-  const osc = context.createOscillator()
-  const env = context.createGain()
-  osc.connect(env).connect(master)
-  osc.frequency.value = 440 * 2 ** ((note - 69) / 12)
-  env.gain.setValueAtTime(0, start)
-  env.gain.linearRampToValueAtTime(level, start + attack)
-  env.gain.exponentialRampToValueAtTime(0.0001, start + duration)
-  osc.start(start)
-  osc.stop(start + duration + 0.01)
 }
