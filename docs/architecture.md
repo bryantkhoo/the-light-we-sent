@@ -1,44 +1,228 @@
-# Local development and Azure Databricks
+# The Light We Sent · Technical architecture
 
-The game should run from a published data release on a laptop. A scheduled Azure job can produce the same release at larger scale. This is a design proposal. No resources have been provisioned.
+**Pre-production design.** The Azure target pairs a Delta lakehouse for scientific data with Lakebase for persistent game state. The [First Light prototype](first-light.md) tests the same game loop offline with a small published dataset and a browser save. All components below are proposed. No infrastructure has been deployed.
 
-## Data flow
+**Design constraint.** A player must be able to investigate a planet, advance the clock and read a letter while Databricks jobs and SQL warehouses are stopped. A failed catalogue refresh must leave current campaigns playable.
 
-```text
-NASA / Gaia / telescope files
-  → raw snapshots and source manifest
-  → Bronze → Silver → Gold Delta tables
-  → validate puzzles and generate a versioned release
-  → local assets or Azure Blob Storage → browser
-                                            ↕
-                                 local save or game API
-                                            ↕
-                                  PostgreSQL / Lakebase
+[System boundaries](#system-boundaries) · [Local development](#local-development) · [Data engineering](#building-the-universe) · [ML and simulation](#models-and-simulations) · [Publishing](#release-contract) · [Saves](#campaigns-and-lakebase) · [Operations](#deployment-and-operations) · [Verification](#delivery-and-verification)
+
+## System boundaries
+
+```mermaid
+flowchart TD
+    Src["NASA Exoplanet Archive · Gaia · Kepler · TESS"] --> Land["ADLS Gen2 landing files"]
+    Story["Authored letters and scenario definitions"] --> Pack
+    subgraph lake["Azure Databricks · Lakeflow Jobs · Unity Catalog"]
+        Ingest["Auto Loader and FITS readers"] --> B["Bronze · source snapshots"]
+        B --> S["Silver · validated observations"]
+        S --> G["Gold · planet profiles, star tiles, puzzles"]
+        S --> ML["Optional MLflow training and batch inference"]
+        ML --> G
+        S --> Sim["Seeded scenario tests"]
+        Sim --> G
+        G --> Pack["Validate and package release"]
+        G --> SQL["On-demand SQL and AI/BI dashboards"]
+        Events["Minimised gameplay events"] --> SQL
+    end
+    Land --> Ingest
+    Pack --> Blob["Azure Blob Storage · immutable game releases"]
+    Blob --> Game["Browser · renderer, instruments, clock, Atlas"]
+    Game <-->|Authenticated saves| API["FastAPI game service"]
+    API <--> DB["Lakebase PostgreSQL · campaigns and letters"]
+    DB -.->|Optional scheduled export| Events
 ```
 
-Start with static files and a local save. Consider React, TypeScript and Three.js for the browser. Add a FastAPI service and transactional storage when cross-device saves justify them. Keep credentials out of browser assets.
+Bronze, Silver and Gold are Delta tables backed by ADLS Gen2. Unity Catalog governs access to the analytical tables, volumes and registered models. Publish only approved game files into a separate serving container. The browser never needs access to the lakehouse, a SQL warehouse or database credentials.
 
-## Learning roadmap
-
-| Deliverable | Local exercise | Azure Databricks exercise |
+| Responsibility | Owner | When it runs |
 | --- | --- | --- |
-| Source history | Python download with checksum and retrieval time | Lakeflow Jobs, ADLS Gen2, Auto Loader for new landed files |
-| Reliable catalogue | PySpark and Delta Lake, duplicate and unit tests | Declarative pipelines, expectations, quarantine and Unity Catalog lineage |
-| Atlas and puzzle set | Transform coordinates and prepare validated time series | Spark joins, query plans, SQL dashboards and profiling |
-| Optional estimates | MLflow comparison against a simple baseline | Register a model, evaluate on held-out stars and run batch inference |
-| Release | Generate JSON, binary star tiles and test fixtures | Publish immutable blobs after quality checks and monitor job cost |
-| Optional persistent play | PostgreSQL for correspondence and save state | Lakebase for transactions and a separate analytics ingestion job |
+| Reconcile scientific records, prepare puzzles and publish a release | Lakeflow Jobs and Spark | On changed inputs or an explicit rebuild |
+| Render orbits, align curves, schedule messages and record choices | Browser game engine | During play, including offline play with cached assets |
+| Authenticate players and commit cloud saves | FastAPI and Lakebase | On sign-in, load and save |
+| Explore quality, model accuracy, costs and optional playtest results | Databricks SQL and AI/BI | During analysis sessions |
 
-The lakehouse stores analytical history. Lakebase is optional operational storage. Normal play should not start a SQL warehouse or require an inference endpoint.
+### One discovery from telescope to letter
 
-## Reproducible releases
+1. A job downloads a Kepler light curve. Bronze records its archive ID, file digest and original time reference. Silver masks bad samples and normalises the valid flux while preserving gaps.
+2. Gold selects a usable sequence with several dips, an accepted trial-period range and a reference to the source. An unrelated star can appear as a labelled calibration exercise.
+3. The publisher exports a compact series. The browser folds it as the player adjusts the period. The chart updates at interaction speed without a round trip to Spark.
+4. The Atlas records a **candidate period**. An authored atmosphere exercise uses a separate simulated spectrum. Neither observation establishes a surface ocean.
+5. Lumen can attach a reconstruction to Amara's letter. The game records the evidence IDs, chosen wording and delivery time in one save. A later NASA correction can update a new release without rewriting that letter.
 
-Write a manifest with release ID, source versions, attribution, file hashes, schema version, generator version, model versions and compatible narrative versions. Publish the manifest last. Retain immutable assets referenced by saves, independently of Delta history retention.
+## Local development
 
-A save records the manifest ID, seed, story version, location, clock, pending mail, choices and evidence references. Reopening it after a catalogue refresh must reproduce the same observations. On a missing release, explain which version is required and preserve the save.
+Use three independently testable paths. A designer should be able to try the mail sequence without installing Spark. A data engineer should be able to rebuild the puzzle without launching the game.
 
-## Deployment and cost controls
+| Layer | Local implementation | Azure target |
+| --- | --- | --- |
+| Client | React, TypeScript, local static server, pixel renderer under evaluation | Static web hosting, proposed Azure Static Web Apps |
+| Game assets | Small fixture directory and local release manifest | Versioned Azure Blob objects |
+| Game state | IndexedDB first, then FastAPI and PostgreSQL via Docker Compose | Authenticated FastAPI service and Lakebase |
+| Processing | Python, local PySpark, open-source Delta Lake on disk | Azure Databricks compute and ADLS Gen2 |
+| Orchestration | Python entry points and fixture tests | Lakeflow Jobs and Spark Declarative Pipelines |
+| Exploration | DuckDB over exported Parquet, local MLflow | Databricks SQL, managed MLflow and Unity Catalog |
+| Internal tools | Local reports | AI/BI dashboards and optional Databricks Apps research console |
 
-Use Terraform for Azure resources, identity, storage permissions and workspace configuration. Use Databricks bundles for jobs and pipelines. Keep local tests independent of remote compute. Test managed permissions, runtime compatibility and deployment separately in Azure.
+**Client path.** Bundle three destinations, a calibration curve, simulated spectra, correspondence and attribution. Cache the chosen release before disconnecting. Expose export and import of a save because clearing browser storage otherwise loses it.
 
-Start with weekly source checks. Process changes only. Refresh Gaia on relevant releases and train models only after a meaningful input change. Use terminating jobs, warehouse auto-stop, budget alerts and run-level cost tracking. Alerts do not cap spend. Check regional rates and service availability before deploying. Keep the first playtest free of Azure dependencies.
+**Data path.** Keep transformations as functions of input DataFrames. Map logical table names to local Delta paths or Unity Catalog tables in adapters. Run a tiny input snapshot through ingestion, validation, transformation and export. Compare stable IDs, null handling and numeric tolerances against the fixture contract.
+
+**Service path.** Run the same save API against local PostgreSQL. Exercise migrations, conflict handling and replay protection before testing Lakebase authentication and connectivity. Cloud-only tests cover Auto Loader checkpoints, managed expectations, permissions and job identity. Databricks Connect uses remote compute and is unnecessary for offline work.
+
+## Building the universe
+
+### Sources and cadence
+
+| Source | Ingestion strategy | Change policy |
+| --- | --- | --- |
+| NASA composite planetary parameters | Weekly Python TAP query to a dated CSV snapshot | Compare content and schema with the last complete snapshot |
+| Gaia | Select nearby stars and required columns from a named release | Rebuild affected star tiles when the release or selection changes |
+| Kepler and TESS | Download selected FITS products by observation ID | Reprocess new products or revised quality masks |
+| Authored content | Versioned dialogue, chapter constraints and simulated spectra | A story-only change can reuse validated scientific tables |
+
+Each landing record includes source URL, query or product ID, retrieval time, checksum, source release and attribution. Auto Loader watches newly landed files. A Python reader extracts arrays and quality flags from FITS files. Use a checkpoint per source and an available-now trigger for bounded ingestion. Identical snapshots can arrive at different paths, so deduplicate by source and content before updating current records.
+
+### Table contracts
+
+Proposed Unity Catalog namespace is `ark.<schema>.<table>`. The [science specification](science.md) defines equations, units and evidence labels.
+
+| Table | Row grain | Key responsibility |
+| --- | --- | --- |
+| `bronze.source_files` | One source product and digest | Preserve retrieval metadata and raw file pointer |
+| `bronze.nasa_exoplanets` | One source row per snapshot | Preserve original fields and reported uncertainties |
+| `silver.planets` | One canonical planet | Resolve aliases, mass provenance, units and host identity |
+| `silver.observation_history` | One property revision per object and source | Retain prior values, limits, citations and validity intervals |
+| `silver.stars` | One resolved stellar source | Store coordinate epoch, distance method and match confidence |
+| `silver.light_curves` | One ordered segment per product | Keep timestamps, normalised flux, quality flags and gaps |
+| `silver.rejected_observations` | One rejected input and reason | Support inspection and reprocessing |
+| `gold.planet_profiles` | One planet per release | Expose gravity, distance, evidence status and provenance |
+| `gold.star_map` | One star per release and detail level | Compute Cartesian position and spatial tile |
+| `gold.discovery_missions` | One eligible puzzle and target | Specify evidence, tolerance, prerequisites and fallback |
+| `operations.asset_releases` | One release attempt | Track input versions, checks, output manifest and publication status |
+
+**Quality rules.** Missing mass stays unknown and can become a research opportunity. Quarantine a negative radius. Keep ambiguous Gaia matches out of the spatial index. Never infer a retraction from an incomplete fetch. Stop publication if required columns disappear, puzzle references break or a chapter lacks enough eligible targets.
+
+**Updates.** Resolve duplicate source rows before a Delta MERGE. Append a revision only when a property changes. Use Change Data Feed where enabled to rebuild affected profiles, tiles and puzzles. If the feed has expired, rebuild from a complete snapshot. Delta time travel supports investigation within retention limits. Preserve release files separately for long-lived saves.
+
+### Lakeflow job dependencies
+
+```mermaid
+flowchart LR
+    A["Check sources"] --> B["Land changed products"]
+    B --> C["Validate Bronze and Silver"]
+    C --> D["Profiles and positions"]
+    C --> E["Light curves and puzzles"]
+    C --> F["Evaluate need for ML refresh"]
+    F --> G["Approved estimates or unknowns"]
+    D --> H["Assemble Gold and test chapter routes"]
+    E --> H
+    G --> H
+    H --> I["Stage and validate assets"]
+    I --> J["Publish manifest and update current release"]
+```
+
+Run independent source tasks concurrently. Pass snapshot IDs to downstream tasks. Retry transient fetch failures with limits. Repair failed tasks against the same inputs. When sources, story, pipeline and approved model versions are unchanged, skip publication. A failed run leaves the last good manifest active.
+
+## Models and simulations
+
+First Light can ship with no trained model. Introduce each experiment only when its output can be evaluated independently of the game.
+
+| Experiment | Training or test design | Output |
+| --- | --- | --- |
+| Estimate missing mass | Compare a mass–radius baseline with tree models. Exclude radius-derived labels and mass-derived inputs. Split by host star. | Batch estimates with uncertainty and model version, alongside the original value |
+| Classify transit candidates | Hold out entire stars. Compare periodicity features against historical dispositions. Track precision and recall by noise level. | Optional post-puzzle comparison of Lumen's interpretation with the player's |
+| Test campaign reachability | Vary route, noise seed, optional observation windows and message dates. Check every route has a defensible conclusion. | Coverage report and reproducible cases for writers to inspect |
+
+Track training snapshots, code versions, parameters, metrics and artifacts in MLflow. Register a model in Unity Catalog after review. Pin a specific approved version for batch inference. If a candidate regresses, keep the compatible approved version or leave estimates unknown. Never overwrite reported science with a prediction.
+
+For distributed simulation, partition independent scenarios by route and seed. Aggregate counts and keep failing examples instead of storing every clock tick. Benchmark Python against Spark before scaling. Inspect shuffle, skew and task duration in Spark UI. A small catalogue alone is unlikely to justify a cluster.
+
+## Release contract
+
+Each release lives under an immutable prefix such as `releases/r001/`. The following names are proposed interfaces between data engineering and the game.
+
+| File | Producer | Reader |
+| --- | --- | --- |
+| `planets.json` | Gold profiles with stable IDs and property-level evidence | Orbit and Atlas |
+| `stars/<tile>.bin` | Star map exporter with documented byte order, scale and ID index | Map renderer loading nearby tiles on demand |
+| `missions.json` | Chapter eligibility checks and authored rules | Campaign director |
+| `observations/<id>.json` | Validated curves and separately labelled synthetic spectra | Scientific instruments |
+| `predictions.json` | Optional batch inference | Estimated properties in the Atlas |
+| `story.json` | Versioned dialogue and relationship conditions | Inbox and internal monologue |
+| `manifest.json` | Release job | Loader and save compatibility checks |
+
+Example evidence record for a synthetic exercise, with illustrative values only.
+
+```json
+{
+  "evidence_id": "demo-spectrum-07",
+  "target_id": "fixture-world-3",
+  "property": "water_vapour_feature",
+  "value": "possible",
+  "status": "simulated",
+  "source_id": "authored-spectrum-v1",
+  "permits_ocean_claim": false
+}
+```
+
+1. Stage assets under a new release ID. Validate file schemas, asset hashes, attribution, references and playable routes. Test that the smallest supported client can load the bundle.
+2. Write the manifest last. Include source snapshots, Delta versions, schema and engine compatibility, story and generator versions, optional model versions, asset sizes and digests.
+3. Update a small `current.json` pointer conditionally to avoid concurrent publishers overwriting each other. Give this pointer a short cache lifetime. Cache immutable assets by version.
+4. Resolve the pointer only for a new campaign. An existing save requests its pinned manifest. Roll back new starts by restoring the previous pointer. On a missing release, preserve the save and offer a retry or explicit migration.
+
+## Campaigns and Lakebase
+
+Lakebase provides PostgreSQL transactions for the cloud version. Keep the large scientific archive in the lakehouse. A campaign stores references to the selected observations and its own changing state.
+
+| Proposed relation | Identity | Contents |
+| --- | --- | --- |
+| `campaigns` | campaign ID | Owner, revision, release ID, seed, story and simulation versions, location, clocks and route |
+| `evidence` | campaign ID and evidence ID | Player finding, source reference, confidence and Atlas note |
+| `letters` | campaign ID and letter ID | Sender, recipient, recording time, emission, delivery, status and attachment |
+| `actions` | campaign ID and client action ID | Committed choice, resulting revision and remembered callback |
+| `event_outbox` | event ID | Optional minimal analytics event and export status |
+
+### Sending a letter
+
+1. Preview the delivery date using the [clock rules](science.md). Reading or composing advances no time. A letter to stationary Earth from 12 light-years away takes 12 years.
+2. Submit the action ID, expected revision, evidence reference and wording to the game API. Derive ownership from the authenticated session. Validate the release, evidence and permitted action.
+3. In one transaction, check for a prior receipt, guard the campaign revision, record the choice, enqueue the letter and update the save. Retry of the same action returns the original receipt. A conflicting revision requires reloading before choosing again.
+4. On time advancement, process arrivals once in time order with a stable ID tie-breaker. Recompute outstanding Earth-to-Lumen interceptions after route changes. In-game years can pass in seconds. No wall-clock scheduler sends messages.
+5. Use equivalent IndexedDB transactions offline. For the first cloud version use explicit import into a new campaign. Avoid silently merging two diverged histories.
+
+### From play back to the lakehouse
+
+If playtest analytics are enabled, export a minimal set of events on a schedule, deduplicate on event ID and acknowledge only after durable ingestion. Keep private letters, free text and account details out of analytics. Aggregate completion by release, time spent on puzzles and choices to observe again. Use these results to tune later releases.
+
+The game reads Gold data from release files. A Lakebase synced table could later serve a searchable online catalogue if measured demand justifies a second copy. Static publication already handles the normal read path.
+
+## Deployment and operations
+
+| Tool | Responsibility |
+| --- | --- |
+| Terraform with AzureRM and Databricks providers | Separate environment configuration, resource groups, ADLS, release storage, workspace, access connector, managed identities, Unity Catalog locations and grants, budgets and monitoring |
+| Databricks Declarative Automation Bundles | Jobs, pipeline definitions, Python artifacts, dependencies, run identities and environment parameters |
+| Application deployment | Build static client and publish compatible engine versions. Deploy FastAPI separately, for example on Azure Container Apps. Apply versioned PostgreSQL migrations before enabling cloud saves. |
+| GitHub Actions | Run fixtures and contract tests, validate Terraform and bundles, review plans and promote a tested release through development and demo environments |
+
+Keep Azure credentials out of the repository. Use workload identity federation for CI where supported. Give ingestion write access to landing and Bronze, transformation jobs access to their input and output schemas, and the publisher read access to approved Gold views plus write access to the serving container. Restrict public access to intended game assets. Keep the API database role separate from analytics and migrations.
+
+### Costs and observability
+
+- Start with three targets and a few curated telescope files. An earlier NASA composite snapshot contained 6,488 rows and about 84 MB of CSV. Its 13-field extract compressed to about 385 KB. Re-measure the actual release with evidence, charts and artwork included.
+- Run weekly checks and bounded jobs. Start SQL warehouses for analysis and enable auto-stop. Batch predictions avoid a persistent serving endpoint. Evaluate Lakebase autoscaling, idle costs, connection behaviour and cold-start latency in the chosen region.
+- Estimate monthly compute by summing DBUs consumed times the applicable rate for each workload. Add VM charges for classic compute, database and application hosting, storage, network and monitoring. For illustration, 20 job DBUs at USD 0.45 and 20 SQL DBUs at USD 0.70 total USD 23 before other services. Verify regional rates using [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/databricks/). This example is not a monthly cap.
+- Tag runs by environment and release. Reconcile Databricks billing system tables with Azure Cost Management. Track cost per successful publication, idle spend and bytes downloaded per session. Configure budget alerts separately from compute limits.
+- In an on-demand Mission Control dashboard, show source age, rejected rows, unmatched hosts, puzzle coverage, last good release and failed tasks. Link anomalous releases to run IDs and Unity Catalog lineage. Preserve record-level sources in exported evidence.
+
+## Delivery and verification
+
+| Stage | Learning objective | Exit test |
+| --- | --- | --- |
+| 1 · Offline First Light | Game and data contracts | Complete two routes with no Azure credentials. Reopen a save mid-journey without duplicate mail. |
+| 2 · Local data build | Delta, PySpark and quality checks | Replay an identical snapshot with no duplicate facts. A corrected measurement creates one historical revision. |
+| 3 · Azure lakehouse | Terraform, Unity Catalog, Lakeflow and release automation | Compare local and cloud records, deny unauthorised reads and inject a bad source file. The previous release stays playable. |
+| 4 · Cloud saves | FastAPI, Lakebase and transactions | Retry a send, submit conflicting revisions and load on another device. One letter survives and another user cannot read it. |
+| 5 · Scale experiments | MLflow, Spark, SQL and cost reporting | Reproduce a held-out evaluation, compare local and distributed runs, and report measured cost per release. |
+
+Open engineering choices include the renderer, Azure region, public hosting configuration and service sizing. Resolve them through the [product tests](product.md) and a measured demo workload.
