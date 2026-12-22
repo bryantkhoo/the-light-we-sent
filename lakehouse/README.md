@@ -7,6 +7,8 @@ The player sees three planets. The research build lets you investigate the catal
 | `flight` | The three reviewed NASA composite rows, the selected Gaia DR3 field and one Kepler Q0 product | Exact reader-compatible `r001` files. Only this program can update a local release. |
 | `survey` | Every row and column of NASA `pscomppars`, the Gaia selection, Kepler and two TESS Sector 1 light curves | Research profiles, a local MLflow experiment and an interactive observatory. This program cannot publish to the game. |
 
+For the separate Azure preparation and offline Blob rehearsal, see [the Databricks job guide](databricks/README.md).
+
 ## Run it
 
 Use a POSIX machine or WSL with [uv](https://docs.astral.sh/uv/), Python 3.12 and a JDK supported by Spark 4 (17 or 21). Allow several gigabytes for development dependencies. From the repository root, keep the data directory outside Git. The commands below leave the packaged game unchanged.

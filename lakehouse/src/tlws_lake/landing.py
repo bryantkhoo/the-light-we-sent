@@ -52,15 +52,24 @@ class Snapshot:
             / filename(products(self.program)[source])
         )
 
-    def verify(self):
+    def check_receipts(self):
+        """Check the handoff contract without granting the transformation job access to raw files."""
         plans = products(self.program)
         if set(self.files) != set(plans):
             raise ValueError("Incomplete set of products")
         for key, file in self.files.items():
-            if file["plan"] != plans[key] or checksum(self.path(key)) != file["sha256"]:
+            if file["plan"] != plans[key] or not 0 < file["bytes"] <= MAX_BYTES:
                 raise ValueError(f"Receipt does not match {key}")
             if self.program == "flight" and file["sha256"] != FLIGHT[key]["sourceSha256"]:
                 raise ValueError(f"Cannot reconstruct r001 from changed {key}")
+        return self
+
+    def verify(self):
+        self.check_receipts()
+        for key, file in self.files.items():
+            path = self.path(key)
+            if path.stat().st_size != file["bytes"] or checksum(path) != file["sha256"]:
+                raise ValueError(f"Receipt does not match {key}")
         return self
 
     @classmethod
@@ -175,6 +184,7 @@ def collect(
             if pinned and sha != FLIGHT[key]["sourceSha256"]:
                 path = restore(path, key, work)
                 sha = checksum(path)
+                size = path.stat().st_size
             validation = check_csv(path, key, expected) if expected else {}
             output = root / "landing" / key / sha / name
             output.parent.mkdir(parents=True, exist_ok=True)

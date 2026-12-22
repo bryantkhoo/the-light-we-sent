@@ -109,12 +109,11 @@ def rollback(store, expected_generation):
     return promote(store, current["previous"], etag)
 
 
-def stage(store, prefix, files, snapshot, versions):
+def provenance(files, snapshot, versions):
     hashes = {name: digest(data) for name, data in files.items()}
     if hashes != SPEC["expected"]["hashes"]:
         raise ValueError("Unapproved assets")
-    base = f"releases/{slug(prefix)}/"
-    metadata = contents(
+    return contents(
         {
             "snapshot": snapshot,
             "versions": versions,
@@ -125,6 +124,11 @@ def stage(store, prefix, files, snapshot, versions):
             "models": [],
         }
     )
+
+
+def stage(store, prefix, files, snapshot, versions):
+    base = f"releases/{slug(prefix)}/"
+    metadata = provenance(files, snapshot, versions)
     for key in sorted(set(files) - {"manifest.json"}):
         immutable(store, base + key, files[key])
     immutable(store, base + "provenance.json", metadata)

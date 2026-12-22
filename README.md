@@ -50,6 +50,8 @@ Compare the three illustrated worlds in the Atlas. [Proxima Cen b](docs/screensh
 
 The [local PySpark and Delta build](lakehouse/README.md) recreates the exact game files. A second program ingests the full NASA planetary catalogue, a selected Gaia field and Kepler and TESS observations. Open the generated observatory to explore the data offline, or query the same snapshots in DuckDB. [See the measured results and model evaluation](docs/lakehouse-run.md).
 
+The [Databricks job guide](lakehouse/databricks/README.md) shows how to rehearse publication with an in-memory Blob emulator. [Terraform checks](infra/README.md) run against mocked providers. No Azure deployment is needed.
+
 ## Verify
 
 ```sh

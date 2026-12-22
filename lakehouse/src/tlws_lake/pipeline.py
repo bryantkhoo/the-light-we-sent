@@ -94,11 +94,16 @@ def finish(db, snap):
 
 def build(db, snap):
     snap.verify()
+    return transform(db, snap, include_intake=True)
+
+
+def transform(db, snap, *, include_intake=False):
     if prior := existing(db, snap):
         return {**prior, "reused": True}
     step = "bronze"
     try:
-        ingest(db, snap)
+        if include_intake:
+            ingest(db, snap)
         step = "silver"
         refine(db, snap)
         step = "geometry"

@@ -22,6 +22,7 @@ test = ["pytest==9.2.0", "ruff==0.17.8", "jsonschema>=4.25,<5"]
 
 [project.scripts]
 tlws-lake = "tlws_lake.cli:main"
+lake_task = "tlws_lake.jobs:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

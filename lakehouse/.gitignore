@@ -1,0 +1,17 @@
+# The Bundle CLI reads ignore rules from the bundle directory.
+.venv/
+.databricks/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.db
+*.duckdb*
+.env*
+logs/
+raw/
+delta/
+lake/
+mlruns/
+artifacts/
+dist/

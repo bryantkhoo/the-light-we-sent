@@ -1,0 +1,228 @@
+bundle:
+  name: the-light-we-sent
+  databricks_cli_version: '>= 1.33.0, < 2.0.0'
+
+# Use the matching workspace profile and governance outputs. No default target or automatic trigger.
+targets:
+  dev: {}
+  demo: {}
+
+workspace:
+  root_path: /Workspace/Projects/${bundle.name}/${bundle.target}
+
+variables:
+  catalog:
+    description: Isolated Unity Catalog name for this environment
+  ingest:
+    description: Application ID of the ingestion principal
+  transform:
+    description: Application ID of the transformation principal
+  publish:
+    description: Application ID of the publication principal
+  credential:
+    description: Unity Catalog service credential for the isolated release account
+  release_account:
+    description: Storage account name for private release blobs
+  policy:
+    description: Cluster policy ID from the matching governance stack
+  node_type:
+    description: Approved Azure D-series instance type
+
+# The wheel and source notebooks are the only operational inputs.
+sync:
+  exclude:
+    - tests/**
+
+artifacts:
+  science:
+    type: whl
+    path: .
+    build: uv build --wheel --out-dir dist
+    dynamic_version: true
+
+resources:
+  experiments:
+    radius:
+      name: ${workspace.root_path}/Research
+      permissions:
+        - service_principal_name: ${var.transform}
+          level: CAN_EDIT
+
+  pipelines:
+    receipts:
+      name: 'First Light · ${bundle.target} · Check archive receipts'
+      catalog: ${var.catalog}
+      schema: quality
+      configuration:
+        tlws.catalog: ${var.catalog}
+      run_as:
+        service_principal_name: ${var.ingest}
+      permissions:
+        - service_principal_name: ${var.ingest}
+          level: CAN_RUN
+      libraries:
+        - notebook:
+            path: ./databricks/quality.sql
+      edition: ADVANCED
+      serverless: true
+      continuous: false
+      channel: CURRENT
+      tags: &project
+        Project: the-light-we-sent
+        Catalog: ${var.catalog}
+
+  jobs:
+    intake:
+      name: 'First Light · ${bundle.target} · Archive intake'
+      description: Internal job. The build job supplies its own run ID for repair and lookup.
+      tags: *project
+      run_as:
+        service_principal_name: ${var.ingest}
+      permissions:
+        - service_principal_name: ${var.transform}
+          level: CAN_MANAGE_RUN
+      max_concurrent_runs: 1
+      timeout_seconds: 3000
+      queue:
+        enabled: false
+      parameters:
+        - name: program
+          default: flight
+        - name: batch
+          default: ''
+      job_clusters: &bounded
+        - job_cluster_key: science
+          new_cluster:
+            spark_version: 17.3.x-scala2.13
+            policy_id: ${var.policy}
+            apply_policy_default_values: true
+            data_security_mode: USER_ISOLATION
+            runtime_engine: STANDARD
+            node_type_id: ${var.node_type}
+            driver_node_type_id: ${var.node_type}
+            num_workers: 1
+            custom_tags: *project
+      tasks:
+        - task_key: acquire
+          job_cluster_key: science
+          timeout_seconds: 1800
+          max_retries: 0
+          libraries: &wheel
+            - whl: ./dist/*.whl
+          python_wheel_task: &runner
+            package_name: tlws_lake
+            entry_point: lake_task
+            parameters:
+              - intake
+              - --catalog=${var.catalog}
+              - --target=${bundle.target}
+              - '--program={{job.parameters.program}}'
+              - '--batch={{job.parameters.batch}}'
+        - task_key: verify_receipts
+          depends_on:
+            - task_key: acquire
+          timeout_seconds: 900
+          max_retries: 0
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.receipts.id}
+            full_refresh: false
+
+    build:
+      name: 'First Light · ${bundle.target} · Build science products'
+      description: Run flight to prepare a candidate or survey for research. This job cannot publish.
+      tags: *project
+      run_as:
+        service_principal_name: ${var.transform}
+      max_concurrent_runs: 1
+      timeout_seconds: 5700
+      queue:
+        enabled: false
+      parameters:
+        - name: program
+          default: flight
+        - name: train
+          default: 'no'
+      job_clusters: *bounded
+      tasks:
+        - task_key: intake
+          timeout_seconds: 3300
+          max_retries: 0
+          run_job_task:
+            job_id: ${resources.jobs.intake.id}
+            job_parameters:
+              program: '{{job.parameters.program}}'
+              batch: '{{job.run_id}}'
+        - task_key: transform
+          depends_on:
+            - task_key: intake
+          timeout_seconds: 1500
+          max_retries: 0
+          job_cluster_key: science
+          libraries: *wheel
+          python_wheel_task:
+            <<: *runner
+            parameters:
+              - transform
+              - --catalog=${var.catalog}
+              - --target=${bundle.target}
+              - '--program={{job.parameters.program}}'
+              - '--batch={{job.run_id}}'
+        - task_key: prepare
+          depends_on:
+            - task_key: transform
+          timeout_seconds: 900
+          max_retries: 0
+          job_cluster_key: science
+          libraries:
+            - whl: ./dist/*.whl
+            - pypi:
+                package: 'mlflow-skinny>=3.0,<4'
+            - pypi:
+                package: 'scikit-learn>=1.6,<2'
+          python_wheel_task:
+            <<: *runner
+            parameters:
+              - prepare
+              - --catalog=${var.catalog}
+              - --target=${bundle.target}
+              - '--program={{job.parameters.program}}'
+              - '--batch={{job.run_id}}'
+              - '--train={{job.parameters.train}}'
+              - --experiment=${resources.experiments.radius.id}
+
+    release:
+      name: 'First Light · ${bundle.target} · Publish a reviewed package'
+      description: Separate manual runs for stage, promote and rollback. No default snapshot or release.
+      tags: *project
+      run_as:
+        service_principal_name: ${var.publish}
+      max_concurrent_runs: 1
+      timeout_seconds: 1200
+      queue:
+        enabled: false
+      parameters:
+        - name: action
+          default: stage
+        - name: prefix
+          default: ''
+        - name: snapshot
+          default: ''
+        - name: generation
+          default: ''
+      job_clusters: *bounded
+      tasks:
+        - task_key: publish
+          job_cluster_key: science
+          timeout_seconds: 900
+          max_retries: 0
+          libraries:
+            - whl: ./dist/*.whl
+            - pypi:
+                package: 'azure-storage-blob==12.31.1'
+          notebook_task:
+            notebook_path: ./databricks/release.py
+            base_parameters:
+              target: ${bundle.target}
+              catalog: ${var.catalog}
+              credential: ${var.credential}
+              release_account: ${var.release_account}

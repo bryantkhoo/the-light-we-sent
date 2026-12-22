@@ -1,4 +1,3 @@
-
 import pytest
 from fixtures import REFERENCE, fake_files, fake_fits, snapshot
 

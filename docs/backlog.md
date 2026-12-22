@@ -22,7 +22,7 @@
 
 - [x] **M10 · Local lakehouse** — After M9. Rebuild the curated game release with PySpark and Delta. Verify idempotent snapshots, corrections, quality checks and reproducibility. Add a measured MLflow baseline where appropriate.
 - [x] **M11a · Infrastructure design** — Validate the Azure foundation and Unity Catalog roles against provider schemas and mocked plans.
-- [ ] **M11b · Data jobs and publication rehearsal** — Validate the Databricks bundle offline. Check package eligibility, replacement conflicts, rollback and cost queries without connecting to Azure.
+- [x] **M11b · Data jobs and publication rehearsal** — Validate the Databricks bundle offline. Check package eligibility, replacement conflicts, rollback and cost queries without connecting to Azure.
 - [ ] **M11c · Save service rehearsal** — Test authenticated campaign writes, conflict handling, retry and recovery against local PostgreSQL.
 - [ ] **M11 · Live Azure demo** — Deferred until deployment is requested. Verify identity, live Lakeflow processing, publication, rollback, cost reporting and managed Lakebase in a real workspace. Follow [the platform plan](architecture.md#delivery-and-verification).
 
@@ -51,3 +51,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | Browser follow-up | 18 WebKit and 20 distinct Firefox checks passed. Firefox audio ran against a local stereo device. [Revised handoff](playtest-revision.md) | Native Safari, physical phones and human tests | M10 |
 | M10 | [Measured rebuild](lakehouse-run.md). Four exact output files from real Delta, 6,488 survey profiles, Gaia, Kepler and TESS. Seven Python tests, two idempotent replays, two MLflow candidates, nine independent SQL checks per program. | Experimental estimates withheld. The public data archives can change. | M11 local preparation only |
 | M11a | [Terraform checks](../infra/README.md) passed in both roots with seven mocked plan tests. | Resource creation, access denial and cost controls need a real subscription to verify. | M11b offline |
+| M11b | [Offline rehearsal](../lakehouse/databricks/README.md). Both targets passed strict CLI checks. Twelve lake and release tests, a billing SQL test and the two-snapshot rehearsal passed. | Managed Auto Loader, serverless expectations, identity and live billing remain deployment checks. | M11c PostgreSQL |

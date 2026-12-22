@@ -69,7 +69,7 @@ flowchart LR
 
 The worker caches assets only. The browser replays the rules to validate a loaded save. Each write checks the previous revision in one IndexedDB transaction. The transaction publishes a report, its dated attachments and the new scene together. If two tabs diverge, the player can load the newer record or preserve the other journey as a separate copy. [Recovery and import](gameplay.md#local-saves-in-first-light) cover cases where storage is unavailable.
 
-The data and service paths below describe later work. M10 starts with a local Delta reproduction of the existing release. M11 requires explicit deployment direction.
+M10 reproduced the shipped release locally. The [Databricks jobs](../lakehouse/databricks/README.md) and [Terraform design](../infra/README.md) support local rehearsal. The live part of M11 requires explicit deployment direction.
 
 | Layer | Local implementation | Azure target |
 | --- | --- | --- |
@@ -93,12 +93,12 @@ The data and service paths below describe later work. M10 starts with a local De
 
 | Source | Ingestion strategy | Change policy |
 | --- | --- | --- |
-| NASA composite planetary parameters | Weekly Python TAP query to a dated CSV snapshot | Compare content and schema with the last complete snapshot |
+| NASA composite planetary parameters | Manual Python TAP query to a dated CSV snapshot | Compare content and schema with the last complete snapshot |
 | Gaia | Select nearby stars and required columns from a named release | Rebuild affected star tiles when the release or selection changes |
 | Kepler and TESS | Download selected FITS products by observation ID | Reprocess new products or revised quality masks |
 | Authored content | Versioned dialogue, chapter constraints and simulated spectra | A story-only change can reuse validated scientific tables |
 
-Each landing record includes source URL, query or product ID, retrieval time, checksum, source release and attribution. Auto Loader watches newly landed files. A Python reader extracts arrays and quality flags from FITS files. Use a checkpoint per source and an available-now trigger for bounded ingestion. Identical snapshots can arrive at different paths, so deduplicate by source and content before updating current records.
+Each landing record includes source URL, query or product ID, retrieval time, checksum, source release and attribution. Auto Loader watches newly landed files. A Python reader extracts arrays and quality flags from FITS files. The bundle uses one binary-file stream over the landing tree with its own checkpoint and an available-now trigger. Identical snapshots can arrive at different paths, so deduplicate by source and content before updating current records.
 
 ### Table contracts
 
@@ -227,12 +227,12 @@ The game reads Gold data from release files. A Lakebase synced table could later
 
 The [two Terraform roots](../infra/README.md) separate Azure resources from workspace permissions. In the demo design, the publisher sees one approved package table, its own log and a service credential limited to the release account. It cannot query the raw catalogue. Each environment uses separate state and identities. The local plan checks use provider mocks.
 
-Keep Azure credentials out of the repository. Use workload identity federation for CI where supported. Give ingestion write access to landing and Bronze, transformation jobs access to their input and output schemas, and the publisher read access to approved Gold views plus write access to the serving container. Restrict public access to intended game assets. Keep the API database role separate from analytics and migrations.
+Keep Azure credentials out of the repository. Use workload identity federation for CI where supported. Give ingestion write access to landing and Bronze, transformation jobs access to their input and output schemas, and the publisher read access to approved packages plus write access to the serving container. Restrict public access to intended game assets. Keep the API database role separate from analytics and migrations.
 
 ### Costs and observability
 
 - Start with three targets and a few curated telescope files. An earlier NASA composite snapshot contained 6,488 rows and about 84 MB of CSV. Its 13-field extract compressed to about 385 KB. Re-measure the actual release with evidence, charts and artwork included.
-- Run weekly checks and bounded jobs. Start SQL warehouses for analysis and enable auto-stop. Batch predictions avoid a persistent serving endpoint. Evaluate Lakebase autoscaling, idle costs, connection behaviour and cold-start latency in the chosen region.
+- Keep jobs manual until the live workload and cost are known. Start SQL warehouses for analysis and enable auto-stop. Batch predictions avoid a persistent serving endpoint. Evaluate Lakebase autoscaling, idle costs, connection behaviour and cold-start latency in the chosen region.
 - Estimate monthly compute by summing DBUs consumed times the applicable rate for each workload. Add VM charges for classic compute, database and application hosting, storage, network and monitoring. For illustration, 20 job DBUs at USD 0.45 and 20 SQL DBUs at USD 0.70 total USD 23 before other services. Verify regional rates using [Azure pricing](https://azure.microsoft.com/en-us/pricing/details/databricks/). This example is not a monthly cap.
 - Tag runs by environment and release. Reconcile Databricks billing system tables with Azure Cost Management. Track cost per successful publication, idle spend and bytes downloaded per session. Configure budget alerts separately from compute limits.
 - In an on-demand Mission Control dashboard, show source age, rejected rows, unmatched hosts, puzzle coverage, last good release and failed tasks. Link anomalous releases to run IDs and Unity Catalog lineage. Preserve record-level sources in exported evidence.

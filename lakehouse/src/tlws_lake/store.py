@@ -55,7 +55,9 @@ class Tables:
         self.catalog = catalog
 
     def address(self, name):
-        if not re.fullmatch(r"(bronze|silver|gold|operations)\.[a-z][a-z_0-9]*", name):
+        if not re.fullmatch(
+            r"(bronze|silver|gold|operations|quality|approved|publication)\.[a-z][a-z_0-9]*", name
+        ):
             raise ValueError("Invalid table")
         if self.catalog:
             return self.catalog + "." + name
@@ -71,6 +73,9 @@ class Tables:
         return factory(self.spark, self.address(name))
 
     def read(self, name, snapshot=None, version=None):
+        if self.catalog and name.startswith("quality."):
+            # Unity Catalog resolves the materialized view. Do not open its backing Delta files.
+            return self.spark.table(self.address(name))
         reader = self.spark.read.format("delta")
         if version is not None:
             reader = reader.option("versionAsOf", int(version))
@@ -94,9 +99,9 @@ class Tables:
             return
         self.insert(name, df.withColumn("snapshot", F.lit(identifier)))
 
-    def event(self, name, data):
+    def event(self, name, data, *, schema="operations"):
         self.insert(
-            "operations." + name,
+            schema + "." + name,
             self.spark.createDataFrame([data], ", ".join(k + " string" for k in data)),
         )
 
