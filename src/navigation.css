@@ -176,7 +176,7 @@ dd {
 }
 .journey {
   width: 80%;
-  margin: 20vh auto;
+  margin: 13vh auto;
   position: relative;
   height: 1px;
   display: flex;
@@ -404,4 +404,10 @@ button.beacon:focus-visible {
   .dialogheader:has(+ .dialogbody .home-chart) {
     padding-block: 0;
   }
+}
+.manifest-line {
+  font-size: 1.08em;
+  max-width: 63ch;
+  line-height: 1.72;
+  color: var(--mint);
 }

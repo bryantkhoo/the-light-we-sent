@@ -109,7 +109,15 @@ function synth(rail: Rail) {
   })
   return { data, peaks }
 }
-export function Sound({ rail, muted }: { rail: Rail; muted: boolean }) {
+export function Sound({
+  rail,
+  muted,
+  description,
+}: {
+  rail: Rail
+  muted: boolean
+  description: string
+}) {
   const audio = useRef<AudioContext | undefined>(undefined)
   const playing = useRef<AudioBufferSourceNode | undefined>(undefined)
   const { data, peaks } = useMemo(() => synth(rail), [rail])
@@ -157,7 +165,6 @@ export function Sound({ rail, muted }: { rail: Rail; muted: boolean }) {
     setStarted(performance.now())
   }
   const audible = rail === 'iron'
-  const description = `Wind brushes her coat. ${audible ? 'A sleeve taps the rail. Metal rings.' : 'No ring from the timber rail.'} Two waves break and draw back over the shingle.`
   return (
     <section className="recording" aria-label="Harbour recording">
       <div className="row">

@@ -169,3 +169,18 @@ Select the correct local detail at recording time. For a sound reply before the 
 The short ending in 2284 leaves a later bulletin pending. Let the player choose to continue to the next transmission in the Atlas. Never force a second ending. The later branch stores the bulletin before the personal response even if the player skips the crossing. Keep both independently readable.
 
 For other distances, compare the actual reply year to 2276. Both choices may reach the same version of the pier. Do not move the event to manufacture a difference. A later family handover, new observatories and changes to language can use this same pattern in the full campaign.
+
+### First Light recording dates
+
+Release r001 keeps Amara's birthday at the start of 2242. The letter and the recording use Earth years. The ship clocks events to full precision and shows the whole age at recording. Her choice of words follows the year at the harbour. Lumen never learns it from a forecast.
+
+| Earliest outward year for a line | What Amara can mention |
+| --- | --- |
+| 2248 | Taking the letter to school |
+| 2261 | Working on the morning boat |
+| 2269 | Returning to the pier after work |
+| 2276 | Bringing her daughter to the pier |
+| 2288 | Her daughter bringing the letter by boat |
+| 2296 | Waving with her granddaughter |
+
+In First Light all six actual delivery years reach Amara. The scene about a future archive handover is a model test only. At the end, “Follow a lead” lets the player plan another measurement. This saves the plan in the Atlas and takes no further readings. An optional reconstruction on a report records the planet, viewing angle and original observation. The illustration is explicitly described as a guess. A personal word choice and an option to leave the claim open can be edited before sending.

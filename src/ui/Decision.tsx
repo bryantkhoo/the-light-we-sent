@@ -30,7 +30,13 @@ export function Decision({ run, act }: Play) {
         <section className="stack">
           <TracePlot values={entry.values} year={entry.year} />
           <p>{findingText[entry.finding]}</p>
-          <p className="thought">Eight years. She could learn to sail in eight years.</p>
+          <p className="thought">
+            {run.memory === 'promise'
+              ? 'I promised to look. I can tell her exactly where I looked.'
+              : run.memory === 'drawing'
+                ? 'She left just enough room for the sun. I can make room for her whale.'
+                : 'Eight years. She could learn to sail in eight years.'}
+          </p>
         </section>
         <section className="stack">
           <div className="dim">Amara · {received(run)}</div>

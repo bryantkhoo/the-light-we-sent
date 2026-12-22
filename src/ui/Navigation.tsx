@@ -224,6 +224,10 @@ export function Cruise({ run, act, still, paused }: Play & { still: boolean; pau
     <article className="stack voyage">
       <div className="eyebrow">In transit · {target.host} · 0.2 c</div>
       <h2>Earth year {date(year)}</h2>
+      <p className="manifest-line">
+        They sent me to carry humanity beyond the Sun. I have their languages, their seeds and
+        eleven thousand recordings of rain.
+      </p>
       <div className="journey">
         <div className="route-line" style={{ width: fraction * 100 + '%' }} />
         <Lumen className="coasting" />

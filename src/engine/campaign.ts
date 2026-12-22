@@ -1,11 +1,12 @@
+import { answer, reportText, type Memory, type Report, type Reply } from './story'
+export { memoryLines, question, thoughts, reportText, type Memory } from './story'
 import { fitsKepler, kepler } from './kepler'
 import { buildModel, type Model } from './worlds'
 import { planets, destination, manifest } from '../data/catalogue'
-import { BIRTH, DRAWING, LAUNCH, date, knownSignals, preview, rail, voyage } from './clock'
+import { DRAWING, LAUNCH, date, knownSignals, preview, voyage } from './clock'
 import {
   bands,
   evaluateFold,
-  letters,
   mark,
   observe,
   readings,
@@ -29,18 +30,6 @@ export const fixture: Target = {
   host: 'Meridian',
   ly: 12,
   route: 'middle',
-}
-
-export const memoryLines = {
-  sound: ['What does your ocean sound like?', 'Will you let me hear the water where you live?'],
-} as const
-export type Memory = keyof typeof memoryLines
-export const question =
-  'I’m six. My teacher says there might be a whole planet covered in water. Could you send me a picture if you find one? I drew you a whale.'
-export const thoughts = {
-  near: 'Two marks now. I wonder what she will see in them.',
-  middle: 'I am glad I looked twice.',
-  far: 'It came back. The other part is still missing.',
 }
 
 type Stage =
@@ -68,24 +57,7 @@ type Stage =
 type Reference = keyof typeof templates
 export type Comparison = { selected: number; ref: Reference; marks: Partial<Record<number, Mark>> }
 export type Dial = { period: number; marked: number[]; gapped: boolean }
-export type Draft = { personal: boolean; uncertain: boolean }
-interface Report {
-  id: string
-  recorded: number
-  reaches: number
-  text: string
-  attachments: string[]
-  memory: Memory
-}
-interface Reply {
-  id: string
-  recorded: number
-  reaches: number
-  text: string
-  rail: ReturnType<typeof rail>
-  age: number
-  attachment: Memory
-}
+export type Draft = { personal: boolean; uncertain: boolean; picture: boolean }
 export interface Campaign {
   id: string
   revision: number
@@ -120,6 +92,7 @@ export interface Campaign {
   draft: Draft
   report?: Report
   reply?: Reply
+  lead?: number
   keepsakes: string[]
 }
 
@@ -149,7 +122,7 @@ export function start(id: string, seed: number, practice = false): Campaign {
     dial: { period: 2, marked: [], gapped: false },
     comparison: resetComparison(),
     observations: [],
-    draft: { personal: true, uncertain: false },
+    draft: { personal: true, uncertain: false, picture: false },
     keepsakes: practice ? ['drawing'] : [],
   }
 }
@@ -168,41 +141,6 @@ export function compared(run: Campaign) {
   const { marks, ref } = run.comparison
   const values = currentValues(run)
   return bands.every((_, i) => marks[i] === mark(values[i], templates[ref][i]))
-}
-
-export function reportText(run: Campaign) {
-  const result = run.observations.at(-1)!
-  return [
-    letters[run.draft.uncertain ? 'uncertain' : result.finding],
-    run.draft.personal
-      ? memoryLines[run.memory!][1]
-      : 'I’ve been thinking of the whale you drew. ' + memoryLines[run.memory!][1],
-  ].join(' ')
-}
-
-export function answer(report: Report, reaches: number): Reply {
-  const year = report.reaches
-  const age = Math.floor(year - BIRTH)
-  const where = rail(year)
-  const intro =
-    year === 2272
-      ? 'I was six when I drew that whale. Today I turned thirty.'
-      : `I was six when I drew that whale. I’m ${age} now.`
-  const text =
-    intro +
-    ' That’s my coat hitting the microphone. The sea starts just after. ' +
-    (where === 'iron'
-      ? 'That little ringing sound is the rail. I hit it with my sleeve.'
-      : 'They replaced the iron. I miss the little bell sound it made.')
-  return {
-    recorded: year,
-    reaches,
-    age,
-    text,
-    id: report.id + '-reply',
-    rail: where,
-    attachment: report.memory,
-  }
 }
 
 export type Action =
@@ -233,6 +171,7 @@ export type Action =
   | { type: 'send' }
   | { type: 'advance' }
   | { type: 'close' }
+  | { type: 'lead'; option: number }
   | { type: 'nextSignal' }
 
 // Only these commands can advance mission time. Reading and replays never dispatch one.
@@ -407,6 +346,10 @@ export function apply(run: Campaign, action: Action): Campaign {
           reaches: earth,
           memory: run.memory,
           text: reportText(run),
+          finding: run.draft.uncertain ? 'uncertain' : observations.at(-1)!.finding,
+          image: run.draft.picture
+            ? { kind: 'reconstruction', observation: observations.at(-1)!.id, angle: run.angle }
+            : undefined,
           attachments: observations.map((o) => o.id),
         },
       })
@@ -419,9 +362,12 @@ export function apply(run: Campaign, action: Action): Campaign {
         stage: 'coda',
         year: returned,
         reply,
-        keepsakes: [...run.keepsakes, reply.attachment],
+        keepsakes: [...run.keepsakes, 'reply-' + reply.attachment],
       })
     }
+    case 'lead':
+      if (stage === 'atlas' && [0, 1].includes(action.option)) return patch({ lead: action.option })
+      break
     case 'close':
       if (stage === 'coda') return patch({ stage: 'atlas' })
       break

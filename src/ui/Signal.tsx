@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { date, distance, position, voyage, waveRadius, type Signal } from '../engine/clock'
 import { Lumen } from '../art/Lumen'
 import { Help } from './Guide'
@@ -13,7 +13,25 @@ export function SignalView({
   target: Target
   forecast?: boolean
 }) {
-  const [step, seek] = useState(0)
+  const [step, setStep] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  function seek(next: number) {
+    setPlaying(false)
+    setStep(next)
+  }
+  useEffect(() => {
+    if (!playing) return
+    const start = performance.now() - step * 55
+    let frame = 0
+    const tick = (now: number) => {
+      const value = Math.max(0, Math.min(100, Math.round((now - start) / 55)))
+      setStep(value)
+      if (value === 100) setPlaying(false)
+      else frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [playing])
   const { emission, reception } = signal
   const year = emission + ((reception - emission) * step) / 100
   const { path } = voyage(target.ly)
@@ -82,14 +100,25 @@ export function SignalView({
         <span>Radius {date(radius)} ly</span>
         <span>Lumen {date(at)} ly from Earth</span>
       </div>
-      <input
-        aria-label="Signal progress"
-        type="range"
-        min="0"
-        max="100"
-        value={step}
-        onChange={(e) => seek(+e.target.value)}
-      />
+      <div className="playback">
+        <button
+          aria-label={playing ? 'Pause signal' : 'Play signal'}
+          onClick={() => {
+            if (step === 100) setStep(0)
+            setPlaying(!playing)
+          }}
+        >
+          {playing ? 'Ⅱ' : '▷'}
+        </button>
+        <input
+          aria-label="Signal progress"
+          type="range"
+          min="0"
+          max="100"
+          value={step}
+          onChange={(e) => seek(+e.target.value)}
+        />
+      </div>
       <div className="row spread">
         <button onClick={() => seek(0)}>Sent {date(emission)}</button>
         <button onClick={() => seek(50)}>Halfway</button>

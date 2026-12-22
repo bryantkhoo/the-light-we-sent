@@ -1,9 +1,11 @@
+import { Globe } from '../art/Globe'
+import { annotations, leads, reflections } from '../engine/story'
 import { WorldView } from './WorldView'
 import { Home } from './Home'
 import { KeplerTable } from './KeplerLab'
 import { planetFor } from '../data/catalogue'
 import { useState } from 'react'
-import { date, preview } from '../engine/clock'
+import { date, preview, PIER } from '../engine/clock'
 import {
   archive,
   finished,
@@ -20,20 +22,23 @@ import { Harbour, Sound } from '../art/Shore'
 import { TracePlot, TraceTable } from './Spectrum'
 import { SignalView } from './Signal'
 import { Icon } from './Icon'
-import { Help } from './Guide'
 
-export function Whale() {
+export function Whale({ second = false }: { second?: boolean }) {
   const [big, setBig] = useState(false)
   return (
     <button
       className={'whale' + (big ? ' enlarge' : '')}
       onClick={() => setBig(!big)}
-      aria-label="Enlarge drawing"
+      aria-label={second ? 'Enlarge second drawing' : 'Enlarge drawing'}
       aria-pressed={big}
     >
       <img
-        src="/art/whale.png"
-        alt="A smiling blue crayon whale under the sun, drawn on torn paper"
+        src={second ? '/art/return.png' : '/art/whale.png'}
+        alt={
+          second
+            ? 'Two blue whales leap beneath a gold star.'
+            : 'A smiling blue crayon whale under the sun, drawn on torn paper'
+        }
       />
     </button>
   )
@@ -72,12 +77,27 @@ export function Letter({ run, act }: { run: Campaign; act?: Act }) {
   )
 }
 
-export function Attachments({ run }: { run: Campaign }) {
+export function Attachments({ run, picture = false }: { run: Campaign; picture?: boolean }) {
   return (
     <div className="attachments stack">
       <div className="eyebrow">
         {run.target.name} · {run.observations.length === 2 ? 'Both traces' : 'One trace'}
       </div>
+      {picture && run.model && (
+        <figure className="attached-world">
+          <Globe
+            model={run.model}
+            year={run.observations.at(-1)!.year}
+            angle={run.report?.image?.angle ?? run.angle}
+            size={120}
+          />
+          <figcaption>
+            Reconstruction · imagined appearance
+            <br />
+            <small>{run.target.name} · Surface unknown</small>
+          </figcaption>
+        </figure>
+      )}
       {run.observations.map((o) => (
         <div key={o.id}>
           <TracePlot values={o.values} year={o.year} />
@@ -122,7 +142,13 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
                   aria-pressed={!draft.personal}
                   onClick={() => act({ type: 'edit', draft: { personal: !draft.personal } })}
                 >
-                  Mention the whale
+                  Alternate personal line
+                </button>
+                <button
+                  aria-pressed={draft.picture}
+                  onClick={() => act({ type: 'edit', draft: { picture: !draft.picture } })}
+                >
+                  Attach reconstruction
                 </button>
                 {observations.at(-1)?.finding !== 'uncertain' && (
                   <button
@@ -145,7 +171,7 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
             </>
           ))}
       </section>
-      <Attachments run={run} />
+      <Attachments run={run} picture={report ? !!report.image : draft.picture} />
     </article>
   )
 }
@@ -167,10 +193,54 @@ export function ReturnSignal({ run, act }: Play) {
   )
 }
 
-export function Reply({ run, act, muted }: { run: Campaign; act?: Act; muted: boolean }) {
-  const reply = run.reply!
+function MarkedTrace({ run }: { run: Campaign }) {
+  const o = run.observations.at(-1)!
+  const [at] = annotations[run.report!.finding]
   return (
-    <article className="answer stack">
+    <figure className="annotated stack">
+      <figcaption className="eyebrow">Amara’s marked copy · {run.target.name}</figcaption>
+      <div className="pencil">
+        <TracePlot values={o.values} year={o.year} />
+        <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+          <g
+            transform={`translate(${at * 100} 0)`}
+            fill="none"
+            stroke="#ff997b"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          >
+            <path d="M77 19C50 4 13 13 11 42S39 88 72 70 94 20 59 16" />
+            <path d="M76 23C45 4 4 21 16 57S87 78 89 45" opacity=".52" />
+          </g>
+        </svg>
+      </div>
+      <p className="annotation">{'“' + run.reply!.detail + '”'}</p>
+    </figure>
+  )
+}
+
+export function Reply({
+  run,
+  act,
+  muted,
+  audio,
+}: {
+  run: Campaign
+  act?: Act
+  muted: boolean
+  audio?: () => void
+}) {
+  const reply = run.reply!
+  const [view, setView] = useState(false)
+  const sound = reply.attachment === 'sound',
+    drawing = reply.attachment === 'drawing'
+  const label = drawing
+    ? 'Place both drawings together'
+    : sound
+      ? 'Listen over the planet'
+      : 'Open marked copy'
+  return (
+    <article className={'answer stack ' + reply.attachment}>
       <div className="split">
         <div className="stack">
           <header>
@@ -182,10 +252,43 @@ export function Reply({ run, act, muted }: { run: Campaign; act?: Act; muted: bo
             <h2>Amara, age {reply.age}</h2>
           </header>
           <p className="prose">{reply.text}</p>
+          <div className="row">
+            <button className="text" aria-pressed={view} onClick={() => setView(!view)}>
+              {view ? 'Back to the pier' : label}
+            </button>
+            {sound && audio && (
+              <button onClick={audio}>
+                <Icon name={muted ? 'muted' : 'audio'} />
+                {muted ? 'Enable audio' : 'Mute audio'}
+              </button>
+            )}
+          </div>
         </div>
-        <Harbour rail={reply.rail} />
+        {!view ? (
+          <Harbour rail={reply.rail} />
+        ) : drawing ? (
+          <div className="whale-pair">
+            <figure>
+              <Whale />
+              <figcaption>2248 · Age 6</figcaption>
+            </figure>
+            <figure>
+              <Whale second />
+              <figcaption>
+                {date(reply.recorded)} · Age {reply.age}
+              </figcaption>
+            </figure>
+          </div>
+        ) : sound ? (
+          <figure className="quiet-world">
+            <Globe model={run.model!} year={reply.reaches} angle={run.angle} />
+            <figcaption>Reconstruction · {run.target.name}</figcaption>
+          </figure>
+        ) : (
+          <MarkedTrace run={run} />
+        )}
       </div>
-      <Sound rail={reply.rail} muted={muted} />
+      {sound ? <Sound rail={reply.rail} muted={muted} description={reply.detail} /> : null}
       {act && (
         <div className="row spread">
           <small>
@@ -301,6 +404,9 @@ export function Inbox({
           {atlas && run.archiveResult && (
             <button onClick={() => setOpen('archive')}>Kepler · Calibration</button>
           )}
+          {atlas && run.lead !== undefined && (
+            <p>Next observation · {leads[run.target.route].options[run.lead][0]}</p>
+          )}
           {atlas && run.reference?.earth && (
             <button onClick={() => setOpen('earth')}>Earth · First image</button>
           )}
@@ -331,24 +437,72 @@ export function Inbox({
   )
 }
 
-export function Ending({ run, act, open, exit }: Play & { open: () => void; exit: () => void }) {
+function NextLead({ run, act, close }: Play & { close: () => void }) {
+  const { question, clue, options } = leads[run.target.route]
+  const o = run.observations.at(-1)!
   return (
-    <article className="stack">
-      <div className="row spread">
-        <div className="eyebrow">First Light · End of episode</div>
-        <Help topic="atlas" />
+    <article className="stack lead">
+      <div className="eyebrow">Open question · {run.target.name}</div>
+      <h2>{question}</h2>
+      <p>{clue}</p>
+      <TracePlot values={o.values} year={o.year} />
+      <h3>Which observation would you plan?</h3>
+      <div className="row choices">
+        {options.map(([name], i) => (
+          <button
+            key={i}
+            aria-pressed={run.lead === i}
+            onClick={() => act({ type: 'lead', option: i })}
+          >
+            {name}
+          </button>
+        ))}
       </div>
-      <h2>I listened twice.</h2>
-      <p className="prose">The second time I kept the sound of her coat.</p>
-      <Harbour rail={run.reply!.rail} />
-      <p>Did the first reading capture noise?</p>
-      <div className="row">
+      {run.lead !== undefined && (
+        <p className="mint" role="status">
+          {options[run.lead][1]}
+        </p>
+      )}
+      <small>A plan for later. No time passes and no new readings are taken.</small>
+      <button className="action" onClick={close}>
+        <Icon name="back" />
+        Back to the shore
+      </button>
+    </article>
+  )
+}
+
+export function Ending({ run, act, open, exit }: Play & { open: () => void; exit: () => void }) {
+  const [lead, showLead] = useState(false)
+  const reflection = reflections[run.reply!.attachment]
+  const future = PIER + run.target.ly
+  const pending = !archive(run).some((s) => s.id === 'bulletin')
+  if (lead) return <NextLead run={run} act={act} close={() => showLead(false)} />
+  return (
+    <article className="ending stack">
+      <div className="coast">
+        <Harbour rail={run.reply!.rail} />
+      </div>
+      <div className="eyebrow">Lumen · First Light · {date(run.reply!.reaches)}</div>
+      <h2>{reflection[0]}</h2>
+      <p className="prose">{reflection[1]}</p>
+      <div className="shore-actions stack">
         <button className="action" onClick={open}>
           Reopen the Atlas <Icon name="atlas" />
         </button>
-        {!archive(run).some((s) => s.id === 'bulletin') ? (
-          <button onClick={() => act({ type: 'nextSignal' })}>Advance to next signal</button>
-        ) : null}
+        <button className="text" onClick={() => showLead(true)}>
+          Follow a lead · {leads[run.target.route].question}
+        </button>
+        {pending ? (
+          <div className="row">
+            <button onClick={() => act({ type: 'nextSignal' })}>Advance to next signal</button>
+            <small>
+              {date(future)} · +{date(future - run.year)} years
+            </small>
+          </div>
+        ) : (
+          <span className="dim">Harbour bulletin · Received {date(future)} · In Mail</span>
+        )}
         <button onClick={exit}>Save and exit</button>
       </div>
     </article>

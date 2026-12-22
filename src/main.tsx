@@ -28,6 +28,7 @@ import './style.css'
 import './opening.css'
 import './navigation.css'
 import './worlds.css'
+import './correspondence.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
@@ -220,7 +221,7 @@ function Game() {
       case 'transit':
         return <ReturnSignal {...play} />
       case 'coda':
-        return <Reply {...play} muted={!sound} />
+        return <Reply {...play} muted={!sound} audio={audio} />
       case 'atlas':
         return <Ending {...play} open={atlas} exit={exit} />
     }
