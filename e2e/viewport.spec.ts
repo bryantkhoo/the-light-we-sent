@@ -188,6 +188,14 @@ for (const [width, height] of [
       await hit('Close letter')
       await expect(main).toHaveAccessibleName('First Light · Back at the shore')
       await frame('22-shore')
+      const tide = await button('Watch the tide').boundingBox()
+      const years = await button('Replay the years').boundingBox()
+      expect(tide).toBeTruthy()
+      expect(years).toBeTruthy()
+      if (tide && years) {
+        expect(years.y).toBeCloseTo(tide.y, 0)
+        expect(years.x - tide.x - tide.width).toBeGreaterThanOrEqual(20)
+      }
       await hit('Watch the tide')
       await expect(button('Back to the shore')).toBeFocused()
       await frame('22b-tide')

@@ -128,4 +128,6 @@ Sun glints, the probe’s shutter, the moving crests at the pier and three gulls
 
 Crossing projects the Gaia sample from a succession of points on the route, with the motion of the stars themselves held fixed. Scrubbing changes the light reaching Lumen and the view of the sky. The route diagram, time compression and foreground artwork are illustrative. The destination star uses the Atlas estimate of angular diameter at the catalogue orbit and effective temperature in kelvin. The close-up magnifies the disc. Its colours, simulated spots, rotation and coronal loops are artistic choices. No atmosphere, surface or planet photograph is implied.
 
+At the pier, keep the wave and clock symbols beside their text. Separate the two actions by at least 20 pixels when they share a line. On a narrow phone, stack them in the same keyboard order.
+
 In **The years between us**, the mint path follows Lumen. Gold lines bring letters, a coral dash carries the answer home and violet dots mark the harbour bulletin. The legend adds direction and line style. The ship, chart cursor and year control share one time scale. The illustration changes only at a dated event. Keep the recording year visible while the replay year moves. A short chime marks a change in the story. Each stop also has a caption and a labelled button.

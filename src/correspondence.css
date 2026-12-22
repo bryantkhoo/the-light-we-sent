@@ -154,6 +154,7 @@
   max-width: 41ch;
 }
 .ending .prose {
+  text-wrap: balance;
   text-shadow: 1px 2px 4px #050711;
 }
 .ending .dim,
@@ -167,7 +168,20 @@
 .shore-actions button:not(.action) {
   padding-left: 0.1em;
   text-shadow: 0 2px 2px #070719;
-  max-width: 50ch;
+  max-width: 55ch;
+  text-wrap: balance;
+}
+.shore-replay {
+  gap: 0 2rem;
+}
+@media (max-width: 620px) {
+  .shore-replay {
+    column-gap: 1.5rem;
+    font-size: 0.93rem;
+  }
+  .shore-replay button {
+    gap: 0.4em;
+  }
 }
 .lead {
   max-width: 800px;

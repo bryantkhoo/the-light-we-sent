@@ -10,6 +10,8 @@ const icons = {
   screen: 'M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5',
   back: 'M9 4l-6 6 6 6m-6-6h15',
   next: 'M11 4l6 6-6 6m6-6H2',
+  tide: 'M5 9V7l2-3h6l2 3v2M2 10h2l2-1h2l3 2h2l2-1h3M2 15h2l2-1h2l3 2h2l2-1h3',
+  replay: 'M3 4v5h5M3 9l2-4 3-2h4l4 2 2 4v3l-2 3-4 2H8l-4-2M10 7v4l3 1',
   play: 'M5 3l11 7-11 7Z',
   pause: 'M6 3v14m7-14v14',
   pin: 'M6 3h8l-1 7 3 3H4l3-3-1-7M10 13v5',

@@ -364,7 +364,4 @@ dialog:has(.years) .dialogbody {
   .years .years-label.orbit-label {
     font-size: 0.73rem;
   }
-  .shore-actions .shore-replay {
-    gap: 0.35em;
-  }
 }

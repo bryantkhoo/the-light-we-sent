@@ -620,10 +620,10 @@ export function Ending({
         </button>
         <div className="row shore-replay">
           <button ref={focus.trigger('tide')} className="text" onClick={() => show('tide')}>
-            Watch the tide
+            <Icon name="tide" /> Watch the tide
           </button>
           <button ref={focus.trigger('years')} className="text" onClick={() => show('years')}>
-            Replay the years
+            <Icon name="replay" /> Replay the years
           </button>
         </div>
         <button ref={focus.trigger('lead')} className="text" onClick={() => show('lead')}>
