@@ -108,6 +108,30 @@ export function Guide({
               )
             })}
           </div>
+          {!search && (
+            <details className="controls">
+              <summary>Controls and shortcuts</summary>
+              <div className="stack">
+                <p>
+                  <b>Move</b> · Tab between controls. Enter or Space selects. Use the arrow keys to
+                  change your focus on Earth, choose a star or move a slider.
+                </p>
+                <p>
+                  <b>Observe</b> · Press E where it appears. On the practice curve, hold Shift with
+                  the left or right arrow for steps of 0.01 day. Drag a globe or use its turn
+                  controls.
+                </p>
+                <p>
+                  <b>Return</b> · Escape closes a view or opens Settings. Reading the Guide takes no
+                  mission time. Your device may use Escape to leave fullscreen first.
+                </p>
+                <p>
+                  <b>Help</b> · Press ? or choose the question mark. Turn E and ? off together in
+                  Settings → Single-key shortcuts.
+                </p>
+              </div>
+            </details>
+          )}
           {!matches.length && (
             <p role="status">
               No entries found.{' '}

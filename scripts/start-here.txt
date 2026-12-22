@@ -1,0 +1,46 @@
+THE LIGHT WE SENT
+First Light · a desktop browser game
+
+You are Lumen. Earth sent you to the stars with seeds, languages and
+eleven thousand recordings of rain. A child wants to know if you've found an ocean.
+
+PLAY ON YOUR COMPUTER
+
+1. Extract the ZIP. In a terminal, change to the First-Light folder
+   containing this file. Use one of the commands below with Python 3.
+
+   macOS or Linux
+   python3 -m http.server 4173 --bind 127.0.0.1 --directory game
+
+   Windows
+   py -m http.server 4173 --bind 127.0.0.1 --directory game
+
+2. Open http://127.0.0.1:4173/ in your browser. Select Begin.
+   Keep the terminal open while you play. Ctrl+C stops the server.
+   If you already have a static server, serve the game folder at its root.
+
+3. Settings shows when the game is ready offline. For the next session
+   use the same browser, profile, address and port. A different address
+   has its own saves. The local server also works without internet.
+
+PLAY AT YOUR PACE
+
+Click or tap, or use Tab and Enter. E observes where shown. Escape goes
+back or opens Settings. The fullscreen control is in the top bar or Settings.
+Sound starts off. The game includes timed captions and reduced motion.
+
+A question mark offers a short explanation. The Guide has demonstrations,
+controls and private notes. Reading takes no mission time. It's fine to
+say the evidence is inconclusive.
+
+Each new game has its own save. Settings → Export journey makes a backup,
+including your private notes. Make one before clearing browser data.
+Import journey creates a separate save. The optional meridian.json sample
+skips ahead on a fictional test route. Save it for after your first trip.
+
+SCIENCE AND CREDITS
+
+First Light uses data from the NASA Exoplanet Archive, ESA/Gaia/DPAC and
+Kepler via MAST. Spectra are simulated. World surfaces are imagined.
+The prototype is noncommercial. Read game/credits.txt or open Settings →
+Credits and data for the full attribution and licences.

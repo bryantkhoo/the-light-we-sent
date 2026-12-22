@@ -1,5 +1,5 @@
 import { preference, remember } from '../storage'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { evaluateFold, isDip, phase, samples } from '../engine/evidence'
 import type { Dial } from '../engine/campaign'
 import type { Play } from '../session'
@@ -46,11 +46,12 @@ function TimeSeries({
         <button
           key={i}
           aria-label={`Day ${i}, ${f ?? 'missing'}`}
+          style={{ '--day': i, '--level': levels(f) / 120 } as CSSProperties}
           aria-pressed={dial.marked.includes(i)}
           onClick={() => toggle(i)}
           className={(f === null ? 'missing ' : '') + (highlight === i ? 'highlight' : '')}
         >
-          <i style={{ top: levels(f) / 1.2 + '%' }} />
+          <i />
           <span>{i}</span>
         </button>
       ))}
@@ -93,6 +94,7 @@ export function Curve({ run, act }: Play) {
   const [check, setCheck] = useState(false)
   const [assisted] = useState(() => !!preference('folded'))
   const [hint, setHint] = useState(false)
+  const last = marked.at(-1)
   const result = evaluateFold(period, gapped, marked)
   const values = samples(gapped)
   function adjust(patch: Partial<Dial>) {
@@ -119,7 +121,15 @@ export function Curve({ run, act }: Play) {
         <Help key={gapped ? 'gaps' : 'curve'} topic={gapped ? 'gaps' : 'curve'} />
       </header>
       <div className="row spread measure">
-        <span>Relative brightness · days</span>
+        <span>
+          Relative brightness · days
+          {last !== undefined && (
+            <span className="sample-readout">
+              {' '}
+              · Day {last} / {values[last]?.toFixed(2) ?? 'missing'}
+            </span>
+          )}
+        </span>
         <span>
           {separation ? (
             <button className="text" onClick={() => setPeriod(separation)}>

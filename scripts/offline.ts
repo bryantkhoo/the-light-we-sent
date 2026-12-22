@@ -12,6 +12,7 @@ const files = readdirSync(out, { recursive: true, withFileTypes: true })
   .sort()
 for (const image of ['earth', 'venus', 'first-light', 'whale', 'harbour', 'return'])
   if (!files.includes('/art/' + image + '.png')) throw new Error('Missing illustration · ' + image)
+if (!files.includes('/credits.txt')) throw new Error('Missing asset and data credits')
 const entries = files.map((url) => {
   const bytes = readFileSync(join(out, url))
   return { url, integrity: 'sha256-' + createHash('sha256').update(bytes).digest('base64') }

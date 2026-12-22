@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSubview } from './useSubview'
 import { planetFor, type Planet } from '../data/catalogue'
 import { currentValues, thoughts } from '../engine/campaign'
 import { date, voyage } from '../engine/clock'
@@ -123,6 +124,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
           : 'Point',
   )
   const [showSources, sources] = useState(false)
+  const focus = useSubview(showSources)
   if (!model) return null
   const p = planetFor(target)
   const revision = observations[version]
@@ -140,7 +142,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
   if (showSources && p)
     return (
       <section className="stack">
-        <button className="text" onClick={() => sources(false)}>
+        <button ref={focus.detail} data-back className="text" onClick={() => sources(false)}>
           <Icon name="back" />
           Back to {target.name}
         </button>
@@ -249,6 +251,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
             )}
             {p && (
               <button
+                ref={focus.trigger()}
                 className="text"
                 onClick={() => {
                   act({ type: 'inspect' })
@@ -313,7 +316,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
               <small>
                 {layer === 'Reconstruction'
                   ? composition[1]
-                  : 'Sparse areas indicate missing wavelength coverage. Bands are symbolic, not geographical.'}
+                  : 'Sparse areas indicate missing wavelengths. Each band stands for a range of light.'}
               </small>
             </figure>
           )}

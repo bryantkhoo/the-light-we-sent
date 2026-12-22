@@ -6,7 +6,8 @@ import { Home } from './Home'
 import { KeplerTable } from './KeplerLab'
 import { planetFor } from '../data/catalogue'
 import { Term } from './Help'
-import { useState } from 'react'
+import { useState, type Ref } from 'react'
+import { useSubview } from './useSubview'
 import { date, preview, PIER } from '../engine/clock'
 import {
   archive,
@@ -111,6 +112,7 @@ export function Attachments({ run, picture = false }: { run: Campaign; picture?:
 export function Compose({ run, act }: { run: Campaign; act?: Act }) {
   const { observations, report, draft } = run
   const [review, setReview] = useState(false)
+  const focus = useSubview(review)
   const { sent, earth } = preview(run.target.ly, finished(run))
   return (
     <article className="split compose">
@@ -131,7 +133,9 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
               <button className="action" onClick={() => act({ type: 'send' })}>
                 Send to Earth · {date(earth)} <Icon name="mail" />
               </button>
-              <button onClick={() => setReview(false)}>Edit</button>
+              <button ref={focus.detail} data-back onClick={() => setReview(false)}>
+                Edit
+              </button>
             </div>
           ) : (
             <>
@@ -158,7 +162,7 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
                 )}
               </div>
               <div className="row">
-                <button className="action" onClick={() => setReview(true)}>
+                <button ref={focus.trigger()} className="action" onClick={() => setReview(true)}>
                   Review letter <Icon name="next" />
                 </button>
                 <button onClick={() => act({ type: 'back' })}>
@@ -251,7 +255,13 @@ export function Reply({
           </header>
           <p className="prose">{reply.text}</p>
           <div className="row">
-            <button className="text" aria-pressed={view} onClick={() => setView(!view)}>
+            <button
+              data-first
+              data-back={view || undefined}
+              className="text"
+              aria-pressed={view}
+              onClick={() => setView(!view)}
+            >
               {view ? 'Back to the pier' : label}
             </button>
             {sound && audio && (
@@ -307,16 +317,19 @@ export function Inbox({
   run,
   act,
   muted,
+  audio,
   atlas = false,
 }: {
   run: Campaign
   muted: boolean
+  audio?: () => void
   atlas?: boolean
   act: Act
 }) {
   const planet = planetFor(run.target)
   const settled = run.stage !== 'cruise' && !!run.model
   const [open, setOpen] = useState('')
+  const focus = useSubview(open)
   const names = {
     drawing: 'Amara’s drawing',
     report: 'Letter to Earth',
@@ -333,7 +346,7 @@ export function Inbox({
     <article className="stack">
       {open ? (
         <>
-          <button className="text" onClick={() => setOpen('')}>
+          <button ref={focus.detail} className="text" onClick={() => setOpen('')}>
             <Icon name="back" />
             {atlas ? 'Atlas' : 'Mail'}
           </button>
@@ -361,7 +374,7 @@ export function Inbox({
           )}
           {open === 'drawing' && <Letter run={run} />}
           {open === 'report' && <Compose run={run} />}
-          {open === 'reply' && <Reply run={run} muted={muted} />}
+          {open === 'reply' && <Reply run={run} muted={muted} audio={audio} />}
           {open === 'world' && <WorldView run={run} act={act} />}
           {open === 'sky' && planet && <Home planet={planet} year={run.year} />}
           {open === 'archive' && run.archiveResult && (
@@ -394,38 +407,53 @@ export function Inbox({
         <>
           <h2>{atlas ? 'Atlas' : 'Mail'}</h2>
           {atlas && settled && (
-            <button className="text" onClick={() => setOpen('world')}>
+            <button className="text" ref={focus.trigger('world')} onClick={() => setOpen('world')}>
               {run.target.name} · View layers
             </button>
           )}
-          {atlas && settled && planet && <button onClick={() => setOpen('sky')}>Find home</button>}
+          {atlas && settled && planet && (
+            <button ref={focus.trigger('sky')} onClick={() => setOpen('sky')}>
+              Find home
+            </button>
+          )}
           {atlas && run.archiveResult && (
-            <button onClick={() => setOpen('archive')}>Kepler · Calibration</button>
+            <button ref={focus.trigger('archive')} onClick={() => setOpen('archive')}>
+              Kepler · Calibration
+            </button>
           )}
           {atlas && run.lead !== undefined && (
             <p>Next observation · {leads[run.target.route].options[run.lead][0]}</p>
           )}
           {atlas && run.reference?.earth && (
-            <button onClick={() => setOpen('earth')}>Earth · First image</button>
+            <button ref={focus.trigger('earth')} onClick={() => setOpen('earth')}>
+              Earth · First image
+            </button>
           )}
           {atlas && run.reference?.venus && (
-            <button onClick={() => setOpen('venus')}>Venus · Reference clouds</button>
+            <button ref={focus.trigger('venus')} onClick={() => setOpen('venus')}>
+              Venus · Reference clouds
+            </button>
           )}
           {atlas && run.observations.length > 0 ? (
-            <button onClick={() => setOpen('readings')}>
+            <button ref={focus.trigger('readings')} onClick={() => setOpen('readings')}>
               {run.target.name} · Simulated spectra ({run.observations.length})
             </button>
           ) : null}
           {signals.map((s) => (
             <div className="mailrow" key={s.id}>
-              <button className="paper" onClick={() => setOpen(s.id)}>
+              <button className="paper" ref={focus.trigger(s.id)} onClick={() => setOpen(s.id)}>
                 {names[s.id]}
               </button>
               <span>
                 Sent {date(s.emission)} · {s.id === 'report' ? 'At Earth' : 'Received'}{' '}
                 {date(s.reception)}
               </span>
-              <button onClick={() => setOpen(s.id + '-signal')}>Follow signal</button>
+              <button
+                ref={focus.trigger(s.id + '-signal')}
+                onClick={() => setOpen(s.id + '-signal')}
+              >
+                Follow signal
+              </button>
             </div>
           ))}
           {signals.length === 0 && <small>No transmissions received</small>}
@@ -435,7 +463,12 @@ export function Inbox({
   )
 }
 
-function NextLead({ run, act, close }: Play & { close: () => void }) {
+function NextLead({
+  run,
+  act,
+  close,
+  back,
+}: Play & { close: () => void; back: Ref<HTMLButtonElement> }) {
   const { question, clue, options } = leads[run.target.route]
   const o = run.observations.at(-1)!
   return (
@@ -462,7 +495,7 @@ function NextLead({ run, act, close }: Play & { close: () => void }) {
         </p>
       )}
       <small>A plan for later. No time passes and no new readings are taken.</small>
-      <button className="action" onClick={close}>
+      <button ref={back} data-back className="action" onClick={close}>
         <Icon name="back" />
         Back to the shore
       </button>
@@ -472,10 +505,12 @@ function NextLead({ run, act, close }: Play & { close: () => void }) {
 
 export function Ending({ run, act, open, exit }: Play & { open: () => void; exit: () => void }) {
   const [lead, showLead] = useState(false)
+  const focus = useSubview(lead)
   const reflection = reflections[run.reply!.attachment]
   const future = PIER + run.target.ly
   const pending = !archive(run).some((s) => s.id === 'bulletin')
-  if (lead) return <NextLead run={run} act={act} close={() => showLead(false)} />
+  if (lead)
+    return <NextLead run={run} act={act} close={() => showLead(false)} back={focus.detail} />
   return (
     <article className="ending stack">
       <div className="coast">
@@ -488,7 +523,7 @@ export function Ending({ run, act, open, exit }: Play & { open: () => void; exit
         <button className="action" onClick={open}>
           Reopen the Atlas <Icon name="atlas" />
         </button>
-        <button className="text" onClick={() => showLead(true)}>
+        <button ref={focus.trigger()} className="text" onClick={() => showLead(true)}>
           Follow a lead · {leads[run.target.route].question}
         </button>
         {pending ? (

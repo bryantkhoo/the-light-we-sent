@@ -62,7 +62,7 @@ The action column is the compact prompt. The last two columns belong inside opti
 
 ## Finding information again
 
-Give the manual topic groups for Travel and signals, Stars and orbits, Light and gases, and Evidence. Include everyday search terms such as “dip”, “delay”, “air” and “missing”. Keep foundational entries available offline from the title. Only campaign-specific samples depend on discovery. Link a technical term to its definition in one action. Put maths, limitations and source details under Go deeper.
+Give the manual topic groups for Travel and signals, Stars and orbits, Light and gases, and Evidence. Include everyday search terms such as “dip”, “delay”, “air” and “missing”. Keep foundational entries available offline from the title. The topic index includes a collapsible Controls and shortcuts section. Settings can disable E and ? independently of the first-use offers. Only campaign-specific samples depend on discovery. Link a technical term to its definition in one action. Put maths, limitations and source details under Go deeper.
 
 The Notes tab holds per-campaign Atlas entries, pinned guide topics, player annotations and Lumen's saved remarks. Each observation links back to its dated trace, method and source. Allow players to write, edit and remove their own notes. Never alter the original evidence. Keep private text local in First Light and out of analytics. Show “No notes yet” and an action to open the manual on a new save. First Light saves up to 1,200 characters per note on explicit Save. Notes optionally link to a recorded spectrum. Editing a note preserves the creation year. Exports include the player's private text.
 

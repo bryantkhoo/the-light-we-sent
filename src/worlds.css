@@ -40,6 +40,10 @@
 .world-visual figure.stack {
   text-align: left;
 }
+.world-visual .comparison :is(figcaption, small) {
+  background: #090b1ace;
+  box-shadow: 0 0 15px #090b1a;
+}
 .world-visual figure.stack svg {
   width: 100%;
 }
@@ -52,7 +56,22 @@
   image-rendering: pixelated;
   filter: drop-shadow(0 0 38px #6b55772c);
 }
-.turnable {
+.rotating {
+  position: relative;
+  width: min(100%, 55vh);
+  margin: 0.5em auto;
+}
+.rotating .last-layer {
+  position: absolute;
+  pointer-events: none;
+  width: 100%;
+  inset: 0;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.rotating .turnable {
+  width: 100%;
+  margin: 0;
   touch-action: pan-y;
   cursor: grab;
 }
@@ -131,11 +150,17 @@
   .world-visual {
     grid-row: 1;
   }
-  .globe {
+  .globe,
+  .rotating {
     width: min(75vw, 36vh);
   }
   .world-visual figure:not(.stack) small {
     min-height: 0;
+  }
+}
+@media (max-height: 850px) and (min-width: 810px) {
+  .scene:has(.instrument) {
+    padding-bottom: 3vh;
   }
 }
 @media (max-height: 790px) and (min-width: 810px) {

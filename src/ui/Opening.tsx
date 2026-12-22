@@ -130,7 +130,7 @@ function ReferencePlot({ run, act }: Play) {
         {['A', 'B', 'C'].map((b, i) => (
           <button
             key={b}
-            aria-label={`Band ${b}, Earth ${earth[i]}, Venus ${venus[i]}`}
+            aria-description={`Earth ${earth[i]}, Venus ${venus[i]} in depth divided by noise`}
             onClick={() => select(i)}
           >
             <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
@@ -150,7 +150,8 @@ function ReferencePlot({ run, act }: Play) {
               )}
             </svg>
             <span>
-              {b} · {hidden === 'earth' ? '–' : earth[i]} / {hidden === 'venus' ? '–' : venus[i]}
+              <span className="sr">Band </span>
+              {b}, {hidden === 'earth' ? '–' : earth[i]} / {hidden === 'venus' ? '–' : venus[i]}
             </span>
           </button>
         ))}

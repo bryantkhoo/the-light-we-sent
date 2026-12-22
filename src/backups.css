@@ -68,5 +68,19 @@ dialog[aria-label='settings'] .dialogbody {
   padding: clamp(1rem, 3vw, 2rem);
 }
 dialog[aria-label='settings'] :focus {
-  scroll-margin-block: 5rem 1rem;
+  scroll-margin-bottom: 1rem;
+}
+.credits {
+  width: 100%;
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+.credits summary {
+  color: var(--mint);
+  padding-left: 0;
+}
+.credits a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }

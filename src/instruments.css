@@ -57,7 +57,7 @@
 }
 .timeseries button i {
   position: absolute;
-  inset: 0 0 auto;
+  inset: calc(100% * var(--level)) 0 auto;
   height: 0;
   pointer-events: none;
 }
@@ -253,7 +253,7 @@ th {
 .segments > *:first-child {
   border-left: 1px solid var(--grid);
 }
-.segments span {
+.segments > * > span {
   position: absolute;
   top: calc(100% + 0.32em);
   left: 0;

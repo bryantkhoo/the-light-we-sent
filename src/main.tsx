@@ -10,12 +10,14 @@ import { Sources } from './ui/Sources'
 import { Home } from './ui/Home'
 import { planetFor } from './data/catalogue'
 import { Sky } from './art/Sky'
+import { Covered } from './ui/Covered'
 import { Picture } from './art/Picture'
 import { Title } from './art/Title'
 import { chime, enableSound } from './art/score'
 import { date } from './engine/clock'
 import type { Campaign } from './engine/campaign'
 import { Offline, useOffline } from './ui/Offline'
+import { Credits } from './ui/Credits'
 import { useSession } from './session'
 import { preference, remember } from './storage'
 import { Icon } from './ui/Icon'
@@ -36,6 +38,7 @@ import './worlds.css'
 import './correspondence.css'
 import './guide.css'
 import './backups.css'
+import './responsive.css'
 
 type Overlay = { id: 'settings' | 'atlas' | 'mail' | 'sources' | 'home' }
 function Modal({
@@ -115,9 +118,19 @@ function Game() {
   }
   const [overlay, setOverlay] = useState<Overlay>()
   const [sound, setSound] = useState(false)
-  const [still, setStill] = useState(
-    () => preference('still') === 'yes' || matchMedia('(prefers-reduced-motion: reduce)').matches,
+  const [noAudio, setNoAudio] = useState(typeof AudioContext !== 'function')
+  const [shortcuts, setShortcuts] = useState(() => preference('keys') !== 'off')
+  const [stillChoice, setStill] = useState(() => preference('still') === 'yes')
+  const [deviceStill, setDeviceStill] = useState(
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+  useEffect(() => {
+    const query = matchMedia('(prefers-reduced-motion: reduce)')
+    const changed = () => setDeviceStill(query.matches)
+    query.addEventListener('change', changed)
+    return () => query.removeEventListener('change', changed)
+  }, [])
+  const still = deviceStill || stillChoice
   const [full, setFull] = useState(!!document.fullscreenElement)
   const stage = run?.stage
   useEffect(() => {
@@ -140,6 +153,11 @@ function Game() {
     setOverlay({ id: 'sources' })
   }
   const settings = () => setOverlay({ id: 'settings' })
+  const toggleFull = () => {
+    void (full ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(
+      () => setOverlay({ id: 'settings' }),
+    )
+  }
   const atlas = () => setOverlay({ id: 'atlas' })
   const exit = () => {
     if (!dirty) {
@@ -148,8 +166,11 @@ function Game() {
     }
   }
   function audio() {
-    enableSound(!sound)
     setSound(!sound)
+    enableSound(!sound, () => {
+      setSound(false)
+      setNoAudio(true)
+    })
   }
   useLayoutEffect(() => {
     if (loading) return
@@ -178,7 +199,7 @@ function Game() {
         (e.target instanceof HTMLInputElement && e.target.type !== 'range')
       )
         return
-      if (e.key === '?') {
+      if (shortcuts && e.key === '?') {
         const visible = document.querySelector(overlay ? 'dialog[open]' : 'main')
         const topic = visible?.querySelector<HTMLElement>('[data-topic]')?.dataset.topic as
           Topic | undefined
@@ -187,14 +208,17 @@ function Game() {
       }
       if (overlay) return
       if (e.key === 'Escape') {
-        if (tool) act({ type: 'shelve' })
+        // Otherwise the browser can dismiss the new settings dialog with this same key.
+        if (document.fullscreenElement) return
+        e.preventDefault()
+        const back = document.querySelector<HTMLButtonElement>('main [data-back]')
+        if (back) back.click()
+        else if (tool) act({ type: 'shelve' })
         else if (stage === 'compose' || stage === 'calibrate') act({ type: 'back' })
         else settings()
       }
-      if ((stage === 'home' || stage === 'venus') && e.key.toLowerCase() === 'e')
-        document.querySelector<HTMLButtonElement>('[data-observe]')?.click()
-      if ((stage === 'arrival' || stage === 'orbit') && e.key.toLowerCase() === 'e')
-        document.querySelector<HTMLButtonElement>('[data-first]')?.click()
+      if (shortcuts && e.key.toLowerCase() === 'e')
+        document.querySelector<HTMLButtonElement>('main [data-observe]')?.click()
     }
     const changed = () => setFull(!!document.fullscreenElement)
     document.addEventListener('keydown', keys)
@@ -233,7 +257,7 @@ function Game() {
       case 'map':
         return <MapView {...play} sources={sources} />
       case 'cruise':
-        return <Cruise {...play} still={still} paused={!!overlay || !!guide} />
+        return <Cruise {...play} still={still} paused={!!overlay || !!guide || !!error} />
       case 'orbit':
         return <Survey {...play} />
       case 'arrival':
@@ -256,16 +280,17 @@ function Game() {
       case 'transit':
         return <ReturnSignal {...play} />
       case 'coda':
-        return <Reply {...play} muted={!sound} audio={audio} />
+        return <Reply {...play} muted={!sound} audio={noAudio ? undefined : audio} />
       case 'atlas':
         return <Ending {...play} open={atlas} exit={exit} />
     }
   }
 
   return (
-    <HelpContext.Provider value={{ explain, enabled, reset, active: guide?.topic }}>
+    <HelpContext.Provider value={{ explain, enabled, shortcuts, reset, active: guide?.topic }}>
       <div
         data-offline={offline.status}
+        data-shortcuts={shortcuts}
         className={
           'game ' + (still ? 'still ' : '') + (stage ? (tool ? 'analysis' : 'space') : 'landing')
         }
@@ -304,13 +329,15 @@ function Game() {
               <Icon name="guide" />
               Guide
             </button>
-            <button
-              aria-label={sound ? 'Mute' : 'Enable sound'}
-              title={sound ? 'Mute' : 'Enable sound'}
-              onClick={audio}
-            >
-              <Icon name={sound ? 'audio' : 'muted'} />
-            </button>
+            {!noAudio && (
+              <button
+                aria-label={sound ? 'Mute' : 'Enable sound'}
+                title={sound ? 'Mute' : 'Enable sound'}
+                onClick={audio}
+              >
+                <Icon name={sound ? 'audio' : 'muted'} />
+              </button>
+            )}
             <button aria-label="Settings" title="Settings" onClick={settings}>
               <Icon name="settings" />
             </button>
@@ -318,9 +345,8 @@ function Game() {
               <button
                 aria-label={full ? 'Exit fullscreen' : 'Fullscreen'}
                 title={full ? 'Exit fullscreen' : 'Fullscreen'}
-                onClick={() =>
-                  full ? document.exitFullscreen() : document.documentElement.requestFullscreen()
-                }
+                className="wide-fullscreen"
+                onClick={toggleFull}
               >
                 <Icon name="screen" />
               </button>
@@ -329,7 +355,9 @@ function Game() {
         </header>
         <main tabIndex={-1} aria-label={stage ? 'First Light · ' + stage : 'Title'}>
           <div key={run ? run.id + '-' + stage : 'title'} className="scene">
-            {showScreen()}
+            <Covered.Provider value={!!overlay || !!guide || !!error}>
+              {showScreen()}
+            </Covered.Provider>
           </div>
         </main>
         {session.temporary && (
@@ -346,16 +374,30 @@ function Game() {
               <div className="stack settings-list">
                 <h2>Settings</h2>
                 <button
+                  disabled={deviceStill}
                   aria-pressed={still}
                   onClick={() => {
                     remember('still', still ? '' : 'yes')
                     setStill(!still)
                   }}
                 >
-                  Reduced motion · {still ? 'On' : 'Off'}
+                  Reduced motion · {deviceStill ? 'On (device)' : still ? 'On' : 'Off'}
                 </button>
-                <button aria-pressed={sound} onClick={audio}>
-                  Sound · {sound ? 'On' : 'Off'}
+                {noAudio ? (
+                  <small>Audio unavailable · captions on</small>
+                ) : (
+                  <button aria-pressed={sound} onClick={audio}>
+                    Sound · {sound ? 'On' : 'Off'}
+                  </button>
+                )}
+                <button
+                  aria-pressed={shortcuts}
+                  onClick={() => {
+                    remember('keys', shortcuts ? 'off' : 'on')
+                    setShortcuts(!shortcuts)
+                  }}
+                >
+                  Single-key shortcuts · {shortcuts ? 'On' : 'Off'}
                 </button>
                 <Learning
                   toggle={() => offers(!enabled)}
@@ -364,6 +406,12 @@ function Game() {
                     resetOffers((n) => n + 1)
                   }}
                 />
+                {document.fullscreenEnabled && (
+                  <button className="small-fullscreen" onClick={toggleFull}>
+                    <Icon name="screen" />
+                    {full ? 'Exit fullscreen' : 'Fullscreen'}
+                  </button>
+                )}
                 <OpenGuide />
                 {run && (
                   <button className="action" disabled={dirty} onClick={exit}>
@@ -372,12 +420,21 @@ function Game() {
                 )}
                 <Library session={session} close={leave} />
                 <Offline {...offline} />
+                <Credits />
               </div>
             )}
             {p && overlay.id === 'sources' && <Sources planet={p} />}
             {p && run && overlay.id === 'home' && <Home planet={p} year={run.year} />}
             {run && (overlay.id === 'atlas' || overlay.id === 'mail') && (
-              <Inbox act={act} atlas={overlay.id === 'atlas'} run={run} muted={!sound} />
+              <Covered.Provider value={!!guide || !!error}>
+                <Inbox
+                  act={act}
+                  audio={noAudio ? undefined : audio}
+                  atlas={overlay.id === 'atlas'}
+                  run={run}
+                  muted={!sound}
+                />
+              </Covered.Provider>
             )}
           </Modal>
         )}

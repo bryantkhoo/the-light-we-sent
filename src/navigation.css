@@ -213,6 +213,7 @@ dd {
   box-shadow: 0 0 15px var(--gold);
 }
 .journey .probe {
+  left: var(--progress);
   position: absolute;
   transform: translate(-58%, -52%);
   width: 10%;

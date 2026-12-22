@@ -1,0 +1,216 @@
+/* Keep the six mission actions in one line. On phones fullscreen lives in Settings. */
+.small-fullscreen {
+  display: none;
+}
+@media (max-width: 430px) {
+  .small-fullscreen {
+    display: inline-flex;
+  }
+  .wide-fullscreen {
+    display: none;
+  }
+  .bar {
+    padding-inline: 2vw;
+    gap: 0.2em;
+  }
+  .bar nav {
+    margin-left: auto;
+  }
+  .chronometer {
+    font-size: 0.95em;
+  }
+  .lamp {
+    margin-right: 0.3em;
+  }
+  .dialogheader {
+    padding-inline: 0.65rem;
+  }
+  .dialogheader button {
+    min-width: 44px;
+  }
+  .world .turn {
+    gap: 0.25em;
+    flex-wrap: nowrap;
+  }
+  .world .turn input {
+    min-width: 0;
+    flex: 1;
+  }
+  .turn button {
+    flex-shrink: 0;
+  }
+  .turn span {
+    width: 3em;
+  }
+  .attachments .plot {
+    min-width: 0;
+  }
+  .attachments > div {
+    width: 100%;
+  }
+}
+@media (max-width: 355px) {
+  .bar {
+    font-size: 0.82rem;
+    padding-inline: 0;
+  }
+  .bar button {
+    padding-inline: 0.32rem;
+    gap: 0.35em;
+  }
+  .bar .lamp {
+    display: none;
+  }
+  .chronometer {
+    margin-left: 0.4em;
+  }
+  .bar button:has(.icon) {
+    flex-shrink: 0;
+  }
+  .scene {
+    width: 94%;
+  }
+}
+@media (max-width: 760px), (pointer: coarse) {
+  button,
+  summary,
+  input[type='range'],
+  .choices button,
+  .dialogheader button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  button.term {
+    min-height: 44px;
+  }
+  .instrument .measure button {
+    min-height: 44px;
+  }
+  .dial button {
+    padding-inline: 0.4em;
+  }
+  .bar .icon {
+    width: 20px;
+  }
+  .world .record td,
+  .world .record th,
+  .records td,
+  .records th {
+    padding: 0.35em 0.18em;
+    font-size: 0.94em;
+  }
+  .records summary {
+    display: flex;
+    align-items: center;
+  }
+  .records summary:before {
+    content: '▸';
+    margin-right: 0.7em;
+  }
+  .records [open] > summary:before {
+    content: '▾';
+  }
+}
+/* Adjacent day labels alternate between two rows. Tap a full-sized label or its plotted mark. */
+@media (max-width: 604px) {
+  .timeseries {
+    --plot: 90px;
+    height: var(--plot);
+    margin: 0 10px 98px 2.75em;
+  }
+  .timeseries button {
+    --offset: 8px;
+    width: 44px;
+    height: 44px;
+    position: absolute;
+    left: calc((var(--day) + 0.5) * 100% / 11);
+    top: calc(100% + var(--offset));
+    transform: translateX(-50%);
+    padding: 0;
+    display: grid;
+    place-items: center;
+    color: var(--paper);
+    font-size: 1rem;
+  }
+  .timeseries button:nth-of-type(even) {
+    --offset: 52px;
+  }
+  .timeseries button span {
+    position: static;
+    border-bottom: 1px dotted #728b81;
+    min-width: 1.42em;
+    text-align: center;
+  }
+  .timeseries button i {
+    top: calc((var(--level) - 1) * var(--plot) - var(--offset));
+    left: 50%;
+    width: 0;
+  }
+  .timeseries button i:before {
+    background: var(--gold);
+    pointer-events: auto;
+  }
+  .timeseries button i:after {
+    position: absolute;
+    content: '';
+    pointer-events: auto;
+    width: 24px;
+    height: 34px;
+    left: -12px;
+    top: -17px;
+  }
+  .timeseries button.missing i:before {
+    background: #13242d;
+    border: 1px dashed var(--dim);
+    width: 12px;
+    height: 12px;
+  }
+  .timeseries button:before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 2px);
+    height: calc(var(--offset) - 4px);
+    border-left: 1px solid #506d6a;
+  }
+  .timeseries button[aria-pressed='true'] {
+    color: var(--gold);
+    background: #e5a03f22;
+  }
+  .timeseries button[aria-pressed='true']:before {
+    border-color: var(--gold);
+  }
+  .timeseries button:focus-visible {
+    outline-offset: -2px;
+  }
+  .timeseries button:focus-visible i:before {
+    outline: 2px dashed var(--gold);
+    outline-offset: 5px;
+  }
+  .sample-readout {
+    display: block;
+    color: var(--gold);
+  }
+  .sample-control button {
+    padding-inline: 0.3rem;
+  }
+}
+@media (max-width: 340px) {
+  .timeseries {
+    margin-left: 2.4em;
+    margin-right: 11px;
+    margin-bottom: 142px;
+  }
+  .timeseries button:nth-of-type(3n + 1) {
+    --offset: 8px;
+  }
+  .timeseries button:nth-of-type(3n + 2) {
+    --offset: 52px;
+  }
+  .timeseries button:nth-of-type(3n) {
+    --offset: 96px;
+  }
+  .timeseries button i:after {
+    width: 20px;
+    left: -10px;
+  }
+}

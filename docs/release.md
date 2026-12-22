@@ -14,6 +14,12 @@ The game uses fixed stellar positions at J2016.0, one Earth-centred clock and a 
 
 The star map is a rotated Hammer projection of bearings from the Solar System. Find home uses a 16° gnomonic field, north up and east left, aimed opposite the chosen host. It recalculates the field from three-dimensional coordinates. The Sun uses approximate absolute visual magnitude +4.83. Gaia sources use the catalogue G band and inverse-square distance adjustment. A 480-pixel chart has enlarged markers and compressed brightness. The sample differs from the small pre-production SVG because the game adds two fields and includes fainter stars. Treat absent stars as unobserved here. The plane of the orbit diagram, scale of symbols and phase angles are schematic. Its approximate orbit sizes follow [JPL](https://ssd.jpl.nasa.gov/planets/approx_pos.html).
 
+## Local art and sound
+
+The [credits and licences](../public/credits.txt) ship with the static build. Read them from Settings → Credits and data, including offline. Six original OpenAI image generation outputs in `public/art` supply the opening sky, Earth, Venus, the harbour and two paper drawings. The visual boards remain separate. Code draws the probe, lettering, planetary surfaces, changing railing, sky marks and instruments. The chimes, score and 13-second pier recordings use Web Audio. No recordings or voices of real people are included. IBM Plex Mono is bundled via Fontsource. The text file includes its SIL Open Font License and the MIT licence for React, React DOM and Scheduler.
+
+The comparison bands for Earth and Venus, CAL-01 and both spectra for each destination are authored teaching values. The Meridian journey is entirely synthetic. The three catalogue routes, selected star fields and Kepler observations have real sources. The narration, camera, terrain, tilt and cloud patterns are artistic choices.
+
 ## Reproducing the extract
 
 Use the versioned local files for repeatable play. To audit the pipeline with new downloads, issue each manifest query to its endpoint using GET parameters `REQUEST=doQuery`, `LANG=ADQL`, `FORMAT=csv` and `QUERY`. Keep CSV responses outside Git. Record their actual UTC retrieval times. The archive changes over time. A different checksum calls for review.

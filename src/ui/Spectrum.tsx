@@ -47,7 +47,7 @@ export function TracePlot({
         {values.map((n, i) => {
           const ref = reference && templates[reference][i]
           const path = (v: number) => `M0 10H104L120 ${10 + v * 16}H180L196 10H300`
-          const desc = `${bands[i]} · ${n ?? 'No data'}${ref === undefined ? '' : ref ? ' · mark expected' : ' · no mark expected'}`
+          const desc = `${bands[i]} · ${n ?? 'No data'}${marks[i] ? ' · ' + options[marks[i]] : ''}${ref === undefined ? '' : ref ? ' · mark expected' : ' · no mark expected'}`
           const piece = (
             <>
               <svg aria-hidden="true" viewBox="0 0 300 100" preserveAspectRatio="none">
@@ -80,7 +80,8 @@ export function TracePlot({
                 )}
               </svg>
               <span>
-                {bands[i]} · {n ?? '—'} {marks[i] && symbols[marks[i]]}
+                {bands[i]} · {n ?? '—'}{' '}
+                <span aria-hidden="true">{marks[i] && symbols[marks[i]]}</span>
               </span>
             </>
           )
@@ -95,7 +96,7 @@ export function TracePlot({
               {piece}
             </button>
           ) : (
-            <div key={i} className={n === null ? 'missing' : ''} aria-label={desc}>
+            <div key={i} role="img" className={n === null ? 'missing' : ''} aria-label={desc}>
               {piece}
             </div>
           )

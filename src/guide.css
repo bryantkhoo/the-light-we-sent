@@ -12,7 +12,22 @@ dialog[aria-label='Guide'] .dialogheader {
   border-color: #2e484a;
 }
 dialog[aria-label='Guide'] :focus {
-  scroll-margin: 5rem 0 1rem;
+  scroll-margin-bottom: 1rem;
+}
+.controls {
+  margin-top: 1.2em;
+  color: var(--dim);
+}
+.controls summary {
+  color: var(--mint);
+  padding-left: 0;
+}
+.controls .stack {
+  max-width: 67ch;
+  margin-top: 0.5em;
+}
+.game[data-shortcuts='false'] main kbd {
+  display: none;
 }
 .notebook button {
   justify-content: flex-start;

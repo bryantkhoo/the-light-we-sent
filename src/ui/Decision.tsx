@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSubview } from './useSubview'
 import { BIRTH, date, preview } from '../engine/clock'
 import { findingText } from '../engine/evidence'
 import { received } from '../engine/campaign'
@@ -14,6 +15,7 @@ export function Decision({ run, act }: Play) {
   } = run
   const [wait, setWait] = useState(false)
   const [confirm, setConfirm] = useState(false)
+  const focus = useSubview(confirm)
   const chosen = preview(ly, wait)
   return (
     <article className="decision stack">
@@ -50,6 +52,7 @@ export function Decision({ run, act }: Play) {
               const { sent, earth } = preview(ly, w)
               return (
                 <button
+                  data-first={!w || undefined}
                   key={+w}
                   aria-pressed={wait === w}
                   onClick={() => {
@@ -80,10 +83,13 @@ export function Decision({ run, act }: Play) {
               <button className="action" onClick={() => act({ type: 'decide', wait: true })}>
                 Confirm 8 years · {date(chosen.sent)}
               </button>
-              <button onClick={() => setConfirm(false)}>Cancel</button>
+              <button ref={focus.detail} data-back onClick={() => setConfirm(false)}>
+                Cancel
+              </button>
             </div>
           ) : (
             <button
+              ref={focus.trigger()}
               className="action"
               onClick={() => (wait ? setConfirm(true) : act({ type: 'decide', wait: false }))}
             >

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSubview } from './useSubview'
 import { Bearings, OrbitSky, allSky } from '../art/CatalogueSky'
 import { Lumen } from '../art/Lumen'
 import { challenges, planetFor, planets } from '../data/catalogue'
@@ -12,6 +13,7 @@ import { SignalView } from './Signal'
 export function MapView({ run, act, sources }: Play & { sources: () => void }) {
   const p = planetFor(run.target)!
   const [review, setReview] = useState(false)
+  const focus = useSubview(review)
   const [wait, setWait] = useState(false)
   const { arrival, path } = voyage(p.ly)
   const { sent, earth } = preview(p.ly, wait)
@@ -22,7 +24,7 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
       <article className="stack confirm-route">
         <div className="row spread">
           <h2>Set course for {p.name}?</h2>
-          <button data-first className="text" onClick={() => setReview(false)}>
+          <button data-back ref={focus.detail} className="text" onClick={() => setReview(false)}>
             <Icon name="back" />
             Cancel
           </button>
@@ -179,6 +181,7 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
           <small>Earth years · First report follows arrival and first contact.</small>
           <div className="row">
             <button
+              ref={focus.trigger()}
               className="action"
               onClick={() => {
                 setReview(true)
@@ -228,10 +231,13 @@ export function Cruise({ run, act, still, paused }: Play & { still: boolean; pau
         They sent me to carry humanity beyond the Sun. I have their languages, their seeds and
         eleven thousand recordings of rain.
       </p>
-      <div className="journey">
+      <div
+        className="journey"
+        style={{ '--progress': fraction * 100 + '%' } as React.CSSProperties}
+      >
         <div className="route-line" style={{ width: fraction * 100 + '%' }} />
         <Lumen className="coasting" />
-        <style>{`.journey .coasting{left:${fraction * 100}%}`}</style>
+
         <span>Earth</span>
         <span>{target.host}</span>
       </div>

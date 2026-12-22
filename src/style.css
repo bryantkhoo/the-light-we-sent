@@ -190,6 +190,13 @@ small,
 .sky {
   z-index: -1;
 }
+.game.analysis .sky {
+  display: none;
+}
+/* Keep stars clear of the words without dimming the edges of the scene. */
+.space .sky {
+  mask-image: linear-gradient(90deg, #0008, #0003 6%, #0003 94%, #0008);
+}
 .game.analysis:before {
   background: radial-gradient(ellipse at 50% 39%, #0f2729, #071518 62%, #040e14);
 }
@@ -350,6 +357,7 @@ header .eyebrow {
   padding: clamp(1rem, 4vw, 4rem);
 }
 dialog {
+  scroll-padding-top: 5rem;
   background: var(--navy);
   color: var(--paper);
   width: min(90vw, 1080px);
@@ -666,6 +674,10 @@ dialog[open] {
 }
 .diagram span {
   position: absolute;
+}
+.diagram .little,
+.diagram .probe-label {
+  left: var(--probe-x);
 }
 .diagram .little {
   top: 49%;

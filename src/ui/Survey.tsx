@@ -36,7 +36,7 @@ export function Survey({ run, act }: Play) {
           ? 'The photometer holds a separate calibration star.'
           : 'The planet is unresolved. The next reading is a simulation.'}
       </small>
-      <button data-first className="action" onClick={() => act({ type: 'look' })}>
+      <button data-first data-observe className="action" onClick={() => act({ type: 'look' })}>
         {calibration ? 'Resume photometer' : 'Observe atmosphere'} <kbd>E</kbd>
       </button>
     </section>

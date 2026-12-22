@@ -1,6 +1,6 @@
 # The Light We Sent · Technical architecture
 
-**Pre-production design.** The Azure target pairs a Delta lakehouse for scientific data with Lakebase for persistent game state. The [First Light prototype](first-light.md) tests the same game loop offline with a small published dataset and a browser save. All components below are proposed. No infrastructure has been deployed.
+**First Light runs locally.** The browser loads the [r001 dataset](release.md), simulates the mission, and saves each journey in IndexedDB. The diagram describes a future Azure target with a Delta lakehouse for science and Lakebase for persistent game state. The episode uses neither service. No infrastructure has been deployed.
 
 **Design constraint.** A player must be able to investigate a planet, advance the clock and read a letter while Databricks jobs and SQL warehouses are stopped. A failed catalogue refresh must leave current campaigns playable.
 
@@ -51,19 +51,37 @@ Bronze, Silver and Gold are Delta tables backed by ADLS Gen2. Unity Catalog gove
 
 ## Local development
 
-Use three independently testable paths. A designer should be able to try the mail sequence without installing Spark. A data engineer should be able to rebuild the puzzle without launching the game.
+First Light implements the client path. A designer can [run the episode](../README.md#run-locally) without Spark. The development server is bound to loopback. Production files can be served by any local static server at its web root. Use a dedicated origin for First Light since its service worker controls that origin.
+
+```mermaid
+flowchart LR
+    raw["Reviewed catalogue and FITS extracts"] --> checked["Local release checks"]
+    story["Authored story and simulations"] --> checked
+    checked --> build["Vite build with local art and fonts"]
+    build --> server["Local static server"]
+    server --> sw["Integrity-checked offline copy"]
+    sw --> game["Browser · React and Canvas"]
+    game <--> state["One deterministic campaign clock"]
+    game --> worker["Terrain worker"]
+    state <--> save["IndexedDB · one record per journey"]
+    save <--> backup["Local JSON backups"]
+```
+
+The worker caches assets only. The browser replays the rules to validate a loaded save. Each write checks the previous revision in one IndexedDB transaction. The transaction publishes a report, its dated attachments and the new scene together. If two tabs diverge, the player can load the newer record or preserve the other journey as a separate copy. [Recovery and import](gameplay.md#local-saves-in-first-light) cover cases where storage is unavailable.
+
+The data and service paths below describe later work. M10 starts with a local Delta reproduction of the existing release. M11 requires explicit deployment direction.
 
 | Layer | Local implementation | Azure target |
 | --- | --- | --- |
-| Client | React, TypeScript, local static server, pixel renderer under evaluation | Static web hosting, proposed Azure Static Web Apps |
-| Game assets | Small fixture directory and local release manifest | Versioned Azure Blob objects |
+| Client | React, TypeScript, Vite, layered sprites and software-rendered globes | Static web hosting, proposed Azure Static Web Apps |
+| Game assets | Pinned JSON, binary star records, six illustrations and generated audio | Versioned Azure Blob objects |
 | Game state | IndexedDB first, then FastAPI and PostgreSQL via Docker Compose | Authenticated FastAPI service and Lakebase |
 | Processing | Python, local PySpark, open-source Delta Lake on disk | Azure Databricks compute and ADLS Gen2 |
 | Orchestration | Python entry points and fixture tests | Lakeflow Jobs and Spark Declarative Pipelines |
 | Exploration | DuckDB over exported Parquet, local MLflow | Databricks SQL, managed MLflow and Unity Catalog |
 | Internal tools | Local reports | AI/BI dashboards and optional Databricks Apps research console |
 
-**Client path.** Bundle three destinations, a calibration curve, simulated spectra, correspondence and attribution. Cache the chosen release before disconnecting. Expose export and import of a save because clearing browser storage otherwise loses it.
+**Client path.** The game bundles three destinations, the CAL-01 practice curve, an observational Kepler exercise, simulated spectra, correspondence and attribution. The web build caches its assets on first load. Export before clearing browser storage. Private notes are included in the backup.
 
 **Data path.** Keep transformations as functions of input DataFrames. Map logical table names to local Delta paths or Unity Catalog tables in adapters. Run a tiny input snapshot through ingestion, validation, transformation and export. Compare stable IDs, null handling and numeric tolerances against the fixture contract.
 

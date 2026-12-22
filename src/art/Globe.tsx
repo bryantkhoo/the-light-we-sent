@@ -25,7 +25,8 @@ function stipple(
       r = Math.cos(lat)
     const n = Math.round(162 * r)
     for (let i = 0; i < n; i++) {
-      const lon = (i / n + angle / 360) * 2 * Math.PI,
+      // Same camera as the rasterizer. Facing east moves the meridians west.
+      const lon = (i / n - angle / 360) * 2 * Math.PI,
         z = Math.cos(lon) * r
       if (z < 0) continue
       const x = Math.sin(lon) * r
@@ -50,6 +51,18 @@ function stipple(
   c.beginPath()
   c.arc(size / 2, size / 2, radius, 0, Math.PI * 2)
   c.stroke()
+  // Reference ticks are outside the limb, with a longer mark every 30°.
+  c.beginPath()
+  c.lineWidth = size / 256
+  c.strokeStyle = '#82d6c8'
+  for (let i = 0; i < 72; i++) {
+    const a = (i * Math.PI) / 36
+    const point = (r: number) =>
+      [size / 2 + Math.cos(a) * r * size, size / 2 + Math.sin(a) * r * size] as const
+    c.moveTo(...point(0.466))
+    c.lineTo(...point(i % 6 === 0 ? 0.497 : 0.477))
+  }
+  c.stroke()
 }
 
 export function Globe({
@@ -70,18 +83,40 @@ export function Globe({
   values?: Trace
 }) {
   const ref = useRef<HTMLCanvasElement>(null)
+  const old = useRef<HTMLCanvasElement>(null)
+  const prior = useRef<{ wire: boolean; angle: number; model: Model } | undefined>(undefined)
   const drag = useRef<{ x: number; angle: number } | undefined>(undefined)
   const texture = useSurface(model, wire)
   const geo = useMemo(() => (wire ? null : geometry(model, size)), [model, size, wire])
   const pixels = useMemo(() => new ImageData(size, size), [size])
   useLayoutEffect(() => {
     const c = ref.current!.getContext('2d')!
+    const previous = prior.current
+    const overlay = old.current
+    // Crossfade an actual, co-registered frame only when switching Atlas layers.
+    // A drag during the transition immediately takes control of the globe.
+    if (overlay && previous) {
+      if (previous.angle !== angle || previous.model !== model || previous.wire !== wire)
+        overlay.getAnimations().forEach((a) => a.cancel())
+      if (
+        previous.model === model &&
+        previous.angle === angle &&
+        previous.wire !== wire &&
+        !overlay.closest('.still')
+      ) {
+        const frame = overlay.getContext('2d')!
+        frame.clearRect(0, 0, size, size)
+        frame.drawImage(ref.current!, 0, 0)
+        overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: 'ease-out' })
+      }
+    }
+    prior.current = { wire, angle, model }
     if (geo && texture) {
       raster(model, texture, geo, year, angle, pixels.data)
       c.putImageData(pixels, 0, 0)
     } else stipple(c, size, model, angle, values)
   }, [texture, model, geo, angle, pixels, year, size, values])
-  return (
+  const face = (
     <canvas
       ref={ref}
       data-ready={wire || !!texture}
@@ -115,5 +150,12 @@ export function Globe({
       }
       role="img"
     />
+  )
+  if (!rotate) return face
+  return (
+    <div className="rotating">
+      {face}
+      <canvas className="last-layer" ref={old} width={size} height={size} aria-hidden="true" />
+    </div>
   )
 }

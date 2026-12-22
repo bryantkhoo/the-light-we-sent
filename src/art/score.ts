@@ -4,21 +4,52 @@ let master: GainNode | undefined
 let timer: number | undefined
 let muted = true
 let chord = 0
-export function enableSound(enabled: boolean) {
+export function enableSound(enabled: boolean, unavailable: () => void) {
   muted = !enabled
-  if (enabled && window.AudioContext) {
-    context ??= new AudioContext()
+  if (enabled) {
+    try {
+      context ??= new AudioContext()
+    } catch {
+      muted = true
+      unavailable()
+      return
+    }
     if (!master) {
       master = context.createGain()
       master.connect(context.destination)
     }
-    void context.resume()
+    void context.resume().catch(() => {
+      enableSound(false, unavailable)
+      unavailable()
+    })
     if (timer === undefined) playChord()
   }
   if (master && context) master.gain.setTargetAtTime(enabled ? 1 : 0, context.currentTime, 0.04)
   if (!enabled) {
     window.clearTimeout(timer)
     timer = undefined
+  }
+}
+// Use the same gesture-unlocked context as the score. Duck the score while
+// Amara's microphone is live, including when listening from the Atlas.
+export function playClip(data: Float32Array<ArrayBuffer>, rate: number, offset: number) {
+  if (!context || !master || muted || offset >= data.length / rate) return
+  const ctx = context
+  const level = master.gain
+  const buffer = ctx.createBuffer(1, data.length, rate)
+  buffer.copyToChannel(data, 0)
+  const source = ctx.createBufferSource()
+  source.buffer = buffer
+  const volume = ctx.createGain()
+  volume.gain.value = 0
+  volume.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.015)
+  source.connect(volume).connect(ctx.destination)
+  level.setTargetAtTime(0.18, ctx.currentTime, 0.1)
+  source.start(0, Math.max(0, offset))
+  return () => {
+    volume.gain.setTargetAtTime(0, ctx.currentTime, 0.005)
+    source.stop(ctx.currentTime + 0.03)
+    level.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.16)
   }
 }
 function playChord() {

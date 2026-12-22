@@ -24,7 +24,13 @@ On activation, keep the star in place. Fade the terrain into stippled contours. 
 - Offer reduced motion and a skip control for long transitions. Keep the player in control of when to read a message.
 - Test a phone layout with one instrument at a time, tap selection and a bottom sheet for evidence. Avoid hover-only controls.
 
-The reference studies are concept art. Compare layered pixel sprites and pixel-rendered 3D in motion before selecting a renderer.
+### First Light implementation
+
+The layered sunrise keeps the authored shore lights, edge glow and cloud forms. Earth and Venus share that approach. The three new worlds use a 256-pixel software sphere with a seeded terrain map and a separate sky. Its surface and orientation are illustrative. Its rotation persists independently of measured star positions. The evidence layer uses the same centre, radius, axis and angle, with sparser stipples where the simulated data have gaps. The layer change takes 350 ms, snaps in reduced motion, and yields immediately to a drag. The player can always read the numbers below the graph.
+
+The [comparison script](../scripts/scene-review.mjs) exercises both sunrise alternatives at two resolutions and a real rotating Atlas model. The experiment keeps the lettering and controls at browser resolution. The title uses custom pixel lettering. Play uses IBM Plex Mono. The guided introduction, illustrated views and instruments have independent text layers.
+
+On narrow screens, a single scrolling column keeps the evidence table directly under the reading. The days alternate between two rows of touch targets. Selecting a day echoes its brightness above the chart. Fullscreen moves into Settings on the smallest layout. Phone support remains a feasibility study pending physical device tests.
 
 ## First Light screen specification
 
@@ -85,7 +91,9 @@ The arrival year is the earliest the recipient could see the report. Do not reve
 | Activate | Enter or Space, E for Observe in orbit | Activate labelled control |
 | Adjust period | Left and right, Shift for fine steps | Drag dial or use step controls |
 | Change surface | Tab through navigation, named Atlas and Mail actions | Select text action |
-| Back | Escape closes the topmost view | Visible Back action |
+| Back | Escape closes a view or opens Settings | Visible Back action |
+| Help | ? opens the local explanation outside text entry | Explain this or Guide |
+| Rotate | Arrows on the model slider or the turn controls | Drag the globe or tap a turn control |
 
 Keep native text entry and browser shortcuts intact. Do not bind single letters while typing. Provide a numeric table for every plot, including time, flux and quality flag. Distinguish measured, reference and missing samples by solid, dotted and hatched marks. Announce only committed measurements to assistive technology. The waves recording needs a description of both the wind against the coat and the sound of surf.
 

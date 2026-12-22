@@ -6,6 +6,7 @@ import { Icon } from './Icon'
 export const HelpContext = createContext({
   explain: (_topic?: Topic, _demo?: boolean) => {},
   enabled: true,
+  shortcuts: true,
   reset: 0,
   active: undefined as Topic | undefined,
 })
@@ -14,7 +15,7 @@ export function Help({ topic }: { topic: Topic }) {
   return <Offer key={topic + '-' + reset + '-' + enabled} topic={topic} />
 }
 function Offer({ topic }: { topic: Topic }) {
-  const { explain, enabled, active } = useContext(HelpContext)
+  const { explain, enabled, active, shortcuts } = useContext(HelpContext)
   const key = 'seen.' + topic
   const [offered, offer] = useState(() => enabled && !preference(key))
   const trigger = useRef<HTMLButtonElement>(null)
@@ -61,7 +62,7 @@ function Offer({ topic }: { topic: Topic }) {
       <button
         className="explain"
         aria-label="Explain this"
-        title="Explain this (?)"
+        title={shortcuts ? 'Explain this (?)' : 'Explain this'}
         ref={trigger}
         onClick={() => {
           dismiss()
@@ -82,7 +83,7 @@ export function Term({ topic, children }: { topic: Topic; children: string }) {
   )
 }
 export function Learning({ toggle, reset }: { toggle: () => void; reset: () => void }) {
-  const { enabled } = useContext(HelpContext)
+  const { enabled, shortcuts } = useContext(HelpContext)
   const [done, setDone] = useState(false)
   return (
     <section className="learning">
@@ -110,7 +111,9 @@ export function Learning({ toggle, reset }: { toggle: () => void; reset: () => v
       <small role="status">
         {done
           ? 'Invitations restored on this device.'
-          : 'Press ? for an explanation, or open the guide at any time.'}
+          : shortcuts
+            ? 'Press ? for an explanation, or open the guide at any time.'
+            : 'Open the guide or select the question mark for an explanation.'}
       </small>
     </section>
   )

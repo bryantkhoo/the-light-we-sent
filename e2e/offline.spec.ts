@@ -25,6 +25,7 @@ test('A warm local build can start offline, reload a selected dial, investigate,
   })
   for (const path of [
     '/index.html',
+    '/credits.txt',
     '/art/whale.png',
     '/art/return.png',
     '/art/harbour.png',
@@ -43,6 +44,16 @@ test('A warm local build can start offline, reload a selected dial, investigate,
   }
   const first = await page.reload()
   expect(first?.fromServiceWorker()).toBeTruthy()
+  await hit('Settings')
+  await modal.getByText('Credits and data').click()
+  const newTab = context.waitForEvent('page')
+  await modal.getByRole('link', { name: /Full credits/ }).click()
+  const notices = await newTab
+  await expect(notices.locator('body')).toContainText('CC BY-NC 3.0 IGO')
+  await expect(notices.locator('body')).toContainText('Kepler KIC 11446443')
+  await expect(notices.locator('body')).toContainText('SIL OPEN FONT LICENSE')
+  await notices.close()
+  await hit('Close')
   await toMap(page)
   await depart(page, 'Proxima Cen b')
   await hit('Wait for signal')

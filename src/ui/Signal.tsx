@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { Covered } from './Covered'
+import { useEffect, useState, useId, useContext, type CSSProperties } from 'react'
 import { date, distance, position, voyage, waveRadius, type Signal } from '../engine/clock'
 import { Lumen } from '../art/Lumen'
 import { Help } from './Help'
@@ -13,8 +14,13 @@ export function SignalView({
   target: Target
   forecast?: boolean
 }) {
+  const home = useId()
   const [step, setStep] = useState(0)
   const [playing, setPlaying] = useState(false)
+  const covered = useContext(Covered)
+  useEffect(() => {
+    if (covered) setPlaying(false)
+  }, [covered])
   function seek(next: number) {
     setPlaying(false)
     setStep(next)
@@ -48,10 +54,10 @@ export function SignalView({
         </span>
         <Help topic="signal" />
       </header>
-      <div className="diagram">
+      <div className="diagram" style={{ '--probe-x': x / 9 + '%' } as CSSProperties}>
         <svg viewBox="0 0 900 340" aria-hidden="true">
           <defs>
-            <radialGradient id="home">
+            <radialGradient id={home}>
               <stop stopColor="#88ffff" stopOpacity=".4" />
               <stop offset="1" stopColor="#3db1ff" stopOpacity="0" />
             </radialGradient>
@@ -63,7 +69,7 @@ export function SignalView({
             strokeDasharray={forecast ? '6 5' : '0'}
           />
           <circle cx="646" cy="170" r="5" fill="var(--gold)" />
-          <circle cx="226" cy="170" r="44" fill="url(#home)" />
+          <circle cx="226" cy="170" r="44" fill={`url(#${home})`} />
           <circle cx="226" cy="170" r="7" fill="#73e4fc" />
           <circle
             className="wave"
@@ -87,11 +93,8 @@ export function SignalView({
           ) : null}
         </svg>
         <Lumen className="little" />
-        <style>{`.diagram .little{left:${x / 9}%}`}</style>
         <span className="earth-label">Earth</span>
-        <span className="probe-label" style={{ left: x / 9 + '%' }}>
-          Lumen
-        </span>
+        <span className="probe-label">Lumen</span>
       </div>
       <div className="row spread readout">
         <b>
@@ -112,6 +115,7 @@ export function SignalView({
         </button>
         <input
           aria-label="Signal progress"
+          aria-valuetext={`Year ${date(year)} · radius ${date(radius)} light-years`}
           type="range"
           min="0"
           max="100"

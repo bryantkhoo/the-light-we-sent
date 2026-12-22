@@ -2,7 +2,7 @@
 
 ## A question worth following
 
-The player opens Amara's drawing while looking at three stars. One has a striking light curve. Another has an uncertain spectrum. The closest offers the earliest chance of an answer. Selecting one changes what the player can tell her and when.
+The player chooses a route among three stars. Each offers a different question about light passing through an atmosphere. The closest offers the earliest chance of an answer. Amara’s drawing is waiting at the destination or reaches Lumen after arrival. The choice of route changes what the player can tell her and when.
 
 | Step | Player action | Result |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ The player opens Amara's drawing while looking at three stars. One has a strikin
 | Transmit | Choose wording and attach an entry | Queue a letter and mark which memory it references |
 | Reflect | Read a later reply or Lumen's note | Follow a new lead or continue the campaign |
 
-## Two proposed instruments
+## Two instruments
 
 **Transit photometer.** Drag the trial period or use arrow keys to fold a brightness series. Mark the recurring dip. Show how a half-period can mix flat intervals and dips. Offer a hint on request after a mismatch. Accept a candidate period within the fixture's tolerance and let the player flag ambiguity. A recurring dip alone cannot confirm a planet.
 
@@ -40,7 +40,7 @@ A good stopping point closes one question and reveals another. Let the player sa
 
 ## First Light rules
 
-The following is a playable design proposal for [First Light](first-light.md). Use the fixed test data below to tune decisions before substituting released observations. The full campaign retains free choice of target. The prototype follows one expedition to its first answer.
+The [First Light episode](first-light.md) follows one expedition to its first answer. Start a new journey to choose another destination. The main route uses the [r001 release](release.md). The separate Meridian fixture keeps the same test clock and both reply variants available at `/?practice`.
 
 ### What the player learns to do
 
@@ -68,6 +68,14 @@ The following is a playable design proposal for [First Light](first-light.md). U
 | CODA | Open response | Record callback, unlock optional lead and save | ATLAS |
 
 Opening the Atlas, editing an unsent draft, reading help or cancelling a preview never advances time. Back from COMPOSE returns to DECIDE before the window is spent and REVIEW afterwards. Revisiting REVIEW never charges time again. Resume at the last committed state with instrument selections restored. If persistence fails, preserve the draft and retry the same action ID.
+
+### Returning to a scene
+
+Escape closes a dialog or returns to the preceding choice. It cancels a course preview or the confirmation to spend eight years, and returns a reviewed letter to editing. At an instrument it goes back to orbit. In other scenes it opens Settings. The browser can reserve the first Escape for leaving fullscreen. Where a preview replaces its trigger, focus moves to a safe action, such as Cancel or Edit. Reopening and closing the Guide restores the previous control.
+
+The E key acts only on a displayed observation shortcut. Waiting for a signal requires an explicit choice. Settings → Single-key shortcuts can turn off E and ? together. The Guide lists the controls under its topic index. A device preference for reduced motion takes effect immediately and overrides the game switch.
+
+Signal playback pauses behind a dialog. Changing sound during a captioned recording keeps the same place in the recording. Opening another view stops the recording so a replay from the Atlas can play alone. The soundtrack starts on request. With sound off or unavailable, the player can read the complete description or play the timed captions.
 
 ### Local saves in First Light
 

@@ -1,6 +1,6 @@
 # Development backlog · The Light We Sent
 
-**Status: M8 checked.** Resume at M9. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
+**Status · M9 verification underway.** Resume with the complete production suite and handoff. See [the acceptance plan](first-light.md) and [build brief](build-brief.md).
 
 ## First playable encounter
 
@@ -39,3 +39,4 @@ Keep the next task current. Append one row per meaningful checkpoint. If interru
 | M6 | Build and 22 unit tests pass. All 18 route, window and memory combinations in Chromium plus S1 to S5 checks passed | Finish the offline guide and per-journey notes | M7 |
 | M7 | Build, 24 unit tests and 9 Chromium checks including L1–L5 passed. See [keyboard and guide review](checkpoints.md) | Protect atomic writes, validate backups and cache the release offline | M8 |
 | M8 | Release checks, build, 27 unit and 11 targeted Chromium tests passed. [Offline play and recovery](checkpoints.md) include a [sample save](examples/meridian.json) | Review playability, visuals and accessibility, run the full suite and prepare the local handoff | M9 |
+| M9 review | 28 unit tests, targeted Chromium checks, renderer comparison, 24 scenes at each desktop size and on a touch viewport. Eight first-pass Firefox and WebKit checks per engine. Broken then valid cache replacement preserved queued mail. See [the log](checkpoints.md) | Clean checkout regression suite, package and evidence | M9 handoff |
