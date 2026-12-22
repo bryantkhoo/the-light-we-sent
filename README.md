@@ -76,7 +76,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser tests use the production build and start their own server on port 4180. To use an installed Chromium, set `CHROMIUM_PATH` to its absolute executable path. See the [latest playtest and screenshots](docs/playtest-revision.md) and the [original M9 log](docs/verification.md) for the full matrix, offline updates and real-time reading test. The [playtest sheet](docs/playtest.md) keeps the human questions separate. Never commit player exports or raw catalogues.
+The browser tests use the production build and start their own server on port 4180. To use an installed Chromium, set `CHROMIUM_PATH` to its absolute executable path. See the [latest playtest and screenshots](docs/playtest-revision.md) and the [original M9 log](docs/verification.md) for the full matrix, offline updates and real-time reading test. To review changes on the same route, [compare both editions](docs/playtest-revision.md#compare-the-two-editions). The [playtest sheet](docs/playtest.md) keeps the human questions separate. Never commit player exports or raw catalogues.
 
 ## What changes as you play
 

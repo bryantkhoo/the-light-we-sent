@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Light We Sent · A visual playthrough</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --dim: #abb7cd;
+        --gold: #ffce81;
+        --mint: #a3e3d5;
+        --edge: #354158;
+        --ink: #0a0e1a;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: #faf2e5;
+        font:
+          16px/1.42 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(96%, 1740px);
+        margin: auto;
+        padding: 12px 0 16px;
+      }
+      header,
+      nav,
+      .modes,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--edge);
+        margin-bottom: 12px;
+      }
+      h1 {
+        font:
+          normal clamp(17px, 1.6vw, 26px) Georgia,
+          serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+      h1::before {
+        content: '✦';
+        color: var(--gold);
+        margin-right: 12px;
+      }
+      small,
+      .key {
+        color: var(--dim);
+        font: 13px/1.5 monospace;
+      }
+      nav {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 8px;
+        width: min(100%, 412px);
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--edge);
+        border-radius: 4px;
+        min-height: 44px;
+        padding: 0 14px;
+        cursor: pointer;
+      }
+      select {
+        min-width: 0;
+        width: 100%;
+        background-color: var(--ink);
+        text-overflow: ellipsis;
+      }
+      .steps button {
+        font-size: 22px;
+        padding: 0;
+      }
+      button[aria-pressed='true'] {
+        color: var(--gold);
+        background: #282122;
+        border-color: #c2975b;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.44;
+      }
+      button:hover:enabled,
+      select:hover {
+        border-color: var(--mint);
+      }
+      :focus-visible,
+      #stage:has(input:focus-visible) {
+        outline: 3px solid var(--mint);
+        outline-offset: 3px;
+      }
+      figure {
+        margin: 12px 0 0;
+      }
+      #stage {
+        position: relative;
+        margin: auto;
+        width: min(100%, max(520px, calc((100svh - 220px) * 16 / 9)));
+        aspect-ratio: 16/9;
+        box-shadow: 0 0 0 1px var(--edge);
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        user-select: none;
+      }
+      #stage:not([data-view='both']) img {
+        position: absolute;
+        inset: 0;
+      }
+      [data-view='after'] #before,
+      [data-view='before'] #after,
+      #stage:not([data-view='split']) input,
+      #stage:not([data-view='split']) #rule {
+        display: none;
+      }
+      [data-view='split'] #before {
+        clip-path: inset(0 calc(100% - var(--at)) 0 0);
+        z-index: 1;
+      }
+      #rule {
+        pointer-events: none;
+        position: absolute;
+        left: var(--at);
+        top: 0;
+        bottom: 0;
+        border-left: 2px solid var(--gold);
+        z-index: 2;
+        transform: translateX(-1px);
+      }
+      #rule::after {
+        content: '↔';
+        font-size: 21px;
+        position: absolute;
+        left: -1px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        line-height: 31px;
+        text-align: center;
+        color: var(--ink);
+        background: var(--gold);
+      }
+      input[type='range'] {
+        opacity: 0;
+        cursor: ew-resize;
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        touch-action: pan-y;
+      }
+      #stage[data-view='both'] {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        aspect-ratio: auto;
+        gap: 10px;
+        box-shadow: none;
+      }
+      [data-view='both'] img {
+        box-shadow: 0 0 0 1px var(--edge);
+      }
+      figcaption {
+        max-width: 1100px;
+        text-align: center;
+        margin: 14px auto 0;
+        text-wrap: balance;
+      }
+      .key {
+        color: var(--mint);
+        white-space: nowrap;
+      }
+      footer {
+        justify-content: center;
+        text-align: center;
+        margin-top: 8px;
+      }
+      @media (max-width: 930px) {
+        nav {
+          justify-content: center;
+        }
+        header {
+          flex-direction: column;
+          padding-bottom: 8px;
+          gap: 4px;
+        }
+        .modes {
+          width: 100%;
+          justify-content: center;
+          gap: 4px;
+        }
+        .modes button {
+          padding: 0 9px;
+          font-size: 14px;
+        }
+        main {
+          width: 93%;
+        }
+        #stage[data-view='both'] {
+          grid-template-columns: auto;
+        }
+        #stage {
+          max-width: 100%;
+        }
+      }
+      @media (max-width: 410px) {
+        .modes button {
+          padding: 0 6px;
+          font-size: 13px;
+        }
+        select {
+          padding: 0 4px;
+          font-size: 15px;
+        }
+        h1 {
+          font-size: 16px;
+        }
+        small,
+        .key {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>The Light We Sent</h1>
+        <small>Ross 128 b · Visual review · Spoilers</small>
+      </header>
+      <nav aria-label="Review controls">
+        <div class="steps">
+          <button id="back" aria-label="Previous scene">←</button>
+          <select id="scene" aria-label="Scene"></select>
+          <button id="next" aria-label="Next scene">→</button>
+        </div>
+        <div class="modes" role="group" aria-label="Screen version">
+          <button data-mode="before">Original</button>
+          <button data-mode="split">Compare</button>
+          <button data-mode="both">Side by side</button>
+          <button data-mode="after">Current</button>
+        </div>
+      </nav>
+      <figure>
+        <div id="stage">
+          <img id="before" alt="" draggable="false" />
+          <img id="after" alt="" draggable="false" />
+          <div id="rule"></div>
+          <input
+            id="divide"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Show original on the left and current on the right"
+          />
+        </div>
+        <figcaption id="caption" aria-live="polite"></figcaption>
+      </figure>
+      <footer><span class="key" id="key"></span></footer>
+    </main>
+    <script type="application/json" id="captures">
+      __CAPTURES__
+    </script>
+    <script>
+      const slides = JSON.parse(document.querySelector('#captures').textContent)
+      const el = (id) => document.getElementById(id)
+      const menu = el('scene')
+      const stage = el('stage')
+      const divider = el('divide')
+      const modes = [...document.querySelectorAll('button[data-mode]')]
+      let mode = 'after'
+      slides.forEach(({ title }, index) =>
+        menu.add(
+          new Option(
+            String(index + 1).padStart(2, '0') + ' / ' + slides.length + '   ·   ' + title,
+            index,
+          ),
+        ),
+      )
+      function drag() {
+        stage.style.setProperty('--at', divider.value + '%')
+        divider.setAttribute('aria-valuetext', divider.value + ' percent original')
+      }
+      function view() {
+        const pair = Boolean(slides[menu.selectedIndex].before)
+        const visible = pair ? mode : 'after'
+        stage.dataset.view = visible
+        for (const button of modes) {
+          button.disabled = !pair && button.dataset.mode !== 'after'
+          button.setAttribute('aria-pressed', String(visible === button.dataset.mode))
+        }
+        el('key').textContent = pair
+          ? {
+              before: 'Original · M9 · 1440 × 810',
+              after: 'Current · 1440 × 810',
+              both: matchMedia('(max-width:930px)').matches
+                ? 'Original above · Current below'
+                : 'Original left · Current right',
+              split: 'Original ← Drag to compare → Current',
+            }[visible]
+          : 'Current · No original capture'
+      }
+      function scene(index) {
+        menu.selectedIndex = (index + slides.length) % slides.length
+        const slide = slides[menu.selectedIndex]
+        for (const key of ['before', 'after']) {
+          const image = el(key)
+          if (slide[key]) {
+            image.src = slide[key]
+            image.alt = (key === 'before' ? 'Original' : 'Current') + ' · ' + slide.title
+          } else {
+            image.removeAttribute('src')
+            image.alt = ''
+          }
+        }
+        el('caption').textContent = slide.note
+        view()
+      }
+      for (const button of modes)
+        button.onclick = () => {
+          mode = button.dataset.mode
+          view()
+        }
+      el('next').onclick = () => scene(menu.selectedIndex + 1)
+      el('back').onclick = () => scene(menu.selectedIndex - 1)
+      menu.onchange = () => scene(menu.selectedIndex)
+      divider.oninput = drag
+      matchMedia('(max-width:930px)').addEventListener('change', view)
+      drag()
+      scene(0)
+    </script>
+  </body>
+</html>

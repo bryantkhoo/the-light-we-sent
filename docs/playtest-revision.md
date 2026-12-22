@@ -43,6 +43,10 @@ Start the replay from the shore or Mail. The upper clock stays on your journey. 
 <details>
 <summary>Check the six possible timelines after playing</summary>
 
+| Lumen sends the second reading | Lumen receives Amara’s reply |
+| --- | --- |
+| [![A letter leaves Ross 128 b in 2267.01](screenshots/revision/22d-letter.png)](screenshots/revision/22d-letter.png) | [![The recording of Amara at 36 arrives when she is 47 on Earth](screenshots/revision/22e-return.png)](screenshots/revision/22e-return.png) |
+
 Each cell shows Amara’s age on Earth when the event occurs. The reply keeps the age at which she recorded it, even after the return journey. The model assumes she replies immediately.
 
 | Destination | Reads the first letter | Lumen receives her reply | Reads after one more observation | Lumen receives the later reply |
@@ -58,6 +62,19 @@ For GJ 876 b the drawing catches Lumen in 2260, before arrival in 2276.19. If yo
 ## Compatibility
 
 New journeys use `first-light-2`. Older saves keep their original wording. The release `r001`, numeric clock and drawing date are unchanged. A revised letter cannot rewrite an old keepsake. Help, captions, keyboard access, reduced motion, the sample journey and offline storage still work without audio.
+
+## Checks on build `2aabe766ff024bca`
+
+On 22 December 2026 the downloaded game passed **67 Chromium tests** in 22 minutes and 39 seconds. None were skipped, retried or flaky. The install, data checks, TypeScript and 37 unit tests also passed.
+
+- All 18 combinations of destination, reply and observation window reached the expected outcome. A real five-minute reading pause left the clock alone. The tests covered help declined, help replayed during a draft, both pier recordings and the letter replay.
+- The [accessibility checks](../e2e/accessibility.spec.ts) covered the guide, instruments, keepsakes and replay. A keyboard-only journey at 200% equivalent ran from launch to save and resume.
+- [28 views](../e2e/viewport.spec.ts) at each of 1280 × 720, 1366 × 768, 1440 × 810, 1920 × 1080 and 390 × 844 passed the checks for focus, layout, control sizes and sampled text contrast. The narrow screen used touch emulation. A separate 15-width check from 320 to 1920 pixels verified the gap between **Watch the tide** and **Replay the years** or their vertical stacking.
+- Two saved journeys survived the [M9 upgrade](../e2e/upgrade.spec.ts) and continued offline. The optional [PostgreSQL transfer](../e2e/transfer.spec.ts) kept the private note in the original browser save and returned the reply to a separate slot.
+- Firefox and WebKit each passed three additional checks on the current game. Both exercised replay, reduced motion and the dated pier. Firefox also covered all 28 views at 1280 × 720 and WebKit at 390 × 844.
+- A clean build of [2184bbe](https://github.com/bryantkhoo/the-light-we-sent/commit/2184bbeaa91c8644be4884c63cfa09c4e3832bf3) produced the same 20-file ZIP, 13,124,267 bytes. SHA-256 `fbb71259f3bf3af3e860ae6bf9b4621d7cc5b19b29af35d243daaee0351db893`. The preview also served all 17 assets with matching integrity hashes.
+
+Physical phones, native Safari, screen-reader users, human listening and [player comprehension](playtest.md) remain open. The comparison tool includes the ending.
 
 ## Test the download
 
@@ -81,12 +98,25 @@ FIRST_LIGHT_KIT="$trial/First-Light" PREVIOUS_DIST="$previous/dist" \
   npm run test:browser -- --fully-parallel --reporter=list,json
 ```
 
-The [PostgreSQL transfer](../service/README.md#check-a-journey-from-browser-to-postgresql-and-back) is a separate opt-in test.
+The [PostgreSQL transfer](../service/README.md#check-a-journey-from-browser-to-postgresql-and-back) is a separate opt-in test. To include it in the same run, install the service test dependencies and run `export TLWS_TRANSFER_PYTHON="$PWD/service/.venv/bin/python"` before the full suite.
+
+### Compare the two editions
+
+Use the 1440 × 810 captures from the test above. The [comparison tool](../scripts/compare.py) pairs thirteen original M9 screenshots with the same moments in a fresh game and includes four more views of size, tide and replay. Each PNG keeps its original pixels. The screenshots use the Ross 128 b route, the sound question and a second observation.
+
+```sh
+python3 scripts/compare.py "$trial/review/1440" "$trial/First-Light-Review.html"
+node scripts/check-review.mjs "$trial/First-Light-Review.html"
+```
+
+Open the HTML file and choose **Compare**. Drag the divider or focus it with Tab and use the arrow keys. For longer passages choose **Side by side**. On a phone the original appears above the newer version. The standalone file embeds all 30 images and works offline. For a local web server, `python3 scripts/compare.py --web "$trial/review/1440" "$trial/screens"` creates a new folder with a small index and separate images. Both versions stay outside the game download.
+
+The [viewer check](../scripts/check-review.mjs) decodes the images, matches the frame counts, tests keyboard and pointer movement and checks all four views at twelve widths. It accepts the standalone file or a loopback URL ending in a slash.
 
 ## Checks on build `6b9c5a75db119c54`
 
 - TypeScript, release checks and 34 unit tests passed. Chromium passed all 65 tests. The full run included the 18 route, memory and observation combinations, a five-minute real-time pause, sound and captions, keyboard-only play, refusal of help, offline reload, concurrent saves and upgrade from M9 (`e330bad`).
 - The 1280 × 720 accessibility scan included the pier. The visual run checked 25 frames at each of 1280 × 720, 1366 × 768, 1440 × 810, 1920 × 1080 and 390 × 844. It reported no unexpected scrolling, undersized touch targets or sampled text contrast failures after adjusting star masks, captions, the sound label and vertical spacing. The phone run used touch emulation. It allows vertical scrolling.
-- The production preview served all 17 cached resources with matching integrity hashes. The screenshots above come from the 1280 × 720 run. See [the earlier verification log](verification.md) for the commands. For the upgrade run substitute `e330bad` for the previous checkout and set `PREVIOUS_DIST` to its build directory.
+- The production preview served all 17 cached resources with matching integrity hashes. The opening, letter, Kepler, size and tide screenshots come from this 1280 × 720 run. See [the earlier verification log](verification.md) for the commands. For the upgrade run substitute `e330bad` for the previous checkout and set `PREVIOUS_DIST` to its build directory.
 - Playwright WebKit passed 18 targeted journeys and interactions. Firefox passed the 17 non-audio checks. The score needed a working audio device in this headless environment. With a local 48 kHz stereo output, Firefox passed the score test and both pier recordings. These checks verify scheduling, levels and playback controls.
 - Automated tests cannot establish whether a real player understands the science, enjoys the pacing or finds the mix comfortable. Native Safari, a physical phone, assistive technology users and human listening sessions remain open. See the [playtest questions](playtest.md).

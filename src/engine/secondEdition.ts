@@ -60,10 +60,7 @@ export const life = [
     'I work the morning boat now. I read your letter on the first run, before the gulls woke up.',
   ],
   [2269, 'I had to sit down on the pier when I saw who it was from.'],
-  [
-    2276,
-    'My daughter read your letter out loud on the pier. She sounded out your name twice.',
-  ],
+  [2276, 'My daughter read your letter out loud on the pier. She sounded out your name twice.'],
   [
     2288,
     'My daughter brought your letter off her boat. For a moment I thought it was addressed to her.',
