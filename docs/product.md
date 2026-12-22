@@ -28,3 +28,34 @@ The first playtest should tell us whether players can explain a discovery, disti
 | How much of the campaign belongs on phones? | Start with reading mail and inspecting evidence | Test touch targets and scientific charts on a small screen |
 
 Detailed proposals live in the linked [design documents](../README.md). Record a decision here when it changes the agreed direction.
+
+## Product requirements for First Light
+
+The first audience is a curious player with no astronomy background. A second audience is the person maintaining the scientific catalogue. A new release should improve the questions available to future players while preserving what an existing player learned.
+
+| ID | Requirement | Evidence of success |
+| --- | --- | --- |
+| P1 | Give the player a personal reason to investigate | A player can say why the drawing matters and reopen it |
+| P2 | Make observations understandable through interaction | A player explains why a brightness dip repeats and what remains uncertain |
+| P3 | Give route choice a visible consequence | Two routes expose different evidence and communication dates |
+| P4 | Make elapsed time predictable | Before sending, a player can identify the year Earth receives the report |
+| P5 | Reflect a remembered choice | An attachment or reply changes with the thought selected on arrival |
+| P6 | Keep play independent of cloud compute | A local session can finish without credentials or network requests to external services |
+| P7 | Preserve the record | A save reopened after a catalogue update shows its original observations and pending mail |
+
+### Scope boundary
+
+Build the [First Light episode](first-light.md) first. One complete episode tests the premise. Later chapters, online accounts, cloud saves, production data refreshes, ML experiments and a full phone interface belong to later milestones. The [Azure architecture](architecture.md) remains the target for the data platform.
+
+### Playtest decisions
+
+Start with five exploratory sessions if volunteers are available. Observe without coaching through the first attempt. Ask the player to describe the observation, predict the receipt date and point out which image was imagined. Capture the player's own words with permission. Treat this as qualitative evidence.
+
+- If players cannot explain the two dates, revise the preview before adding a longer journey.
+- If players consistently infer an ocean from one feature, change the instrument feedback and attachment labels.
+- If every player picks the same option because it looks like the correct answer, revisit the presentation and cost of waiting.
+- If players remember the chart but forget the recipient, reconnect the letter to the observation earlier.
+
+## Document ownership
+
+This brief records product direction. [Gameplay](gameplay.md) owns transitions, [science](science.md) owns timing and measurement rules, [narrative](narrative.md) owns dialogue, and [art direction](art-direction.md) owns presentation. Update matching [acceptance checks](first-light.md) when changing a rule. The [build brief](build-brief.md) identifies the next implementation boundary.

@@ -25,3 +25,74 @@ On activation, keep the star in place. Fade the terrain into stippled contours. 
 - Test a phone layout with one instrument at a time, tap selection and a bottom sheet for evidence. Avoid hover-only controls.
 
 The reference studies are concept art. Compare layered pixel sprites and pixel-rendered 3D in motion before selecting a renderer.
+
+## First Light screen specification
+
+The proposed reference canvas is 1440 × 810 CSS pixels. Compose the world at 480 × 270 and upscale by three for the first comparison. Keep text, focus rings and chart labels in a separate high-resolution layer. At other sizes preserve the focal point, allow the world to crop and reflow text independently. Never crop an interactive target.
+
+### Palette and type
+
+| Token | Starting value | Role |
+| --- | --- | --- |
+| Space | #0D1021 | Quiet backdrop and text protection |
+| Dusk | #36234B | Shadowed terrain and planetary limb |
+| Sunrise | #FF9774 | Lit ridges, probe reflections and story accents |
+| Paper | #F7F1DD | Primary text and recorded observations |
+| Instrument | #A8E4CD | Reference lines, axes and measured coordinates |
+| Signal | #FFC56D | Active sample, chosen action or focus |
+| Dim | #ACB5C9 | Units and secondary dates on Space |
+
+Use one readable monospace family with tabular numerals. Start at 18 px for letters, 16 px for controls and 14 px for units. Use bitmap lettering sparingly in the title. Keep letters to roughly 60 characters per line. Measure contrast against the actual background, adding a local dark backing where the planet passes behind text. Target 4.5 to 1 for normal text and 3 to 1 for controls and large type.
+
+### Screen sequence and focus
+
+| Screen | Composition and default focus | Input and exit |
+| --- | --- | --- |
+| 00 Title | Small probe in the lower third, title in open sky. Focus Continue if a valid save exists, otherwise Begin. | Begin opens Wake. Preserve existing saves when starting again. Settings returns to the invoking control. |
+| 01 Earth | Horizon across the bottom right. The first selectable feature is the luminous edge. | Focus the limb and activate Observe. A named list offers the same action. Close the entry to continue to Venus. |
+| 02 Venus | Preserve horizon position as the image changes to contours. Place reference labels beside the lines. | Toggle Earth and Venus. Mark the differing region to enable the map. |
+| 03 Map | Stars occupy the centre. A short ordered target list shares selection with the sky. | Pin two targets, inspect dates, then confirm one. Cancel restores selection and clock. |
+| 04 Arrival | Show destination and a small incoming message marker. Keep the probe in frame. | Open Amara's letter, enlarge the drawing, choose a thought and return to the instrument. |
+| 05 Photometer | Star identity above the curve. Raw samples above folded samples. Trial period directly beneath. | Select two dips, adjust period and submit. Preserve the last dial position when leaving. |
+| 06 Spectrum | Trace across the middle with lettered bands. Dotted alternatives sit on the same axes. | Mark evidence, inspect missing coverage and open the decision view. After a repeat, align both traces horizontally in time order. |
+| 07 Decision | Two rows with a common time origin. Show observation time, send year and Earth receipt side by side. | Focus Compare first. Require a deliberate confirm for spending the window. Keep send now available without a penalty prompt. |
+| 08 Letter | Reading column with the attachment alongside. A compact header separates recorded, received and projected dates. | Inspect the attachment, edit or send. Restore the draft on return. |
+| 09 Coda | The reply replaces the outgoing letter. Leave the new attachment in focus. | Replay audio, inspect the drawing or open the next Atlas lead. Offer Save and exit. |
+
+### The same view in two modes
+
+Keep one landmark and the observation target stationary during the change. Replace filled terrain with a stippled surface, introduce measurement ticks, then draw the trace. Aim for a 350 ms transition. A reduced-motion setting swaps views instantly. Keep focus on the selected object across the swap.
+
+Example of the decision view for the [shared clock test](science.md#shared-clock-test). Place these lines in the negative space next to the trace.
+
+```text
+AMARA      drawing received 2260                 12 ly
+
+                        SEND       REACHES EARTH
+  Send this reading     2260       2272
+  Observe again         2268       2280
+
+  A second reading may change what I can tell her.
+```
+
+The arrival year is the earliest the recipient could see the report. Do not reveal the identity of a future correspondent in advance. After a choice, make the next event explicit, such as “Advance to incoming reply”.
+
+### Input and accessibility
+
+| Action | Keyboard | Pointer or touch |
+| --- | --- | --- |
+| Change target | Arrow keys within list | Select star or list row |
+| Activate | Enter or Space, E for Observe in orbit | Activate labelled control |
+| Adjust period | Left and right, Shift for fine steps | Drag dial or use step controls |
+| Change surface | Tab through navigation, named Atlas and Mail actions | Select text action |
+| Back | Escape closes the topmost view | Visible Back action |
+
+Keep native text entry and browser shortcuts intact. Do not bind single letters while typing. Provide a numeric table for every plot, including time, flux and quality flag. Distinguish measured, reference and missing samples by solid, dotted and hatched marks. Announce only committed measurements to assistive technology. The waves recording needs a description of both the wind against the coat and the sound of surf.
+
+### Edge states and responsive tests
+
+- If a selected asset is unavailable, retain the save and offer Retry. Keep previously loaded evidence readable. Do not fabricate a replacement.
+- If a save fails, retain the draft and display the unsaved state beside the action. Suppress repeated sends while committing.
+- On a 1280 × 720 desktop check chart labels, attachment inspection and full keyboard play. At 200% zoom, stack plots and let the reading area scroll.
+- At 390 × 844 try one view at a time. Start with mail and the evidence table. Use 44 CSS pixel touch targets, a visible dismissal control and no hover dependency. Record which puzzles need a different layout before promising mobile support.
+- Compare a layered sprite sunrise with a pixel-rendered 3D version using identical framing. Judge shimmer, legibility, frame pacing and ease of authoring a second planet. Keep the first prototype independent of that decision.

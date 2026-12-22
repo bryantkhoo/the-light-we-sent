@@ -17,5 +17,6 @@ You are Lumen, an intelligence sent into interstellar space carrying Earth's bio
 | [Scientific data](docs/science.md) | Which claims can the evidence support? |
 | [Local and Azure architecture](docs/architecture.md) | How do we publish a playable universe? |
 | [First Light prototype](docs/first-light.md) | What should we test first? |
+| [Implementation brief](docs/build-brief.md) | What should the first build deliver? |
 
 The [product brief](docs/product.md) records the agreed direction. Detailed mechanics, scenes and technical choices are working proposals unless marked agreed.

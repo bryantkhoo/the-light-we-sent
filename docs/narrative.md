@@ -47,3 +47,108 @@ If the evidence stays inconclusive, send an honest sketch of a possible world wi
 With Lumen stationary 12 light-years away, Amara sends her question at six. She is 18 on Earth when Lumen receives it and 30 when an immediate reply reaches her. Waiting eight years makes her 38 at delivery. Waiting 60 years makes her 90. At that point the family's story determines who answers. A new message from Earth needs another 12 years to reach stationary Lumen.
 
 Use the [clock rules](science.md) for moving targets. Show the sender's age at recording separately from the projected delivery date.
+
+## Writing Lumen
+
+Lumen begins with curiosity and emotional understanding. Growth comes from learning which details matter to another person. A first observation tends to quantify something. A later reflection can recall what someone once said about it.
+
+Use one or two short sentences while the player is observing. Reserve longer passages for letters the player chooses to open. Give technical instructions to instrument labels. Keep Lumen free to wonder, hesitate or make a small joke. Show one new thought per discovery and store it for replay. Never repeat a line on every orbit.
+
+| Situation | Early voice | Possible later echo |
+| --- | --- | --- |
+| Seeing Earth | “The atmosphere is thinner than I expected.” | “I used to measure home from the ground up. Amara measured it from the shore.” |
+| Uncertain signal | “I can make the two lines touch. I cannot make them agree.” | “I promised to look. I can tell her exactly where I looked.” |
+| Long silence | “There is time for one more observation.” | “Eight years. She could learn to sail in eight years.” |
+
+## First Light scene script
+
+This condensed episode borrows moments from the prologue through Other Suns. It lets us test the correspondence early. The [clock example](science.md#shared-clock-test) supplies the dates below. Substitute actual arrival times for other routes.
+
+### FL01 · Wake
+
+Fade in over the dark side of Earth. Hold the first line until the player advances.
+
+> **Control** — Lumen, tell me the first thing you see.
+>
+> **Lumen** — The edge of the atmosphere.
+>
+> **Control** — We thought you might say the Moon.
+>
+> **Lumen** — I know how large the Moon is. I was surprised how little air you have.
+
+Marking the limb places Earth's image in the Atlas. Lumen keeps a copy without the instrument markings. This is the image the player can return to after receiving the whale.
+
+### FL02 · What colour tells us
+
+At Venus, let the player see the bright cloud deck before opening the instrument.
+
+> **Lumen** — From this distance I would have called them familiar.
+>
+> **Control** — Try the reference we sent you.
+
+After a comparison, unlock the star map. The last line from Control is a recording that travels with the ship.
+
+> **Control** — When you write, tell us what surprised you.
+
+### FL03 · The crossing
+
+The map previews the first possible report date. Show Earth years passing during the trip. Skip goes to the same arrival state. If the drawing arrives in transit, preserve its true receipt date and surface it at the next quiet pause. If still pending at arrival, offer to advance to interception.
+
+> **Lumen** — I have arrived. There is a drawing in my mail.
+
+### FL04 · The whale
+
+Show the original question and drawing together. The first choice stores a private thought for the eventual letter. Nothing is sent until the player confirms the report.
+
+| Memory key | Player's thought | Line added to the outgoing letter | Later attachment |
+| --- | --- | --- | --- |
+| promise | I will look for one. | “I kept your question beside the telescope.” | Amara's annotated copy of the observation |
+| sound | What does your ocean sound like? | “Will you let me hear the water where you live?” | Waves recorded from a pier |
+| drawing | I would like to thank her. | “Your whale has been travelling with me.” | A second whale drawn from memory |
+
+### FL05 · Looking twice
+
+After the calibration curve, place the archive star beside its date. Return to the destination before revealing its simulated spectrum.
+
+> **Lumen** — The dip returns. I like knowing when to look.
+
+After selecting a feature shared by both templates, allow a quiet pause. The player can revisit the letter before choosing.
+
+> **Lumen** — She asked for a picture. I have a line.
+
+If the player spends the window, retain both traces. On the Middle route, where the feature fades, use “I am glad I looked twice.” On Near, use “Two marks now. I wonder what she will see in them.” On Far, use “It came back. The other part is still missing.”
+
+### FL06 · A letter made of evidence
+
+Build the outgoing letter from one supported finding, a personal line and an attachment. For a single shared band, offer “Several things could leave this mark. I would like to look again.” For a compatible pair, offer “There may be water in the air. I still cannot see a shore.” For a weak repeat, offer “The mark faded when I looked again. I have sent you both pictures.”
+
+The player can describe uncertainty on every path. Display simulation and reconstruction labels on attached images. Preview the exact outgoing text before confirmation.
+
+### FL07 · The answer
+
+When the return signal reaches Lumen, show Amara's age at recording. An early reply can begin “I was six when I drew that whale. Today I turned thirty.” For a later reply use age-appropriate language from the actual timeline. Never substitute an age calculated at playback.
+
+| Remembered choice | Reply fragment | Last interaction |
+| --- | --- | --- |
+| promise | “I circled the bit I don't understand. I think you might like that.” | Open the marked trace and a new question |
+| sound | “That's my coat hitting the microphone. The sea starts just after.” | Play waves or read the sound description |
+| drawing | “I tried again without looking at the first one.” | Place both drawings side by side |
+
+Let the player close the letter before Lumen reflects. For sound, use “I listened twice. The second time I kept the sound of her coat.” Leave the Atlas open on the unanswered question.
+
+## Branch integrity and the longer campaign
+
+- Store the memory key, evidence IDs, committed observation count and reply ID. Save the selected dialogue variant when the message is authored. Reloading cannot change the correspondent.
+- In the 12-light-year fixture, both prototype paths reach Amara herself. For a later family test use an explicit archive handover in 2325. A 2332 delivery then goes to the designated family correspondent. Age alone never selects a recipient.
+- If no handover exists and Amara cannot answer, allow an archive receipt and return to the question later. Never invent a personal reply. If the ocean is unresolved, thank Lumen for the search and avoid the “found her ocean” line.
+- A personal response should connect to a scientific action. The marking on a graph invites a repeat observation. The sound recording invites a comparison with another environment. The drawings invite a return to Earth's image.
+
+## Later chapter scenes
+
+| Chapter | Proposed scene | Choice carried forward |
+| --- | --- | --- |
+| IV | Two candidate worlds appear beside the first Earth reference. One has more measurements. | Recommend further study or nominate a site. Cite missing evidence in the next briefing. |
+| V | Earth asks which record belongs in a small transmission to the next outpost. | Pair one observation with a drawing, a recording or a recipe. Recall it at the destination. |
+| VI | A new generation asks what Lumen would do with another century. | Explain a settlement, habitat or continued survey plan using the player's Atlas. End on the chosen memory. |
+
+These later scenes are outlines. First Light ends after the reply and optional lead.
