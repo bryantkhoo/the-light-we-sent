@@ -225,6 +225,8 @@ The game reads Gold data from release files. A Lakebase synced table could later
 | Application deployment | Build static client and publish compatible engine versions. Deploy FastAPI separately, for example on Azure Container Apps. Apply versioned PostgreSQL migrations before enabling cloud saves. |
 | GitHub Actions | Run fixtures and contract tests, validate Terraform and bundles, review plans and promote a tested release through development and demo environments |
 
+The [two Terraform roots](../infra/README.md) separate Azure resources from workspace permissions. In the demo design, the publisher sees one approved package table, its own log and a service credential limited to the release account. It cannot query the raw catalogue. Each environment uses separate state and identities. The local plan checks use provider mocks.
+
 Keep Azure credentials out of the repository. Use workload identity federation for CI where supported. Give ingestion write access to landing and Bronze, transformation jobs access to their input and output schemas, and the publisher read access to approved Gold views plus write access to the serving container. Restrict public access to intended game assets. Keep the API database role separate from analytics and migrations.
 
 ### Costs and observability

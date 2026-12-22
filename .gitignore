@@ -31,4 +31,8 @@ mlruns/
 *.tfstate*
 *.tfplan
 *.tfvars
+*.tfvars.json
+.terraform.tfstate.lock.info
+crash.*.log
+*.duckdb*
 !*.tfvars.example

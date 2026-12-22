@@ -1,0 +1,7 @@
+subscription_id="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"
+environment="dev"
+location="australiaeast"
+storage_prefix="replaceme"
+monthly_budget=40
+budget_start="2027-01-01T00:00:00Z"
+budget_email="owner@example.com"
