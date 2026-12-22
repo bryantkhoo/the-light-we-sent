@@ -29,6 +29,11 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
   const { sent, earth } = preview(p.ly, wait)
   const choose = (id: string) => act({ type: 'select', id })
   const offset = planets.indexOf(p)
+  const pinned = planets.filter((candidate) => run.pins.includes(candidate.id))
+  const gap =
+    pinned.length === 2
+      ? Math.abs(preview(pinned[1].ly, false).earth - preview(pinned[0].ly, false).earth)
+      : 0
   if (review)
     return (
       <article className="stack confirm-route">
@@ -146,19 +151,25 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
           </div>
           <div className="pinrow">
             {run.pins.length < 2 ? (
-              'Pin two stars to switch between them.'
+              'Pin two stars to compare delivery times.'
             ) : (
-              <button className="text" onClick={() => choose(run.pins.find((id) => id !== p.id)!)}>
-                Switch to {planets.find((s) => s.id === run.pins.find((id) => id !== p.id))!.host}{' '}
-                <Icon name="next" />
-              </button>
+              <>
+                <span>First reports · {date(gap)} years apart</span>
+                <button
+                  className="text"
+                  onClick={() => choose(run.pins.find((id) => id !== p.id)!)}
+                >
+                  Switch to {planets.find((s) => s.id === run.pins.find((id) => id !== p.id))!.host}{' '}
+                  <Icon name="next" />
+                </button>
+              </>
             )}
           </div>
         </div>
         <section className="stack selected-star" aria-live="polite">
           <div>
             <small className="eyebrow">
-              0{offset + 1} · {p.route} · {date(p.ly)} light-years
+              0{offset + 1} · {date(p.ly)} light-years from Earth
             </small>
             <h3>{p.name}</h3>
           </div>
@@ -167,7 +178,7 @@ export function MapView({ run, act, sources }: Play & { sources: () => void }) {
             <small>
               {challenges[p.route][1]}
               <br />
-              Simulated spectrum · Archive calibration
+              Simulated spectrum · Kepler practice
             </small>
           </div>
           <dl>

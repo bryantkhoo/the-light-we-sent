@@ -95,7 +95,7 @@ export interface Campaign {
   year: number
   memory?: Memory
   dial: Dial
-  keplerDial: { period: number; index: number }
+  keplerDial: { period: number; index: number; anchors?: number[] }
   archiveResult?: { id: string; period: number; candidate: boolean }
   calibration?: 'candidate' | 'ambiguous'
   comparison: Comparison

@@ -46,3 +46,30 @@ test('World is reproducible at a given angle, weather moves across fixed relief'
   assert.deepEqual(t.height, snapshot)
   assert.deepEqual(terrain(m), t)
 })
+
+test('Orbit preview advances in equal time and slows down at apoapsis', async () => {
+  const { orbitPoint } = await import('../src/engine/orbit')
+  for (const e of [0, 0.116, 0.82]) {
+    const a = orbitPoint(0, e),
+      b = orbitPoint(0.5, e)
+    assert.ok(Math.abs(a.radius - (1 - e)) < 1e-10)
+    assert.ok(Math.abs(b.radius - (1 + e)) < 1e-10)
+    assert.deepEqual(a, orbitPoint(1, e))
+    if (e) assert.ok(Math.abs(orbitPoint(0.02, e).y) > Math.abs(orbitPoint(0.52, e).y))
+    for (let k = 0; k < 25; k++) {
+      const { x, y, radius } = orbitPoint(k / 25, e)
+      assert.ok(Math.abs(x * x + (y * y) / (1 - e * e) - 1) < 1e-9)
+      assert.ok(Math.abs(Math.hypot(x - e, y) - radius) < 1e-9)
+    }
+  }
+  assert.throws(() => orbitPoint(0.5, 1))
+})
+
+test('One-degree Earth data distinguish land and ocean on both sides of the date line', async () => {
+  const { isLand } = await import('../src/art/Earth')
+  assert.ok(isLand(18, 24))
+  assert.ok(isLand(130, -25))
+  assert.ok(!isLand(-30, 0))
+  assert.ok(!isLand(-179, 0))
+  assert.ok(!isLand(179, 0))
+})

@@ -1,3 +1,5 @@
+import { Still } from '../art/Motion'
+import { Icon } from './Icon'
 import { Covered } from './Covered'
 import { useEffect, useState, useId, useContext, type CSSProperties } from 'react'
 import { date, distance, position, voyage, waveRadius, type Signal } from '../engine/clock'
@@ -9,18 +11,21 @@ export function SignalView({
   signal,
   target,
   forecast = false,
+  animate = false,
 }: {
   signal: Signal
   target: Target
   forecast?: boolean
+  animate?: boolean
 }) {
   const home = useId()
   const [step, setStep] = useState(0)
-  const [playing, setPlaying] = useState(false)
   const covered = useContext(Covered)
+  const still = useContext(Still)
+  const [playing, setPlaying] = useState(animate && !still && !covered)
   useEffect(() => {
-    if (covered) setPlaying(false)
-  }, [covered])
+    if (covered || still) setPlaying(false)
+  }, [covered, still])
   function seek(next: number) {
     setPlaying(false)
     setStep(next)
@@ -45,6 +50,9 @@ export function SignalView({
   const scale = 420 / target.ly
   const radius = waveRadius(signal, year)!
   const x = 226 + at * scale
+  const centre = 226 + scale * distance(signal.from)
+  const direction = signal.id === 'report' ? -1 : 1
+  const front = centre + direction * scale * radius
   return (
     <section className="traceview">
       <header className="row spread">
@@ -68,12 +76,22 @@ export function SignalView({
             strokeWidth="1"
             strokeDasharray={forecast ? '6 5' : '0'}
           />
+          {Array.from({ length: Math.floor(target.ly) }, (_, i) => {
+            const px = 226 + (i + 1) * scale
+            return <path key={i} d={`M${px} 165v10`} stroke="var(--mint)" opacity=".77" />
+          })}
           <circle cx="646" cy="170" r="5" fill="var(--gold)" />
           <circle cx="226" cy="170" r="44" fill={`url(#${home})`} />
-          <circle cx="226" cy="170" r="7" fill="#73e4fc" />
+          <circle cx="226" cy="170" r="10" fill="#62baf7" />
+          <path d="M217 166h4v-3h6v4h-3v3h-5zM224 173h6v5h-5zM229 169h6v3h-6z" fill="#dcfff4" />
+          <path d="M225 160a10 10 0 1 1 0 20c8-4 7-16 0-20" fill="#102a5e" opacity=".68" />
+          <path d={`M${centre} 170H${front}`} stroke="var(--gold)" strokeWidth="2" />
+          {step > 0 && step < 100 && (
+            <circle className="wave" cx={front} cy={170} r="5" fill="#ffed9d" />
+          )}
           <circle
             className="wave"
-            cx={226 + scale * distance(signal.from)}
+            cx={centre}
             cy="170"
             r={radius * scale}
             stroke="var(--gold)"
@@ -111,7 +129,7 @@ export function SignalView({
             setPlaying(!playing)
           }}
         >
-          {playing ? 'Ⅱ' : '▷'}
+          <Icon name={playing ? 'pause' : 'play'} />
         </button>
         <input
           aria-label="Signal progress"
@@ -129,7 +147,7 @@ export function SignalView({
         <button onClick={() => seek(100)}>Contact {date(reception)}</button>
       </div>
       <small>
-        Earth years · ly = light-years · {target.host} is {date(target.ly)} ly away
+        Earth years · 1 tick = 1 light-year · {target.host} is {date(target.ly)} ly away
       </small>
     </section>
   )

@@ -195,7 +195,15 @@ small,
 }
 /* Keep stars clear of the words without dimming the edges of the scene. */
 .space .sky {
-  mask-image: linear-gradient(90deg, #0008, #0003 6%, #0003 94%, #0008);
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, #0007, #0002 8%, #0002 85%, #0005);
+}
+.space[data-stage='letter'] .sky,
+.space[data-stage='coda'] .sky {
+  mask-image: linear-gradient(90deg, #0009, #0002 8%, #0002 46%, #0007 67%, #0009 93%, #000b);
+}
+.space[data-stage='transit'] .sky {
+  mask-image: radial-gradient(ellipse at 57% 47%, #0001 30%, #0005 75%, #000b 100%);
 }
 .game.analysis:before {
   background: radial-gradient(ellipse at 50% 39%, #0f2729, #071518 62%, #040e14);
@@ -275,6 +283,9 @@ small,
   gap: 0.5rem;
   color: var(--dim);
   font-size: 0.92rem;
+}
+.space .bar {
+  background: linear-gradient(to bottom, #060819b8 0%, #06081982 77%, transparent);
 }
 .bar nav {
   display: flex;

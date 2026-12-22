@@ -1,3 +1,4 @@
+import { chime } from '../art/score'
 import { preference, remember } from '../storage'
 import { useState, type CSSProperties } from 'react'
 import { evaluateFold, isDip, phase, samples } from '../engine/evidence'
@@ -103,20 +104,24 @@ export function Curve({ run, act }: Play) {
     setHint(false)
   }
   function toggle(i: number) {
+    if (!marked.includes(i)) chime([isDip(values[i]) ? 69 : 76], 0.025)
     adjust({ marked: marked.includes(i) ? marked.filter((day) => day !== i) : [...marked, i] })
   }
   function setPeriod(p: number) {
-    adjust({ period: Math.min(10, Math.max(1, Math.round(p * 100) / 100)) })
+    const next = Math.min(10, Math.max(1, Math.round(p * 100) / 100))
+    if (!result.accepted && evaluateFold(next, gapped, marked).accepted) chime([69, 74, 78], 0.032)
+    adjust({ period: next })
   }
   const { chosen, missed, contradictions } = result
   const highlight = contradictions[0] ?? missed[0]
   const separation = chosen.length > 1 ? chosen[1] - chosen[0] : null
   return (
-    <article className="instrument">
+    <article className="instrument photometer">
       <header className="row spread">
         <div>
           <div className="eyebrow">Photometer · CAL-01 · Practice data</div>
           <h2>Choose two dips</h2>
+          <small>A planet passing in front of a star can dim its light. Find the repeat.</small>
         </div>
         <Help key={gapped ? 'gaps' : 'curve'} topic={gapped ? 'gaps' : 'curve'} />
       </header>
@@ -142,7 +147,7 @@ export function Curve({ run, act }: Play) {
       <TimeSeries dial={dial} toggle={toggle} highlight={check ? highlight : undefined} />
       <div className="row spread measure">
         <Term topic="period">Folded brightness</Term>
-        <span>One cycle · centre = day 1</span>
+        <span className={result.accepted ? 'locked' : ''}>One cycle · centre = day 1</span>
       </div>
       <Fold dial={dial} />
       <div className="row dial">
@@ -177,11 +182,17 @@ export function Curve({ run, act }: Play) {
       <div className="row spread feedback">
         <span role="status">
           {gapped
-            ? 'Gaps on days 3 and 7. Select one to request another cycle.'
+            ? result.ambiguous
+              ? 'The missing days could hide more dips. You can ask for another cycle.'
+              : 'Mark two dips and one striped gap to request another cycle.'
             : result.accepted
-              ? 'The dips align. A planet is one possible cause.'
+              ? 'The low points line up. A planet could explain the dips.'
               : !check
-                ? 'Line up the low points. Look for bright samples in the same phase.'
+                ? last !== undefined && !isDip(values[last])
+                  ? `Day ${last} stayed bright. Choose the bottoms of two dips.`
+                  : !separation
+                    ? 'Pick two low points on the upper chart. Their spacing gives you a period to try.'
+                    : 'Try the spacing above or move the slider. Stack the gold diamonds in the centre.'
                 : !separation
                   ? 'Select at least two low points on the top chart.'
                   : contradictions.length

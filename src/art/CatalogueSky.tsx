@@ -55,6 +55,22 @@ export function Bearings() {
   useLayoutEffect(() => {
     const c = ref.current!.getContext('2d')!
     c.clearRect(0, 0, 480, 240)
+    // Trace the celestial grid through the same projection as the selectable stars.
+    function stroke(steps: number, at: (t: number) => { x: number; y: number }) {
+      c.beginPath()
+      let last: { x: number; y: number } | undefined
+      for (let i = 0; i <= steps; i++) {
+        const p = at(i / steps)
+        if (!last || Math.abs(last.x - p.x) > 0.2) c.moveTo(p.x * 480, p.y * 240)
+        else c.lineTo(p.x * 480, p.y * 240)
+        last = p
+      }
+      c.stroke()
+    }
+    c.lineWidth = 0.5
+    c.strokeStyle = '#b6d6df46'
+    for (let ra = 0; ra < 360; ra += 30) stroke(100, (t) => allSky({ ra, dec: t * 180 - 90 }))
+    for (let dec = -60; dec <= 60; dec += 30) stroke(240, (t) => allSky({ ra: t * 360, dec }))
     dots(
       c,
       stars.map((s) => {

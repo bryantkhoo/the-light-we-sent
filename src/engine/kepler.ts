@@ -51,17 +51,20 @@ export function centres() {
   })
 }
 export const dips = centres()
-export const alignKepler = () =>
-  Math.round(((dips.at(-1)!.t - dips[0].t) / (dips.length - 1)) * 100) / 100
+// Selected events are consecutive or separated by a known count of intervals.
+// The trial still has to fit every event, including the ones the player skipped.
+export function measureSpacing(a: number, b: number) {
+  if (a === b || !dips[a] || !dips[b]) throw new Error('Choose two different dips')
+  return Math.round(((dips[b].t - dips[a].t) / (b - a)) * 100) / 100
+}
+export const alignKepler = () => measureSpacing(0, dips.length - 1)
+export function alignedDipCount(period: number) {
+  return dips.filter(
+    (d, i) =>
+      Math.round((d.t - dips[0].t) / period) === i &&
+      circleDistance(phase(d.t, period, dips[0].t)) < 0.032,
+  ).length
+}
 export function fitsKepler(period: number) {
-  return (
-    period >= 1 &&
-    period <= 5 &&
-    dips.length === 4 &&
-    dips.every(
-      (d, i) =>
-        Math.round((d.t - dips[0].t) / period) === i &&
-        circleDistance(phase(d.t, period, dips[0].t)) < 0.032,
-    )
-  )
+  return period >= 1 && period <= 5 && dips.length === 4 && alignedDipCount(period) === dips.length
 }

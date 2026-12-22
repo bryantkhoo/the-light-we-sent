@@ -43,3 +43,14 @@ test('Kepler Q0 checks the observed repetitions and rejects an alias', () => {
   assert.ok(!fitsKepler(1.235))
   assert.ok(!fitsKepler(4))
 })
+
+test('Two chosen centres estimate a single cycle even across skipped events', async () => {
+  const { measureSpacing, alignedDipCount, fitsKepler } = await import('../src/engine/kepler')
+  assert.equal(measureSpacing(0, 3), 2.47)
+  assert.equal(measureSpacing(3, 0), 2.47)
+  assert.ok(fitsKepler(measureSpacing(2, 3)))
+  assert.equal(alignedDipCount(2.47), 4)
+  assert.equal(alignedDipCount(3), 1)
+  assert.throws(() => measureSpacing(0, 0))
+  assert.throws(() => measureSpacing(1, 4))
+})

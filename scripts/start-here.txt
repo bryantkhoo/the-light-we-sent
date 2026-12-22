@@ -27,7 +27,8 @@ PLAY AT YOUR PACE
 
 Click or tap, or use Tab and Enter. E observes where shown. Escape goes
 back or opens Settings. The fullscreen control is in the top bar or Settings.
-Sound starts off. The game includes timed captions and reduced motion.
+Select Enable sound for the six-piece score. Settings has separate levels
+for music and effects. You can also use captions and reduced motion.
 
 A question mark offers a short explanation. The Guide has demonstrations,
 controls and private notes. Reading takes no mission time. It's fine to

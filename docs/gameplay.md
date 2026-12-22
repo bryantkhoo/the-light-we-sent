@@ -135,3 +135,12 @@ At any point the player can open [Guide or Notes](field-guide.md). Help is a sep
 ### Implemented archive stop
 
 The r001 journey moves from CAL-01 to a separate real Kepler record. Players can align it by hand or request an interval computed from the dimming events. They choose a possible transit or ask for more cycles, then return to orbit before observing the destination. The synthetic 12-light-year regression route keeps its original shorter sequence. After a real route's simulated reading, the Atlas opens on the new revision before the date comparison or draft. Returning to orbit from an instrument keeps its selections. No additional time passes at these stops.
+
+## First Light playtest revision
+
+- The Earth sights identify atmosphere, cloud and ocean. Venus accepts a direct comparison. Pinning two stars compares first-report dates, including the wait for initial contact.
+- The crossing can be paused, replayed or scrubbed. It uses Earth time and the light travel time back to the Sun. Only Skip crossing or Enter orbit commits the journey.
+- In Kepler, pick two numbered dips. The instrument divides their time separation by the number of intervening cycles, then tests the trial spacing against all four centres. The two picks persist. The dial and automatic alignment remain available. A fifth dip is a prediction beyond these data.
+- The spectrometer keeps both template comparisons while you switch between them. It stores the active one on exit and the selected reference in the evidence record. Two readings below the threshold count as a match when the reference expects a clear band. Missing coverage is a separate answer.
+- Orbit is available in the Atlas without having to open Sources. The orbit and signal players preview one cycle or one light crossing. The outward report plays its projection once, except with reduced motion. These players never advance mission time.
+- After the letter closes, **Watch the tide** opens a wider view. An iron-rail letter can be compared with the timber only once the 2276 bulletin has reached the ship. The new view never borrows a recording from the earlier date. The original reply stays in Mail.

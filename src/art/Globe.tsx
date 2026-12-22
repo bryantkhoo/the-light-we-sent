@@ -114,12 +114,24 @@ export function Globe({
     if (geo && texture) {
       raster(model, texture, geo, year, angle, pixels.data)
       c.putImageData(pixels, 0, 0)
-    } else stipple(c, size, model, angle, values)
+    } else if (wire) stipple(c, size, model, angle, values)
+    else {
+      // Do not pass a placeholder wireframe off as an illustrated surface.
+      c.clearRect(0, 0, size, size)
+      c.beginPath()
+      c.arc(size / 2, size / 2, size * 0.445, 0, Math.PI * 2)
+      c.fillStyle = '#121626'
+      c.fill()
+      c.strokeStyle = '#e09e65'
+      c.setLineDash([2, 5])
+      c.stroke()
+    }
   }, [texture, model, geo, angle, pixels, year, size, values])
   const face = (
     <canvas
       ref={ref}
       data-ready={wire || !!texture}
+      aria-busy={!wire && !texture}
       width={size}
       height={size}
       className={'globe ' + (rotate ? 'turnable' : '')}

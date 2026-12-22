@@ -214,3 +214,91 @@
     left: -10px;
   }
 }
+@media (max-width: 760px) {
+  .instrument {
+    gap: 0.57rem;
+  }
+  .instrument .measure {
+    gap: 0.2em;
+    font-size: 0.83rem;
+  }
+  .instrument .measure button {
+    padding-block: 0;
+  }
+  .instrument .feedback {
+    font-size: 0.9rem;
+    padding-top: 0.55em;
+  }
+  .photometer .measure .sample-readout {
+    display: inline;
+  }
+  .photometer .measure:has(.sample-readout) {
+    align-items: flex-start;
+  }
+  .photometer .measure:has(.sample-readout) > span:first-child {
+    max-width: 14ch;
+  }
+  .photometer .measure:has(.sample-readout) > span:last-child {
+    flex: 1;
+    text-align: right;
+  }
+  .photometer .measure:has(.sample-readout) button {
+    text-align: right;
+  }
+  .kepler .observed-plot {
+    height: 10.5vh;
+    min-height: 76px;
+  }
+  .kepler .sample-control {
+    gap: 0.36em;
+    font-size: 0.85rem;
+  }
+  .dip-pins button {
+    min-width: 44px;
+  }
+  .kepler .dial label {
+    width: auto;
+  }
+  .kepler .dial input {
+    min-width: 72px;
+  }
+  .kepler .dial {
+    font-size: 0.94rem;
+  }
+  .letter .thoughts {
+    gap: 0.22em;
+  }
+}
+@media (max-width: 760px) {
+  .world-grid .history {
+    width: 100%;
+  }
+  .world-visual figure:not(.stack) small {
+    font-size: 0.86rem;
+    min-height: 0;
+  }
+  .world-visual figure:not(.stack) .rotating {
+    width: min(57vw, 27vh);
+  }
+  .world-visual .turnable {
+    width: 100%;
+  }
+  .world-grid {
+    gap: 1rem;
+  }
+  .world-grid .history .help:has(> button:only-child) {
+    margin-left: auto;
+  }
+  .world .layers {
+    gap: 0.1em;
+  }
+  .world .layers button {
+    font-size: 0.82rem;
+  }
+  .world-grid .finding .segments {
+    height: 87px;
+  }
+  .world .history h2 {
+    font-size: 1.65rem;
+  }
+}

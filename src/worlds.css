@@ -233,3 +233,44 @@
     gap: 0.65em;
   }
 }
+.diameters {
+  width: 100%;
+  position: relative;
+}
+.earth-disk,
+.world-disk {
+  position: absolute;
+  top: 43.75%;
+  left: 21.57894737%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.world-disk {
+  left: 73.15789474%;
+}
+.world-visual .diameters canvas {
+  margin: 0;
+  width: 100%;
+}
+.orbital-model {
+  gap: 0.65rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+.orbital-model .row {
+  width: 100%;
+}
+.orbital-model button {
+  min-width: 44px;
+}
+.orbital-model input {
+  flex: 1;
+  min-width: 4em;
+}
+.orbital-model svg {
+  max-height: 40vh;
+}
+.orbital-model .mini-sun {
+  filter: drop-shadow(0 0 6px #ff9145) drop-shadow(0 0 14px #c35936);
+}

@@ -6,7 +6,9 @@ You are Lumen, an intelligence sent into interstellar space carrying Earth's bio
 
 **First Light** is a playable, single-player episode for desktop browsers. Fly to one of three real systems, investigate a simulated atmosphere and send a letter home. Start another journey to take a different route.
 
-[![The title and Lumen above the night side of Earth, captured in the game](docs/screenshots/01-title.png)](docs/verification.md)
+[![The title and Lumen above the night side of Earth, captured in the game](docs/screenshots/revision/01-title.png)](docs/playtest-revision.md)
+
+Choose **Enable sound** on the title screen for the six-part score. [See the revised flight, instruments and pier](docs/playtest-revision.md).
 
 ## Run locally
 

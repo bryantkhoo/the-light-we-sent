@@ -132,10 +132,16 @@ function restore(s: Campaign) {
       check(period >= 1 && period <= 10 && Number.isFinite(period) && typeof gapped === 'boolean')
       act({ type: 'adjust', dial: { period, gapped, marked } })
     } else if (stage === 'kepler') {
-      const { period, index } = s.keplerDial
+      const { period, index, anchors } = s.keplerDial
       integer(index, photometry.length - 1)
       check(period >= 1 && period <= 5 && Number.isFinite(period))
-      act({ type: 'tune', dial: { period, index } })
+      act({
+        type: 'tune',
+        dial:
+          anchors === undefined
+            ? { period, index }
+            : { period, index, anchors: unique(anchors, [0, 1, 2, 3], 2) },
+      })
     } else if (stage === 'spectrum' || stage === 'review') {
       const o = s.observations[stage === 'review' ? 1 : 0]
       // Back from a second draft can reopen an already recorded second trace.

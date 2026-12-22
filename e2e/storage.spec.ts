@@ -42,7 +42,7 @@ test('Failed Send preserves the draft. Retry, duplicate activation and reload cr
   await hit(/Record candidate/)
   await classify(page, 'middle')
   await hit('Write now')
-  await hit('Alternate personal line')
+  await hit('Mention the rain')
   await hit('Attach reconstruction')
   await hit('Review letter')
   const before = await saved(page)

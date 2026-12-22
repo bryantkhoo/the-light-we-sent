@@ -12,6 +12,10 @@ Original code draws the probe, railings, title lettering, planetary models,
 instruments and sky charts. The score, chimes and microphone recording are
 synthesized locally. The sound of iron changes with the story's recording date.
 
+The size comparison uses land boundaries from Natural Earth, v5.1.2,
+1:110m land, public domain. https://www.naturalearthdata.com/
+The climate colours, clouds and lighting are illustrative.
+
 SCIENCE
 
 The r001 release is pinned to three systems. The nearby star fields contain

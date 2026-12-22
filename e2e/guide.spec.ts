@@ -132,7 +132,7 @@ test('L3 · a replay on a pending wait and on an edited draft leaves both intact
   await hit('Cancel')
   await hit(/Send now/)
   await hit('Write now')
-  await hit('Alternate personal line')
+  await hit('Mention the rain')
   await hit('Attach reconstruction')
   await hit('Review letter')
   const draft = await saved(page)

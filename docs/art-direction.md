@@ -56,7 +56,7 @@ Use one readable monospace family with tabular numerals. Start at 18 px for lett
 | --- | --- | --- |
 | 00 Title | Small probe in the lower third, title in open sky. Focus Continue if a valid save exists, otherwise Begin. | Begin opens Wake. Preserve existing saves when starting again. Settings returns to the invoking control. |
 | 01 Earth | Horizon across the bottom right. The first selectable feature is the luminous edge. | Focus the limb and activate Observe. A named list offers the same action. Close the entry to continue to Venus. |
-| 02 Venus | Preserve horizon position as the image changes to contours. Place reference labels beside the lines. | Toggle Earth and Venus. Mark the differing region to enable the map. |
+| 02 Venus | Preserve horizon position as the image changes to contours. Place reference labels beside the lines. | Mark the differing region to enable the map. Hiding either trace is optional. |
 | 03 Map | Stars occupy the centre. A short ordered target list shares selection with the sky. | Pin two targets, inspect dates, then confirm one. Cancel restores selection and clock. |
 | 04 Arrival | Show destination and a small incoming message marker. Keep the probe in frame. | Open Amara's letter, enlarge the drawing, choose a thought and return to the instrument. |
 | 05 Photometer | Star identity above the curve. Raw samples above folded samples. Trial period directly beneath. | Select two dips, adjust period and submit. Preserve the last dial position when leaving. |

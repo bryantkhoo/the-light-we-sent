@@ -313,7 +313,7 @@ function Game() {
       case 'coda':
         return <Reply {...play} muted={!sound} audio={noAudio ? undefined : audio} />
       case 'atlas':
-        return <Ending {...play} open={atlas} exit={exit} />
+        return <Ending {...play} open={atlas} exit={exit} muted={!sound} />
     }
   }
 
@@ -337,7 +337,15 @@ function Game() {
               </div>
             </Covered.Provider>
           )}
-          <Sky quiet={!stage || tool} />
+          {(!stage ||
+            tool ||
+            ['letter', 'decide', 'compose', 'transit', 'coda', 'atlas'].includes(stage) ||
+            !p) && (
+            <Sky
+              quiet={!stage || tool}
+              seed={p?.route === 'near' ? 1 : p?.route === 'far' ? 2 : 0}
+            />
+          )}
           <header className="bar">
             {run ? (
               <div className="chronometer">
@@ -377,7 +385,7 @@ function Game() {
                   onClick={audio}
                 >
                   <Icon name={sound ? 'audio' : 'muted'} />
-                  {!run && <span className="audio-label">{sound ? 'Sound on' : 'Sound off'}</span>}
+                  {!run && <span className="audio-label">{sound ? 'Mute' : 'Enable sound'}</span>}
                 </button>
               )}
               <button aria-label="Settings" title="Settings" onClick={settings}>

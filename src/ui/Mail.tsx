@@ -8,7 +8,7 @@ import { planetFor } from '../data/catalogue'
 import { Term } from './Help'
 import { useState, type Ref } from 'react'
 import { useSubview } from './useSubview'
-import { date, preview, PIER } from '../engine/clock'
+import { BIRTH, date, preview, PIER } from '../engine/clock'
 import {
   archive,
   finished,
@@ -64,7 +64,7 @@ export function Letter({ run, act }: { run: Campaign; act?: Act }) {
                 {memoryLines[m][0]}
               </button>
             ))}
-            <small>I’ll save this thought until I’ve looked at the light.</small>
+            <small>Saved for my reply · I’ll check the starlight first.</small>
           </div>
         ) : run.memory ? (
           <p className="thought">{memoryLines[run.memory][0]}</p>
@@ -113,6 +113,14 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
   const { observations, report, draft } = run
   const [review, setReview] = useState(false)
   const focus = useSubview(review)
+  const personal =
+    run.story === 'first-light-1'
+      ? 'Alternate personal line'
+      : {
+          sound: 'Mention the rain',
+          drawing: 'Tell her about the blue',
+          promise: 'Promise to look for blue',
+        }[run.memory!]
   const { sent, earth } = preview(run.target.ly, finished(run))
   return (
     <article className="split compose">
@@ -124,8 +132,10 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
           </div>
           <h2>Dear Amara,</h2>
         </header>
-        <p className="prose">{report?.text ?? reportText(run)}</p>
-        <p>— Lumen</p>
+        <p className="prose" aria-live={act ? 'polite' : undefined}>
+          {report?.text ?? reportText(run)}
+        </p>
+        <p className="signature">— Lumen</p>
         {act && <Term topic="reply">How long will the letter take?</Term>}
         {act &&
           (review ? (
@@ -144,7 +154,7 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
                   aria-pressed={!draft.personal}
                   onClick={() => act({ type: 'edit', draft: { personal: !draft.personal } })}
                 >
-                  Alternate personal line
+                  {personal}
                 </button>
                 <button
                   aria-pressed={draft.picture}
@@ -157,7 +167,7 @@ export function Compose({ run, act }: { run: Campaign; act?: Act }) {
                     aria-pressed={draft.uncertain}
                     onClick={() => act({ type: 'edit', draft: { uncertain: !draft.uncertain } })}
                   >
-                    Leave it open
+                    Say I’m still unsure
                   </button>
                 )}
               </div>
@@ -182,9 +192,16 @@ export function ReturnSignal({ run, act }: Play) {
   const report = archive(run).find((s) => s.id === 'report')!
   const { returned } = preview(run.target.ly, finished(run))
   return (
-    <article className="stack">
-      <h2>On the way home</h2>
-      <SignalView signal={report} target={run.target} forecast />
+    <article className="stack outbound">
+      <header>
+        <div className="eyebrow">To Amara · {run.target.name} to Earth</div>
+        <h2>On the way home</h2>
+      </header>
+      <SignalView signal={report} target={run.target} forecast animate />
+      <p className="time-passed">
+        She was six when she wrote. She’d be <b>{Math.floor(report.reception - BIRTH)}</b> when my
+        letter reaches Earth.
+      </p>
       <div className="row spread">
         <span>Earliest answer · {date(returned)}</span>
         <button className="action" onClick={() => act({ type: 'advance' })}>
@@ -494,7 +511,12 @@ function NextLead({
           {options[run.lead][1]}
         </p>
       )}
-      <small>A plan for later. No time passes and no new readings are taken.</small>
+      <small>
+        {run.lead === undefined
+          ? 'Choose a plan to save in the Atlas.'
+          : 'Plan saved in the Atlas.'}{' '}
+        The clock stays here.
+      </small>
       <button ref={back} data-back className="action" onClick={close}>
         <Icon name="back" />
         Back to the shore
@@ -503,14 +525,78 @@ function NextLead({
   )
 }
 
-export function Ending({ run, act, open, exit }: Play & { open: () => void; exit: () => void }) {
-  const [lead, showLead] = useState(false)
-  const focus = useSubview(lead)
+function WatchTide({
+  run,
+  back,
+  close,
+  muted,
+}: {
+  run: Campaign
+  back: Ref<HTMLButtonElement>
+  close: () => void
+  muted: boolean
+}) {
+  const reply = run.reply!
+  const bulletin = archive(run).find((s) => s.id === 'bulletin')
+  const [later, select] = useState(false)
+  const canCompare = !!bulletin && reply.rail === 'iron'
+  const rail = later ? 'timber' : reply.rail
+  const recorded = later ? PIER : reply.recorded
+  const reaches = later && bulletin ? bulletin.reception : reply.reaches
+  return (
+    <article className="watch-tide stack">
+      <div className="coast">
+        <Harbour rail={rail} />
+      </div>
+      <div className="tide-controls stack">
+        <div className="row spread">
+          <div>
+            <div className="eyebrow">
+              {later ? 'Harbour bulletin' : 'Amara’s pier'} · {rail} rail
+            </div>
+            <div>
+              Recorded {date(recorded)} · Received {date(reaches)}
+            </div>
+          </div>
+          <button data-back ref={back} onClick={close}>
+            <Icon name="back" />
+            Back to the shore
+          </button>
+        </div>
+        {canCompare && (
+          <div className="row choices">
+            <button aria-pressed={!later} onClick={() => select(false)}>
+              Amara’s letter · {date(reply.recorded)}
+            </button>
+            <button aria-pressed={later} onClick={() => select(true)}>
+              New railing · {PIER}
+            </button>
+          </div>
+        )}
+        {!later && reply.attachment === 'sound' && (
+          <Sound rail={reply.rail} muted={muted} description={reply.detail} />
+        )}
+      </div>
+    </article>
+  )
+}
+
+export function Ending({
+  run,
+  act,
+  open,
+  exit,
+  muted,
+}: Play & { open: () => void; exit: () => void; muted: boolean }) {
+  const [view, show] = useState<'' | 'tide' | 'lead'>('')
+  const focus = useSubview(view)
   const reflection = edition(run.story).reflections[run.reply!.attachment]
   const future = PIER + run.target.ly
   const pending = !archive(run).some((s) => s.id === 'bulletin')
-  if (lead)
-    return <NextLead run={run} act={act} close={() => showLead(false)} back={focus.detail} />
+  if (view === 'tide')
+    return <WatchTide run={run} back={focus.detail} close={() => show('')} muted={muted} />
+  if (view === 'lead')
+    return <NextLead run={run} act={act} close={() => show('')} back={focus.detail} />
   return (
     <article className="ending stack">
       <div className="coast">
@@ -523,7 +609,10 @@ export function Ending({ run, act, open, exit }: Play & { open: () => void; exit
         <button className="action" onClick={open}>
           Reopen the Atlas <Icon name="atlas" />
         </button>
-        <button ref={focus.trigger()} className="text" onClick={() => showLead(true)}>
+        <button ref={focus.trigger('tide')} className="text" onClick={() => show('tide')}>
+          Watch the tide
+        </button>
+        <button ref={focus.trigger('lead')} className="text" onClick={() => show('lead')}>
           Follow a lead · {leads[run.target.route].question}
         </button>
         {pending ? (

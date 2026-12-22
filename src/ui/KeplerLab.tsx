@@ -1,5 +1,15 @@
 import { useState } from 'react'
-import { photometry, kepler, dips, alignKepler, fitsKepler, median } from '../engine/kepler'
+import { chime } from '../art/score'
+import {
+  photometry,
+  kepler,
+  dips,
+  alignKepler,
+  fitsKepler,
+  median,
+  measureSpacing,
+  alignedDipCount,
+} from '../engine/kepler'
 import { phase } from '../engine/evidence'
 import type { Play } from '../session'
 import { Shelve } from './Survey'
@@ -15,7 +25,13 @@ function Graph({
   row,
   period,
   pick,
+  trial,
+  anchors = [],
+  select,
 }: {
+  trial?: number
+  anchors?: number[]
+  select?: (event: number) => void
   row: Row
   period?: number
   pick?: (index: number) => void
@@ -26,7 +42,7 @@ function Graph({
     .map((s, i) => (s.valid ? (i && photometry[i - 1].valid ? 'L' : 'M') + x(s) + ' ' + y(s) : ''))
     .join('')
   return (
-    <div className="observed-plot">
+    <div className={'observed-plot' + (period ? ' folded-kepler' : ' raw-kepler')}>
       <span className="normal">1.00</span>
       <span className="low">0.99</span>
       <svg
@@ -47,6 +63,22 @@ function Graph({
         }
       >
         <path d="M0 18H1000M0 75H1000" stroke="var(--grid)" strokeDasharray="4 6" />
+        {trial &&
+          dips.map((_, i) => {
+            const px = 5 + (990 * (dips[0].t + trial * i - start)) / range
+            return (
+              px <= 1000 && (
+                <path
+                  className="prediction"
+                  key={i}
+                  d={`M${px} 0v110`}
+                  stroke="var(--mint)"
+                  strokeDasharray="4 4"
+                  strokeWidth="2"
+                />
+              )
+            )
+          })}
         {period && <path d="M500 0V110" stroke="var(--mint)" strokeDasharray="3 4" />}
         {photometry
           .filter((s) => !s.valid)
@@ -83,6 +115,22 @@ function Graph({
           stroke="var(--paper)"
         />
       </svg>
+      {select && (
+        <div className="dip-pins">
+          {dips.map((dip, i) => (
+            <button
+              type="button"
+              key={i}
+              aria-label={`Dip ${i + 1} · day ${dip.t.toFixed(3)}`}
+              aria-pressed={anchors.includes(i)}
+              style={{ left: Math.min(100, 0.5 + (99 * (dip.t - start)) / range) + '%' }}
+              onClick={() => select(i)}
+            >
+              <span>{i + 1}</span>
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -147,7 +195,18 @@ export function KeplerTable({ period, pick }: { period: number; pick?: (index: n
 }
 
 export function KeplerLab({ run, act }: Play) {
-  const { period, index } = run.keplerDial
+  const { period, index, anchors = [] } = run.keplerDial
+  const pair = anchors.length === 2
+  function select(i: number) {
+    const on = anchors.includes(i)
+    const next = on ? anchors.filter((x) => x !== i) : [...anchors.slice(-1), i]
+    if (!on) chime([69 + i * 2], 0.026)
+    act({ type: 'tune', dial: { anchors: next, index: dips[i].rows[0] } })
+  }
+  function tune(period: number) {
+    if (fitsKepler(period) && !fitsKepler(run.keplerDial.period)) chime([69, 74, 78], 0.033)
+    act({ type: 'tune', dial: { period } })
+  }
   function pick(index: number) {
     act({ type: 'tune', dial: { index } })
   }
@@ -158,15 +217,15 @@ export function KeplerLab({ run, act }: Play) {
       <header className="row spread">
         <div>
           <div className="eyebrow">NASA Kepler · {kepler.name} · 2–11 May 2009 · Q0</div>
-          <h2>Try a real star</h2>
+          <h2>How often does this star dim?</h2>
         </div>
         <Help topic="period" />
       </header>
       <div className="row spread measure">
         <span>Observed brightness · days after BJD 2454833</span>
-        <span>Grey stripes · gaps</span>
+        <span>Dashed lines · trial times &nbsp; Stripes · gaps</span>
       </div>
-      <Graph row={row} pick={pick} />
+      <Graph row={row} pick={pick} trial={period} anchors={anchors} select={select} />
       <div className="row sample-control">
         <button aria-label="Previous reading" disabled={!index} onClick={() => pick(index - 1)}>
           ‹
@@ -187,7 +246,7 @@ export function KeplerLab({ run, act }: Play) {
       </div>
       <div className="row spread measure">
         <span>Folded brightness · one cycle</span>
-        <span>Centre the four dips</span>
+        <span className={good ? 'locked' : ''}>{alignedDipCount(period)} of 4 dips line up</span>
       </div>
       <Graph row={row} period={period} />
       <div className="row dial">
@@ -201,15 +260,22 @@ export function KeplerLab({ run, act }: Play) {
           max="5"
           step=".01"
           value={period}
-          onChange={(e) => act({ type: 'tune', dial: { period: +e.target.value } })}
+          onChange={(e) => tune(+e.target.value)}
         />
-        <button onClick={() => act({ type: 'tune', dial: { period: alignKepler() } })}>
-          Align dips
-        </button>
+        {pair ? (
+          <button className="text" onClick={() => tune(measureSpacing(anchors[0], anchors[1]))}>
+            Try {measureSpacing(anchors[0], anchors[1]).toFixed(2)} days
+          </button>
+        ) : (
+          <button onClick={() => tune(alignKepler())}>Align dips</button>
+        )}
       </div>
       {good ? (
         <div className="feedback">
-          <p>Four dips line up. Other causes, including two eclipsing stars, could also fit.</p>
+          <p>
+            Next dip predicted near day <b>{(dips[0].t + 4 * period).toFixed(2)}</b>. Eclipsing
+            stars could also fit.
+          </p>
           <div className="row">
             <button className="action" onClick={() => act({ type: 'kepler', candidate: true })}>
               Record a possible transit <Icon name="next" />
@@ -221,8 +287,10 @@ export function KeplerLab({ run, act }: Play) {
         </div>
       ) : (
         <p className="dim">
-          Use the dial or align the dips. This record belongs to {kepler.name}, a calibration star
-          separate from {run.target.name}.
+          {pair
+            ? `${Math.abs(dips[anchors[0]].t - dips[anchors[1]].t).toFixed(2)} days across ${Math.abs(anchors[1] - anchors[0])} ${Math.abs(anchors[1] - anchors[0]) === 1 ? 'interval' : 'intervals'}. Test that spacing against all four dips.`
+            : 'Select two numbered dips or slide the period until all four line up.'}{' '}
+          This is a calibration star, separate from {run.target.name}.
         </p>
       )}
       <div className="row spread table-row">

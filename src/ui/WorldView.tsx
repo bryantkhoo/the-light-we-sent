@@ -1,4 +1,8 @@
-import { useState } from 'react'
+import { useState, useContext, useEffect } from 'react'
+import { Earth } from '../art/Earth'
+import { Still } from '../art/Motion'
+import { orbitPoint } from '../engine/orbit'
+import { Covered } from './Covered'
 import { useSubview } from './useSubview'
 import { planetFor, type Planet } from '../data/catalogue'
 import { currentValues, edition } from '../engine/campaign'
@@ -13,53 +17,79 @@ import { Sources } from './Sources'
 import { Help } from './Help'
 import { Icon } from './Icon'
 
-function CompareSize({ planet: p }: { planet: Planet }) {
+function CompareSize({
+  planet: p,
+  run,
+  year,
+  show,
+}: {
+  planet: Planet
+  run: Play['run']
+  year: number
+  show: boolean
+}) {
   const { value, upper, lower, status } = p.properties.pl_rade
   const earth = 136 / Math.max(1, value ?? 1)
   const width = diameter(value, earth)
   const g = gravity(p)
   return (
     <figure className="comparison stack">
-      <svg
-        role="img"
-        aria-label={width ? `Estimated diameter ${value} times Earth` : 'Radius unknown'}
-        viewBox="0 0 380 208"
-      >
-        <circle cx="82" cy="91" r={earth / 2} fill="#73c9da" />
-        {width && <circle cx="278" cy="91" r={width / 2} fill="#dda477" />}
-        {width &&
-          [upper, lower].map((error, i) =>
-            error !== null ? (
-              <circle
-                key={i}
-                cx="278"
-                cy="91"
-                r={(width + error * earth) / 2}
-                fill="none"
-                stroke="white"
-                strokeDasharray="2 3"
-              />
-            ) : null,
-          )}
-        <g textAnchor="middle" fill="var(--paper)" fontSize="13">
-          <text x="82" y="188">
-            Earth
-          </text>
-          <text x="278" y="188">
-            {p.name}
-          </text>
-          {!width && (
-            <text x="278" y="91">
-              Unknown
+      <div className="diameters">
+        <svg
+          role="img"
+          aria-label={width ? `Estimated diameter ${value} times Earth` : 'Radius unknown'}
+          viewBox="0 0 380 208"
+        >
+          <circle cx="82" cy="91" r={earth / 2} fill="#10274a" />
+          <path d="M7 91H373" stroke="#658795" strokeDasharray="1 4" opacity=".64" />
+          {width && <circle cx="278" cy="91" r={width / 2} fill={show ? '#18172d' : '#dda477'} />}
+          {width &&
+            [upper, lower].map((error, i) =>
+              error !== null ? (
+                <circle
+                  key={i}
+                  cx="278"
+                  cy="91"
+                  r={(width + error * earth) / 2}
+                  fill="none"
+                  stroke="white"
+                  strokeDasharray="2 3"
+                />
+              ) : null,
+            )}
+          <g textAnchor="middle" fill="var(--paper)" fontSize="13">
+            <text x="82" y="188">
+              Earth
             </text>
-          )}
-        </g>
-      </svg>
+            <text x="278" y="188">
+              {p.name}
+            </text>
+            {!width && (
+              <text x="278" y="91">
+                Unknown
+              </text>
+            )}
+          </g>
+        </svg>
+        <div
+          className="earth-disk"
+          aria-hidden="true"
+          style={{ width: (earth / (0.89 * 380)) * 100 + '%' }}
+        >
+          <Earth />
+        </div>
+        {width && show && run.model && (
+          <div className="world-disk" style={{ width: (width / (0.89 * 380)) * 100 + '%' }}>
+            <Globe model={run.model} angle={run.angle} year={year} size={160} />
+          </div>
+        )}
+      </div>
       <figcaption>
         {width
           ? `${status === 'estimated' ? 'Estimated' : 'Reported'} radius · ${value} Earth radii.`
           : 'No radius available.'}{' '}
-        {upper === null && lower === null ? 'Error bounds unknown.' : ''} Discs share a scale.
+        {upper === null && lower === null ? 'Error bounds unknown.' : ''} Discs share a scale.{' '}
+        {show && 'Reconstruction · surface unknown.'}
       </figcaption>
       {g ? (
         <small>
@@ -77,34 +107,101 @@ function CompareSize({ planet: p }: { planet: Planet }) {
 
 function Orbit({ p }: { p: Planet }) {
   const { pl_orbper: period, pl_orbsmax: a, pl_orbeccen: e } = p.properties
-  const b = Math.sqrt(1 - (e.value ?? 0) ** 2)
+  const [phase, setPhase] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const covered = useContext(Covered)
+  const still = useContext(Still)
+  useEffect(() => {
+    if (covered || still) setPlaying(false)
+  }, [covered, still])
+  useEffect(() => {
+    if (!playing) return
+    const start = performance.now() - phase * 9000
+    let id = 0
+    function tick(t: number) {
+      const next = Math.max(0, Math.min(1, (t - start) / 9000))
+      setPhase(next)
+      if (next === 1) setPlaying(false)
+      else id = requestAnimationFrame(tick)
+    }
+    id = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(id)
+  }, [playing])
+  if (!a.value || !period.value || e.value === null || e.value < 0 || e.value >= 1)
+    return <p>Orbit shape unavailable for this star.</p>
+  const ecc = e.value
+  const marker = (fraction: number) => {
+    const { x, y, radius } = orbitPoint(fraction, ecc)
+    return { cx: 190 + 109 * x, cy: 126 + 109 * y, au: radius * a.value! }
+  }
+  const current = marker(phase)
+  const star = 190 + 109 * ecc
+  function seek(next: number) {
+    setPlaying(false)
+    setPhase(next)
+  }
   return (
-    <figure className="stack">
+    <figure className="orbital-model stack">
       <svg
+        viewBox="0 0 380 245"
         role="img"
-        viewBox="0 0 380 306"
-        aria-label="Dotted face-on reference orbit with the star at one focus"
+        aria-label="Face-on orbit simulation. The star sits at one focus. Dots are equally spaced in time."
       >
-        {a.value && e.value !== null && (
-          <ellipse
-            cx="190"
-            cy="153"
-            rx="142"
-            ry={142 * b}
-            stroke="var(--mint)"
-            strokeWidth="1.25"
-            strokeDasharray="2 5"
-            fill="none"
-          />
-        )}
-        <circle cx={190 + 142 * (e.value ?? 0)} cy="153" r="4" fill="var(--gold)" />
-        <text x="190" y="180" fill="var(--paper)" fontSize="13" textAnchor="middle">
+        <ellipse
+          cx={190}
+          cy={126}
+          rx={109}
+          ry={109 * Math.sqrt(1 - ecc ** 2)}
+          stroke="var(--mint)"
+          opacity=".6"
+          fill="none"
+        />
+        <path
+          d={`M${star} 126L${current.cx} ${current.cy}`}
+          stroke="var(--gold)"
+          strokeDasharray="2 4"
+        />
+        {Array.from({ length: 24 }, (_, i) => {
+          const { cx, cy } = marker(i / 24)
+          return <circle key={i} cx={cx} cy={cy} r={i % 6 === 0 ? 2.7 : 1.35} fill="var(--mint)" />
+        })}
+        <circle className="mini-sun" cx={star} cy="126" r="8" fill="#ffe0a3" />
+        <text x={star} y="154" fill="var(--paper)" fontSize="12" textAnchor="middle">
           {p.host}
         </text>
+        <circle cx={current.cx} cy={current.cy} r={9} fill="var(--navy)" stroke="var(--gold)" />
+        <circle cx={current.cx} cy={current.cy} r={5.5} fill="var(--gold)" />
       </svg>
+      <div className="row spread">
+        <span>Day {(phase * period.value).toFixed(2)}</span>
+        <b>{current.au.toFixed(4)} au from star</b>
+      </div>
+      <div className="row">
+        {!still && (
+          <button
+            onClick={() => {
+              if (phase === 1) setPhase(0)
+              setPlaying(!playing)
+            }}
+            aria-label={playing ? 'Pause orbit' : 'Play orbit'}
+          >
+            <Icon name={playing ? 'pause' : 'play'} />
+          </button>
+        )}
+        <input
+          type="range"
+          min={0}
+          max={1000}
+          value={Math.round(1000 * phase)}
+          aria-label="Trial orbit"
+          aria-valuetext={`Day ${(phase * period.value).toFixed(2)}, ${current.au.toFixed(4)} au from the star`}
+          onChange={(e) => seek(e.target.valueAsNumber / 1000)}
+        />
+        <button onClick={() => seek(0)}>Day 0</button>
+      </div>
       <figcaption>
-        Face-on diagram · period {period.value} days · orbit size {a.value} au. Position along orbit
-        unknown.
+        Simulation · period {period.value} days · orbit size {a.value} au. Equal time between dots.
+        Position along orbit unknown.
       </figcaption>
     </figure>
   )
@@ -134,7 +231,7 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
   const rotate = (angle: number) => act({ type: 'rotate', angle })
   const compare = observations.length === 2
   const layers: Layer[] = ['Point']
-  if (p && run.inspected.includes(p.id)) layers.push('Orbit')
+  if (p) layers.push('Orbit')
   if (revision || run.stage === 'spectrum') layers.push('Evidence')
   if (revision) layers.push('Reconstruction')
   if (p) layers.push('Compare size')
@@ -232,8 +329,10 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
           )}
           {layer === 'Orbit' && (
             <p>
-              Reported orbit of {p!.name} · {p!.method}. This period belongs to the destination. The
-              archive exercise used another star.
+              Orbit of {p!.name} · {p!.method}. Start at the nearest point.{' '}
+              {p!.properties.pl_orbeccen.value === 0
+                ? 'The catalogue gives a circular orbit.'
+                : 'Watch how the planet slows as it moves away from its star.'}
             </p>
           )}
           {layer === 'Compare size' && (
@@ -266,7 +365,11 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
             <p className="echo">
               {version === 1
                 ? edition(run.story).thoughts[target.route]
-                : 'I can imagine a place long before I know what it looks like.'}
+                : run.memory === 'drawing'
+                  ? 'I’ve done what Amara did. I chose the colours myself.'
+                  : run.memory === 'promise'
+                    ? 'Should I send her what I see, or what I imagine?'
+                    : 'I can draw mountains here. I don’t know what they sound like.'}
             </p>
           )}
         </div>
@@ -279,7 +382,9 @@ export function WorldView({ run, act, live = false }: Play & { live?: boolean })
               </figcaption>
             </figure>
           )}
-          {layer === 'Compare size' && p && <CompareSize planet={p} />}
+          {layer === 'Compare size' && p && (
+            <CompareSize planet={p} run={run} year={year} show={!!revision} />
+          )}
           {layer === 'Orbit' && p && <Orbit p={p} />}
           {selected && (
             <figure>

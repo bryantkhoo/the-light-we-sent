@@ -62,7 +62,7 @@ export const life = [
   [2269, 'I had to sit down on the pier when I saw who it was from.'],
   [
     2276,
-    'My daughter read your letter out loud on the pier. She stopped at every full stop, just like I taught her.',
+    'My daughter read your letter out loud on the pier. She sounded out your name twice.',
   ],
   [
     2288,

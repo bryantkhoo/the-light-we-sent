@@ -296,6 +296,8 @@ dd {
   color: var(--paper);
   text-align: center;
   position: absolute;
+  background: radial-gradient(ellipse, #080919d6 25%, #0809197d 66%, transparent 75%);
+  padding-inline: 1em;
   text-shadow: 0 2px 6px #020316;
   white-space: nowrap;
   top: 100%;
@@ -359,7 +361,7 @@ dd {
     font-size: 0.94rem;
   }
 }
-@media (max-height: 790px) and (min-width: 721px) {
+@media (min-width: 721px) {
   .arrival .approach,
   .survey-field {
     margin-block: 0 4vh;
@@ -538,4 +540,17 @@ button.beacon:focus-visible {
   max-width: 63ch;
   line-height: 1.72;
   color: var(--mint);
+}
+.pinrow {
+  flex-wrap: wrap;
+  column-gap: 1.5em;
+}
+.beacon[aria-pressed='true'] i:before {
+  animation: lock-star 0.42s ease-out;
+}
+@keyframes lock-star {
+  from {
+    transform: scale(1.6);
+    opacity: 0.4;
+  }
 }

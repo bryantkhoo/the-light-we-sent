@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSubview } from './useSubview'
-import { BIRTH, date, preview } from '../engine/clock'
+import { BIRTH, date, preview, WINDOW } from '../engine/clock'
 import { findingText } from '../engine/evidence'
 import { received } from '../engine/campaign'
 import type { Play } from '../session'
@@ -34,9 +34,9 @@ export function Decision({ run, act }: Play) {
           <p>{findingText[entry.finding]}</p>
           <p className="thought">
             {run.memory === 'promise'
-              ? 'I promised to look. I can tell her exactly where I looked.'
+              ? 'I promised to look. How long would she want me to keep looking?'
               : run.memory === 'drawing'
-                ? 'She left just enough room for the sun. I can make room for her whale.'
+                ? 'I keep thinking about that one blue crayon. I could send her the colours I imagine.'
                 : 'Eight years. She could learn to sail in eight years.'}
           </p>
         </section>
@@ -74,10 +74,16 @@ export function Decision({ run, act }: Play) {
             })}
           </div>
           <p aria-live="polite">
-            Earth could receive this in <b>{date(chosen.earth)}</b>. Amara would be{' '}
-            {Math.floor(chosen.earth - BIRTH)}.
+            <span className="age-line">
+              She wrote at <b>6</b>. At delivery she’d be{' '}
+              <b key={chosen.earth}>{Math.floor(chosen.earth - BIRTH)}</b>.
+            </span>
           </p>
-          <p className="dim">One more look costs eight years. It might weaken the evidence.</p>
+          <p className="dim">
+            {confirm
+              ? `This moves the clock to ${date(chosen.sent)}. I can’t send an earlier letter afterwards.`
+              : `The next reading is ${WINDOW} years away. The mark could grow clearer or disappear.`}
+          </p>
           {confirm ? (
             <div className="row">
               <button className="action" onClick={() => act({ type: 'decide', wait: true })}>

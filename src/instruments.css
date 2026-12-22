@@ -366,3 +366,137 @@ th {
     padding: 0;
   }
 }
+
+/* Keep the plotted values stationary while the reader crosses a new trace. */
+.timeseries svg,
+.observed-plot svg,
+.spectrometer .measured-line {
+  animation: trace-in 0.53s ease-out backwards;
+}
+.timeseries button i:before {
+  animation: sample-read 0.31s ease-out backwards;
+  animation-delay: calc(var(--day) * 35ms);
+}
+@keyframes sample-read {
+  from {
+    opacity: 0.24;
+    box-shadow: 0 0 10px 2px var(--gold);
+  }
+}
+.folded i {
+  transition:
+    left 0.18s cubic-bezier(0.24, 0.7, 0.4, 1),
+    top 0.2s;
+}
+.folded-kepler {
+  cursor: auto;
+}
+.folded-kepler circle,
+.prediction {
+  transition:
+    cx 0.15s ease-out,
+    d 0.15s ease-out;
+}
+.locked,
+.band-mark {
+  color: var(--gold);
+  text-shadow: 0 0 12px #ffb762a8;
+}
+.band-mark {
+  display: inline-block;
+  animation: tick 0.26s ease-out;
+}
+@keyframes tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(-0.25em);
+  }
+}
+.raw-kepler {
+  margin-bottom: 2.1rem;
+}
+.dip-pins button {
+  position: absolute;
+  top: calc(100% - 6px);
+  transform: translateX(-50%);
+  width: 44px;
+  padding: 0;
+  font-size: 0.88rem;
+  color: var(--mint);
+}
+.dip-pins button span {
+  width: 1.85em;
+  line-height: 1.78;
+  border: 1px solid #799e9c;
+}
+.dip-pins button[aria-pressed='true'] {
+  background: none;
+  box-shadow: none;
+  color: var(--gold);
+}
+.dip-pins button[aria-pressed='true'] span {
+  border-color: currentColor;
+  background: #ffc56d17;
+  box-shadow: 0 0 16px #ffc56d22;
+}
+.dip-pins button:after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  width: 1px;
+  height: 12px;
+  background: currentColor;
+}
+.photometer small {
+  line-height: 1.4;
+}
+.photometer .measure {
+  min-height: 2.55rem;
+}
+.photometer .sample-readout {
+  color: var(--paper);
+}
+.spectrometer .scan {
+  left: 60%;
+}
+.spectrometer header h2 {
+  max-width: 24ch;
+}
+.spectrometer .feedback {
+  min-height: 4.8rem;
+}
+.spectrometer .feedback .gold {
+  color: var(--gold);
+}
+.trace-group .segments button:focus-visible {
+  z-index: 1;
+}
+@media (max-height: 950px) and (min-width: 811px) {
+  .instrument.photometer {
+    gap: 0.55vh;
+  }
+  .kepler {
+    gap: 0.7vh;
+  }
+  .kepler .observed-plot {
+    height: 11.5vh;
+  }
+  .instrument .feedback {
+    padding-top: 0.36rem;
+  }
+}
+@media (max-width: 760px) {
+  .dip-pins button:last-child {
+    margin-left: -0.45rem;
+  }
+  .raw-kepler {
+    margin-bottom: 2.9rem;
+  }
+  .photometer small {
+    display: block;
+    max-width: 37ch;
+  }
+  .observed-plot {
+    margin-left: 2.45rem;
+  }
+}

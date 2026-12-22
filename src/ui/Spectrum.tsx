@@ -1,16 +1,19 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   bands,
   findingText,
   mark,
   supported,
   templates,
+  threshold,
+  detect,
   type Mark,
   type Trace,
 } from '../engine/evidence'
 import { compared, currentValues, edition } from '../engine/campaign'
 import { date } from '../engine/clock'
 import type { Play } from '../session'
+import { chime } from '../art/score'
 import { Globe } from '../art/Globe'
 import { Shelve } from './Survey'
 import { Help, Term } from './Help'
@@ -51,6 +54,9 @@ export function TracePlot({
           const piece = (
             <>
               <svg aria-hidden="true" viewBox="0 0 300 100" preserveAspectRatio="none">
+                {onSelect && n !== null && (
+                  <rect y="58" x="0" width="300" height="42" fill="var(--mint)" opacity=".045" />
+                )}
                 <path
                   d="M0 58H300"
                   stroke="var(--faint)"
@@ -59,8 +65,9 @@ export function TracePlot({
                 />
                 {n !== null && (
                   <path
+                    className="measured-line"
                     d={path(n)}
-                    opacity={n !== null && n < 3 ? 0.67 : 1}
+                    opacity={n < threshold ? 0.67 : 1}
                     stroke="var(--gold)"
                     strokeWidth="2.4"
                     fill="none"
@@ -81,7 +88,11 @@ export function TracePlot({
               </svg>
               <span>
                 {bands[i]} · {n ?? '—'}{' '}
-                <span aria-hidden="true">{marks[i] && symbols[marks[i]]}</span>
+                {marks[i] && (
+                  <span className="band-mark" aria-hidden="true">
+                    {symbols[marks[i]]}
+                  </span>
+                )}
               </span>
             </>
           )
@@ -147,9 +158,14 @@ export function Spectrum({ run, act }: Play) {
   const n = values[selected]
   const done = compared(run)
   const finding = supported(values, previous?.values)
+  const comparisons = useRef<Partial<Record<Ref, typeof run.comparison>>>({})
   function change(reference: Ref) {
     if (reference !== ref) {
-      act({ type: 'compare', comparison: { ref: reference, marks: {} } })
+      comparisons.current[ref] = run.comparison
+      act({
+        type: 'compare',
+        comparison: comparisons.current[reference] ?? { ref: reference, marks: {}, selected: 0 },
+      })
       setIssue('')
     }
   }
@@ -161,17 +177,18 @@ export function Spectrum({ run, act }: Play) {
     if (mark(n, expected) !== m) {
       setIssue(
         n === null
-          ? 'The stripes mean no reading.'
+          ? 'The stripes mean no reading. Choose Missing even if the reference expects a mark.'
           : m === 'gap'
             ? 'There is a reading here.'
             : n >= 3
-              ? 'At 3 or more, a mark is present.'
-              : 'Below 3, the band counts as clear.',
+              ? `At 3 or more, a mark is present. The reference expects ${expected ? 'a mark too.' : 'a clear band.'}`
+              : `Below 3 counts as clear. The reference expects ${expected ? 'a mark.' : 'a clear band too.'}`,
       )
       return
     }
     const next = { ...marks, [selected]: m }
     const first = bands.findIndex((_, i) => !next[i])
+    if (marks[selected] !== m) chime(first < 0 ? [71, 74, 78] : [64 + selected * 2], 0.029)
     act({ type: 'compare', comparison: { marks: next, selected: first < 0 ? selected : first } })
     setIssue('')
   }
@@ -180,7 +197,7 @@ export function Spectrum({ run, act }: Play) {
       <header className="row spread">
         <div>
           <div className="eyebrow">Spectrometer · {target.name} · Simulation</div>
-          <h2>{previous ? 'What changed?' : 'Match the marks'}</h2>
+          <h2>{previous ? 'What changed in eight years?' : 'Which bands match?'}</h2>
         </div>
         {run.model && (
           <div className="scan" aria-hidden="true">
@@ -198,7 +215,7 @@ export function Spectrum({ run, act }: Play) {
       </header>
       <div className="row spread">
         <div className="row">
-          <span className="key solid">Observed</span>
+          <span className="key solid">Reading</span>
           <span className="key dotted">Reference</span>
         </div>
         <div className="row choices">
@@ -224,11 +241,13 @@ export function Spectrum({ run, act }: Play) {
       <div className="row spread">
         <div>
           <b>
-            {bands[selected]} · {n === null ? 'No reading' : n >= 3 ? 'Mark observed' : 'Clear'}
+            {bands[selected]} ·{' '}
+            {n === null ? 'No reading' : detect(n) ? `Mark (${n})` : `Clear (${n})`}
           </b>
-          <span> / {expected ? 'Mark' : 'Clear'} expected</span>
+          <span> · Expect {expected ? 'a mark' : 'clear'}</span>
           <div className="dim">
-            3 or more counts as a mark. <Term topic="gaps">Stripes mean no data.</Term>
+            A dip of {threshold} or more counts as a mark.{' '}
+            <Term topic="gaps">Stripes mean no data.</Term>
           </div>
         </div>
         <div className="row choices">
@@ -244,14 +263,19 @@ export function Spectrum({ run, act }: Play) {
           <span className="gold">{issue}</span>
         ) : !done ? (
           <span>
-            Compare each band with the dotted reference. {Object.keys(marks).length} of 3 marked.
+            {Object.keys(marks).length} of 3 checked · Compare the reading with the reference. Two
+            clear bands count as a match.
           </span>
         ) : (
           <>
             <p className="thought">
               {previous
                 ? edition(run.story).thoughts[target.route]
-                : 'She asked for a picture. I have a line.'}
+                : run.memory === 'drawing'
+                  ? 'Her whale has a whole sky above it. All I have of this sky is a line.'
+                  : run.memory === 'promise'
+                    ? 'I promised I’d look. What can I tell her for certain?'
+                    : 'I wonder what the sea sounds like on a day without wind.'}
             </p>
             <div className="row">
               <button className="action" onClick={() => act({ type: 'record', finding })}>
