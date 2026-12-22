@@ -4,7 +4,30 @@
 
 You are Lumen, an intelligence sent into interstellar space carrying Earth's biological and cultural archives. Choose where to look, test what you think you've found and decide what to tell the people waiting at home.
 
-**Pre-production · Desktop-first fullscreen browser game.** This repository currently contains design documents. There is no playable build or cloud deployment yet.
+**First Light · desktop browser game in development.** See the [backlog](docs/backlog.md) for the latest playable checkpoint.
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. To play the production build run `npm run build` followed by `npm run preview`. Serve the files over localhost. All runtime art, fonts, scientific samples and audio must ship locally with attribution. Only package installation and the optional Playwright browser download need network access.
+
+## Verify
+
+```sh
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser tests use the production build and start their own server on port 4180. To use an installed browser instead of downloading Chromium, set `CHROMIUM_PATH` to its absolute executable path. Never commit player exports or raw catalogues.
 
 [![Concept art of a signal crossing space, a child's whale drawing and the reply from the shore](docs/visuals/02-signals.png)](docs/visuals/README.md)
 
