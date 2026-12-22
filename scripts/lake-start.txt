@@ -1,0 +1,43 @@
+THE LIGHT WE SENT     /     LOCAL SCIENCE LAKE
+
+This is a private, noncommercial working copy. It includes the archive
+downloads and their receipts. No credentials, user journeys or private
+notes are needed. Keep it separate from the game and out of Git.
+
+Unzip the entire folder first. index.json lists the flight and survey
+snapshot IDs. Open reports/<survey ID>/observatory.html for the interactive
+survey. The file in the flight report has only the three reviewed worlds.
+Use first-light.duckdb and queries.sql in either report for SQL.
+
+landing       Exact archive CSV and FITS inputs
+snapshots     Source queries, credit, sizes, row counts and file digests
+delta         Bronze, Silver, Gold and operations tables with history
+reports       Independent checks, Parquet, DuckDB and the offline viewer
+experiments   JSON metrics, held-out errors and estimates when available
+serving       Verified local release and current pointer
+
+VERIFY AND REUSE
+
+In this extracted folder run sha256sum -c SHA256SUMS on Linux or
+shasum -a 256 -c SHA256SUMS on macOS. For the pipeline, first install the
+local Python tools using lakehouse.md and the linked source repository.
+Activate that environment and return to this extracted folder. Run
+
+    export TLWS_LAKE="$PWD"
+    tlws-lake current
+    for receipt in snapshots/*.json
+    do
+        tlws-lake verify "$(basename "$receipt" .json)"
+    done
+
+After installing the pinned Delta jars, tlws-lake build <ID> reuses an
+existing snapshot. To repeat the training experiment, run tlws-lake train
+<survey ID>. This creates a fresh MLflow store. The original tracking
+database has machine-specific paths. That database and trained Python
+model binaries are deliberately excluded from this copy.
+
+https://github.com/bryantkhoo/the-light-we-sent
+See credits.txt and the source receipts before reusing observations.
+ESA/Gaia/DPAC data and derived maps use CC BY-NC 3.0 IGO.
+The NASA Exoplanet Archive, Kepler and TESS products are credited
+in lakehouse.md. No archive endorses this project.

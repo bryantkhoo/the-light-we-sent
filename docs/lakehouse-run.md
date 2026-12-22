@@ -52,4 +52,10 @@ For an estimated ten Earth masses, the first interval covers approximately 1.4 t
 - Delta-rs and DuckDB read the pinned versions independently. All nine consistency checks passed on both builds. All seven example queries ran. A clean locked install built a wheel including the contracts and report templates.
 - Chromium opened the survey, disabled networking and exercised all five views at 1440 × 900 and 390 × 844. The offline report contains rounded plot data. Use Parquet, DuckDB or Delta for quantitative work.
 
+## Verified portable lake
+
+A [private backup](../lakehouse/README.md#private-backup-with-original-downloads) held 127 files in 38,360,599 compressed bytes. It contained seven original downloads across the two receipts, the committed Delta history, both SQL workspaces, the release pointer and files, model evaluation JSON and source credits. The original MLflow database and Python model binaries remain local.
+
+An independent extraction passed the file digest list and all nine data checks on each snapshot. The reader opened all 32 versions across 14 tables and verified the files each version referenced. Twelve uncommitted Parquet parts containing zero rows were excluded. The seven example queries ran on both restored DuckDB files and all four flight assets matched `r001`. Repacking the extraction produced the same archive digest with the same Python environment. An unrelated file stayed out of the new archive. Separate trials with a shortened Gaia input, query file and planet asset each stopped before a ZIP could be written.
+
 See [the platform plan](architecture.md). No cloud access, identity or pricing assertions follow from these local results.

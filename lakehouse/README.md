@@ -61,6 +61,19 @@ For a pointer rehearsal, build the same approved data under a second immutable p
 
 The game verifies the shared contract with `npm run verify:data`. If an intentional change to the authoring inputs makes it stale, review `scripts/flight.ts`, run `npm run lake:contract` and inspect the diff. The generated file contains reader settings, joins, source receipts, simulations and acceptance values. The writer never uses precomputed measurements from the browser.
 
+### Private backup with original downloads
+
+The smaller research ZIP omits the original files. For a local copy that can verify a build without going back to the archives, finish both programs, create both reports and stop other writers. With the local environment active, run these commands from the repository root. Use a fresh filename outside the data root and the repository.
+
+```bash
+tlws-lake report "$flight"
+python scripts/pack-lake.py "$TLWS_LAKE" "$HOME/First-Light-Lake.zip"
+```
+
+Skip the report command if the flight report already exists. The [backup tool](../scripts/pack-lake.py) checks the receipts, report files, nine data checks per snapshot and current release. It keeps the committed Delta history from version zero, including files superseded by later commits. It requires the complete local log and data files. Do this before vacuuming a table or pruning the log. Machine-specific MLflow paths and executable models stay in the original environment. The metrics, residuals and predictions are JSON.
+
+Extract into a new folder and follow [START HERE](../scripts/lake-start.txt). Keep this private copy out of source control and web hosting. The two IDs in `index.json` select the survey and the approved flight. Restoring this archive does not change the game or start an Azure job.
+
 ## Evaluation
 
 [The experiment](src/tlws_lake/experiment.py) uses log radius alone. It excludes calculated radii, derived masses, minimum masses and limits. Host IDs assign all siblings to the same split. Fit a power law and a random forest on training hosts. Calibrate the 90% prediction intervals with the maximum absolute log residual per independent calibration host. Evaluate on the held-out hosts once. The experiment records the data and code digests, settings, fitted models, residuals, estimates and metrics in a local SQLite-backed MLflow store. The JSON summary sits under `mlflow/<snapshot>.json`. Load only trusted model artifacts.
